@@ -11,7 +11,10 @@ import { lineChart } from '../chart.js';
 export const EVENT_NAMES = { MDL: '데드리프트 (3회 최대)', HRP: '핸드릴리즈 푸쉬업', SDC: '스프린트·드래그·캐리', PLK: '플랭크', '2MR': '2마일 달리기' };
 const SUB_NAMES = { db_rdl: '덤벨 RDL 가벼운 측정', barbell: '바벨 데드리프트', shuttle: '셔틀런 + 파머스 워크' };
 
-function timeInput(label, value) {
+// 말이 되는 기록 범위 (초). 범위 밖은 입력 실수로 보고 이유를 보여 준다
+const RANGES = { SDC: [60, 360, '스프린트·드래그·캐리는 1:00~6:00'], PLK: [10, 300, '플랭크는 0:10~5:00'], '2MR': [600, 2400, '2마일은 10:00~40:00'] };
+
+function timeInput(label, value, range) {
   // 휴대폰 숫자 자판에는 ":"가 없다: 2:28, 2.28, 2 28, 228 모두 받는다
   const input = h('input', { class: 'input', type: 'text', inputmode: 'decimal', 'aria-label': label, placeholder: '예: 2:28 또는 228', autocomplete: 'off' });
   if (value) input.value = value;
@@ -20,8 +23,11 @@ function timeInput(label, value) {
   const read = () => {
     const t = input.value.trim();
     if (!t) { err.textContent = ''; return { ok: true, value: null }; }
-    const v = parseClock(t);
+    let v = parseClock(t);
+    // 2마일에 1~2자리 숫자만 쓰면 분으로 본다 (19 → 19:00)
+    if (range && range[0] >= 600 && /^\d{1,2}$/.test(t)) v = Number(t) * 60;
     if (v == null) { err.textContent = '분:초 형식으로 적어 주세요 (예: 2:28 또는 228)'; return { ok: false }; }
+    if (range && (v < range[0] || v > range[1])) { err.textContent = `${range[2]} 사이로 적어 주세요`; return { ok: false }; }
     err.textContent = '';
     return { ok: true, value: v };
   };
@@ -32,6 +38,11 @@ function scoreLine(ev, r, mock) {
   const s = r.scores[ev];
   const sub = mock.substitutions && mock.substitutions[ev];
   const raw = mock.results[ev];
+  if (ev === 'MDL' && mock.lightTestReps != null) {
+    return h('div', { class: 'list-item', dataset: { ev } },
+      h('div', { class: 'grow' }, h('p', { text: EVENT_NAMES[ev] }), h('p', { class: 'muted small', text: `덤벨 RDL 가벼운 측정 ${mock.lightTestReps}회` })),
+      h('span', { class: 'muted', text: '측정 안 함' }));
+  }
   const shown = raw == null ? '기록 없음' : ev === 'MDL' ? `${raw} kg (${kgToLbsFloor(raw)} lbs)` : ev === 'HRP' ? `${raw}회` : formatDuration(raw);
   return h('div', { class: 'list-item', dataset: { ev } },
     h('div', { class: 'grow' }, h('p', { text: EVENT_NAMES[ev] }), h('p', { class: 'muted small', text: shown + (sub ? ` · ${SUB_NAMES[sub] || sub} (추정)` : '') })),
@@ -48,9 +59,12 @@ export function resultCard(ctx, mock, prev) {
   const change = prev && typeof prev.total === 'number' && typeof mock.total === 'number' ? mock.total - prev.total : null;
   box.appendChild(h('div', { class: 'row' }, h('span', { class: 'grow', text: '총점' }), h('span', { class: 'num-l', text: mock.total == null ? '-' : String(mock.total) }),
     change != null ? h('span', { class: change >= 0 ? 'muted' : 'danger-text', text: `${change >= 0 ? '+' : ''}${change}` }) : null));
-  box.appendChild(h('p', { text: `일반 300점: ${mock.pass.general ? '통과' : '통과 못함'}` }));
-  box.appendChild(h('p', { text: `전투 350점: ${mock.pass.combat ? '통과' : '통과 못함'}` }));
-  if (mock.total == null) box.appendChild(h('p', { class: 'muted small', text: '다섯 종목을 다 재야 총점과 통과 여부가 나와요.' }));
+  if (mock.total == null) {
+    box.appendChild(h('p', { class: 'muted small', text: '다섯 종목을 다 재야 총점과 통과 여부가 나와요.' }));
+  } else {
+    box.appendChild(h('p', { text: `일반 300점: ${mock.pass.general ? '통과' : '통과 못함'}` }));
+    box.appendChild(h('p', { text: `전투 350점: ${mock.pass.combat ? '통과' : '통과 못함'}` }));
+  }
   box.appendChild(h('p', { class: 'muted small', text: `점수표 ${mock.scoringVersion}${scoring.verifiedAt && mock.scoringVersion === scoring.version ? ` (공식 표 대조 ${scoring.verifiedAt})` : ''}` }));
   if (mock.scoringVersion !== scoring.version) {
     const r = rescore(mock, scoring);
@@ -84,19 +98,22 @@ export async function render(ctx) {
       if (mockSession) {
         root.appendChild(banner('info', '오늘은 모의 AFT 날이에요. 준비운동 뒤 종목 순서대로 재고 기록을 적어 주세요.'));
         for (const it of mockSession.items) if (it.aftEvent && it.substitution) subs[it.aftEvent] = it.substitution;
-        const light = mockSession.items.find((i) => i.aftEvent === 'MDL' && i.lightTest);
-        if (light) root.appendChild(banner('warn', `데드리프트는 아직 잠겨 있어 덤벨 RDL ${light.sets[0].targetKg} kg × ${light.sets[0].targetReps}회로 가볍게 재요. 점수는 추정이에요.`));
       }
-      const mdl = numberInput({ label: EVENT_NAMES.MDL, unit: 'kg', min: 0, max: 300 });
+      // 데드리프트가 아직 잠겨 있으면 정해진 가벼운 무게로 몇 회 했는지만 잰다. 점수는 매기지 않는다 (설계 11)
+      const light = mockSession ? mockSession.items.find((i) => i.aftEvent === 'MDL' && i.lightTest) : null;
+      if (light) root.appendChild(banner('info', `데드리프트는 아직 잠겨 있어요. 덤벨 RDL ${light.sets[0].targetKg} kg로 바른 자세로 몇 회 했는지만 적어요. 점수는 매기지 않아요.`));
+      const mdl = light
+        ? numberInput({ label: '덤벨 RDL 가벼운 측정 (회)', unit: '회', min: 0, max: 50 })
+        : numberInput({ label: EVENT_NAMES.MDL, unit: 'kg', min: 0, max: 300 });
       const lbs = h('p', { class: 'muted small' });
-      mdl.input.addEventListener('input', () => {
+      if (!light) mdl.input.addEventListener('input', () => {
         const r = parseKg(mdl.input.value, { min: 0, max: 300 });
         lbs.textContent = r.ok ? `= ${kgToLbsFloor(r.value)} lbs` : '';
       });
       const hrp = numberInput({ label: EVENT_NAMES.HRP, unit: '회', min: 0, max: 150 });
-      const sdc = timeInput(EVENT_NAMES.SDC);
-      const plk = timeInput(EVENT_NAMES.PLK);
-      const run = timeInput(EVENT_NAMES['2MR']);
+      const sdc = timeInput(EVENT_NAMES.SDC, '', RANGES.SDC);
+      const plk = timeInput(EVENT_NAMES.PLK, '', RANGES.PLK);
+      const run = timeInput(EVENT_NAMES['2MR'], '', RANGES['2MR']);
       const err = h('div');
       const submit = async () => {
         const vals = {};
@@ -107,16 +124,19 @@ export async function render(ctx) {
         for (const [k, r] of [['MDL', m], ['HRP', p], ['SDC', sdc.read()], ['PLK', plk.read()], ['2MR', run.read()]]) {
           if (!r.ok) ok = false; else vals[k] = r.value;
         }
+        let lightReps = null;
+        if (light) { lightReps = vals.MDL; vals.MDL = null; }
         if (!ok) return;
-        if (EVENTS.every((e) => vals[e] == null)) { clear(err).appendChild(banner('warn', '한 종목 이상 기록을 적어 주세요')); return; }
-        const today = ctx.today();
+        if (EVENTS.every((e) => vals[e] == null) && lightReps == null) { clear(err).appendChild(banner('warn', '한 종목 이상 기록을 적어 주세요')); return; }
+        // 자정을 넘겨 적어도 계획된 모의 AFT 날짜로 기록한다
+        const today = mockSession ? mockSession.date : ctx.today();
         const r = scoreMockTest(ctx.data.scoring, ctx.profile, vals, today, { substitutions: subs });
-        const mock = { schemaVersion: 1, date: today, ...r, results: vals, substitutions: subs };
+        const mock = { schemaVersion: 1, date: today, ...r, results: vals, substitutions: subs, ...(lightReps != null ? { lightTestReps: lightReps } : {}) };
         try {
           await ctx.store.put('mockTests', mock);
           if (mockSession) {
             for (const it of mockSession.items) {
-              if (it.aftEvent) { it.result = vals[it.aftEvent]; it.sets.forEach((s) => { s.done = vals[it.aftEvent] != null; }); }
+              if (it.aftEvent) { it.result = vals[it.aftEvent]; it.sets.forEach((x) => { x.done = vals[it.aftEvent] != null || (it.aftEvent === 'MDL' && lightReps != null); }); }
               it.finished = true;
             }
             await finishSession(ctx, mockSession, hist);

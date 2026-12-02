@@ -147,7 +147,8 @@ export function planSession(input) {
   if (adj.needsDoctorNotice) notices.push('관절 통증이 3일 넘게 가면 운동을 멈추고 병원 진료를 받으세요');
   if (adj.painWarning) notices.push(`${JOINT_NAMES[adj.painWarning.joint] || adj.painWarning.joint} 통증이 ${adj.painWarning.streak}회 연속이에요. 쉬면서 진료를 받아 보세요`);
 
-  const gymDates = done.filter((s) => (s.mode === 'gym' || s.mode === 'mockAft') && s.date <= today).map((s) => s.date);
+  // 공백은 무게 운동을 한 헬스장 세션으로만 잰다. 모의 AFT 날은 무게 운동을 하지 않아 공백을 끊지 않는다
+  const gymDates = done.filter((s) => s.mode === 'gym' && s.date <= today).map((s) => s.date);
   const lastGymDate = maxDate(gymDates);
   const gap = home ? gapAdjustment(null, today) : gapAdjustment(lastGymDate, today);
   const ph = phaseFor({ startDate: profile.startDate, enlist, today });
@@ -267,6 +268,13 @@ export function planSession(input) {
   // 시간 맞추기 (C-01, C-02): 우선순위 3 → 2 → 마무리 유산소 → 세트 줄이기 → 주 운동
   const budget = adj.timeMin;
   let cardioKind = home ? null : slot.cardio;
+  // 무릎 통증이면 러닝·자전거 모두 무릎을 쓰므로 오늘 유산소는 쉰다 (C-06이 R-05보다 우선)
+  if (cardioKind && adj.excludedJoints.includes('knee')) { cardioKind = null; notices.push('무릎이 아파서 오늘 유산소는 쉬어요'); }
+  // 무릎·발목 통증이면 다리로 하는 준비운동(제자리 걷기, 다리 흔들기)을 빼고 첫 근력 운동의 가벼운 세트로 몸을 푼다
+  const legPain = adj.excludedJoints.includes('knee') || adj.excludedJoints.includes('ankle');
+  const warmups = legPain ? [] : warmupItems();
+  const warmupMin = legPain ? 0 : WARMUP_MIN;
+  if (legPain) notices.push('다리 통증이 있어 걷기 준비운동은 빼고 가벼운 세트로 몸을 풀어요');
   if (cardioKind && slot.lowerDay && cardioKind === 'interval') cardioKind = 'light'; // L-11
   const withWarmSets = (list) => {
     const out = list.map((it) => ({ ...it, sets: it.sets.slice() }));
@@ -278,7 +286,7 @@ export function planSession(input) {
     }
     return out;
   };
-  const cost = (list) => WARMUP_MIN + withWarmSets(list).reduce((m, it) => m + estimateMin(it, byId), 0);
+  const cost = (list) => warmupMin + withWarmSets(list).reduce((m, it) => m + estimateMin(it, byId), 0);
   let list = strength.slice();
   const drop = (pred) => {
     for (let i = list.length - 1; i >= 0; i--) {
@@ -298,7 +306,7 @@ export function planSession(input) {
   while (cost(list) > budget && (trimSet() || drop((it) => !it.aftRelated) || drop(() => true))) { /* 줄이는 중 */ }
   if (session.dropped.length) notices.push(`시간에 맞춰 ${session.dropped.length}개 운동을 뺐어요`);
 
-  const items = [...warmupItems(), ...withWarmSets(list)];
+  const items = [...warmups, ...withWarmSets(list)];
   let used2 = cost(list);
 
   // 마무리 유산소

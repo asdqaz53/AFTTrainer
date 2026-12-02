@@ -227,26 +227,24 @@ test('R2b-C2 운동 끝내기를 두 번 눌러도 한 번만 반영', async ({ 
   expect(m.sessions.length).toBe(1);
 });
 
-test('R2b-C3 기구 사용 중 대체는 오늘 통증 관절을 피한다', async ({ page }) => {
+test('R2b-C3 기구 사용 중 대체는 오늘 통증 관절을 피한다 (허리 통증 → 시티드 로우 제안 안 함)', async ({ page }) => {
   await installFakes(page);
   await page.clock.install({ time: T0 });
   await onboard(page);
   await page.getByRole('button', { name: '오늘 운동 시작' }).click();
   await page.locator('[data-field="pain"]').getByRole('button', { name: '있어요' }).click();
-  await page.locator('[data-field="pain"]').getByRole('button', { name: '손목' }).click();
+  await page.locator('[data-field="pain"]').getByRole('button', { name: '허리' }).click();
   await page.getByRole('button', { name: '오늘 루틴 만들기' }).click();
-  await page.getByRole('button', { name: '다 했어요' }).click();
-  await page.getByRole('button', { name: '다 했어요' }).click();
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 8; i++) {
+    await page.locator('[data-ex-name]').waitFor();
     const name = await page.locator('[data-ex-name]').textContent();
-    if (name === '체스트프레스 머신') break;
-    await page.getByRole('button', { name: '건너뛰기' }).click();
-    await page.getByRole('button', { name: '시간 없음' }).click();
+    if (name === '랫풀다운') break;
+    if (await page.locator('[data-set-label]').count()) { await page.getByRole('button', { name: '건너뛰기' }).click(); await page.getByRole('button', { name: '시간 없음' }).click(); } else await page.getByRole('button', { name: '다 했어요' }).click();
   }
-  await expect(page.locator('[data-ex-name]')).toHaveText('체스트프레스 머신');
+  await expect(page.locator('[data-ex-name]')).toHaveText('랫풀다운');
   await page.getByRole('button', { name: '건너뛰기' }).click();
   await page.getByRole('button', { name: '기구 사용 중' }).click();
-  await expect(page.getByText(/푸쉬업/)).toHaveCount(0);
+  await expect(page.getByText(/시티드 케이블 로우/)).toHaveCount(0);
 });
 
 test('R2b-I1 끝난 뒤 남은 되돌리기 토스트는 사라지고 기록을 되살리지 않는다', async ({ page }) => {

@@ -17,8 +17,9 @@ export function segmentsDistanceKm(segments) {
   return segments.reduce((s, x) => s + (x.sec * x.kmh) / 3600, 0);
 }
 
+const MAX_KMH = 16;
 export function goalKmh(mock2mrSec) {
-  return round1((3.2187 / (mock2mrSec * 0.95)) * 3600);
+  return Math.min(MAX_KMH, round1((3.2187 / (mock2mrSec * 0.95)) * 3600));
 }
 
 function plan(type, segments, countDistance = true) {
@@ -55,6 +56,8 @@ function lastTwoHard(runs) {
 
 export function runPlan({ today, phase, weekIndex, lastRuns = [], timeMin, mock2mrSec = null, painJoints = [], hiitAllowed = false, runsPerWeek = 3 }) {
   const budgetSec = Math.max(0, Math.round(timeMin * 60));
+  // 2마일 10분 미만은 입력 실수로 보고 쓰지 않는다
+  if (mock2mrSec != null && mock2mrSec < 600) mock2mrSec = null;
   if (painJoints.includes('knee') || painJoints.includes('ankle')) {
     return plan('bike', [{ label: '실내 자전거', sec: Math.min(budgetSec, 1800), kmh: 0 }], false);
   }

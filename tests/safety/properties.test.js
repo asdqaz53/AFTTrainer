@@ -125,14 +125,15 @@ describe('safety properties', () => {
     );
   });
 
-  it('X-03 어떤 체크인이든 준비운동이 맨 앞, 통증 부위 운동은 없다', () => {
+  it('X-03 어떤 체크인이든 몸풀기가 맨 앞(다리 통증이면 가벼운 세트), 통증 부위 운동은 예외 없이 없다', () => {
     const data = { exercises, programs, scoring };
     fc.assert(
       fc.property(fc.integer({ min: 0, max: 360 }), checkInArb, (dayOffset, ci) => {
         const s = plan(addDays('2027-03-01', dayOffset), ci, {}, data);
-        if (s.items[0].kind !== 'warmup' || s.items[1].kind !== 'warmup') return false;
+        const legPain = ci.pain.includes('knee') || ci.pain.includes('ankle');
+        if (s.mode !== 'mockAft' && !legPain && (s.items[0].kind !== 'warmup' || s.items[1].kind !== 'warmup')) return false;
+        if (s.mode !== 'mockAft' && legPain && s.items.some((i) => i.kind === 'warmup')) return false;
         for (const it of s.items) {
-          if (it.kind === 'cardio' && it.run && it.run.type === 'bike') continue; // 무릎·발목 통증이면 자전거 (R-05)
           const ex = byId[it.variant || it.exerciseId];
           if (ex.joints.some((j) => ci.pain.includes(j))) return false;
         }

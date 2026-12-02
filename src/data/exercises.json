@@ -122,7 +122,9 @@
       "core"
     ],
     "joints": [
-      "knee"
+      "knee",
+      "wrist",
+      "lowerback"
     ],
     "equipment": [
       "dumbbell"
@@ -561,7 +563,8 @@
     ],
     "joints": [
       "shoulder",
-      "elbow"
+      "elbow",
+      "wrist"
     ],
     "equipment": [
       "chest_press"
@@ -706,7 +709,8 @@
     ],
     "joints": [
       "shoulder",
-      "elbow"
+      "elbow",
+      "wrist"
     ],
     "equipment": [
       "shoulder_press"
@@ -969,7 +973,8 @@
     ],
     "joints": [
       "shoulder",
-      "elbow"
+      "elbow",
+      "wrist"
     ],
     "equipment": [
       "lat_pulldown"
@@ -1014,7 +1019,8 @@
     "joints": [
       "shoulder",
       "elbow",
-      "lowerback"
+      "lowerback",
+      "wrist"
     ],
     "equipment": [
       "cable_row"
