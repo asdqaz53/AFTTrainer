@@ -1366,7 +1366,7 @@
     "startKg": 8,
     "increment": "dumbbell",
     "subs": [],
-    "anim": null,
+    "anim": "shuttle_farmers",
     "aft": "SDC",
     "cues": [
       "25m 셔틀런을 왕복한다",

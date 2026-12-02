@@ -149,6 +149,10 @@ pose('treadmill', 800, ['treadmill'], [
   { t: 0, trunk: 8, base: [100, 90], arm: { shoulder: -40, elbow: 90 }, leg: { hip: -20, knee: 30, ankle: -10 } },
   { t: 0.5, trunk: 8, base: [100, 90], arm: { shoulder: 40, elbow: 90 }, leg: { hip: 55, knee: 80, ankle: 10 } },
 ]);
+pose('shuttle_farmers', 900, ['floor'], [
+  { t: 0, trunk: 20, base: [100, 92], arm: { shoulder: -50, elbow: 90 }, leg: { hip: -25, knee: 40, ankle: -20 } },
+  { t: 0.5, trunk: 20, base: [100, 92], arm: { shoulder: 60, elbow: 90 }, leg: { hip: 70, knee: 95, ankle: 10 } },
+]);
 pose('bike', 1200, ['bike'], [
   { t: 0, trunk: 30, base: [90, 110], arm: { shoulder: 60, elbow: 20 }, leg: { hip: 75, knee: 110, ankle: 0 } },
   { t: 0.25, trunk: 30, base: [90, 110], arm: { shoulder: 60, elbow: 20 }, leg: { hip: 55, knee: 70, ankle: 10 } },

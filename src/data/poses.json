@@ -940,6 +940,47 @@
   ]
  },
  {
+  "id": "shuttle_farmers",
+  "durationMs": 900,
+  "equipment": [
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 20,
+     "neck": 0,
+     "shoulder": -50,
+     "elbow": 90,
+     "hip": -25,
+     "knee": 40,
+     "ankle": -20
+    },
+    "base": {
+     "x": 100,
+     "y": 92
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 20,
+     "neck": 0,
+     "shoulder": 60,
+     "elbow": 90,
+     "hip": 70,
+     "knee": 95,
+     "ankle": 10
+    },
+    "base": {
+     "x": 100,
+     "y": 92
+    }
+   }
+  ]
+ },
+ {
   "id": "bike",
   "durationMs": 1200,
   "equipment": [

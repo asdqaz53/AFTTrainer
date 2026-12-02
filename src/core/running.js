@@ -53,7 +53,7 @@ function lastTwoHard(runs) {
   return last.length === 2 && last.every((r) => r.feedback === 'hard');
 }
 
-export function runPlan({ today, phase, weekIndex, lastRuns = [], timeMin, mock2mrSec = null, painJoints = [], hiitAllowed = false }) {
+export function runPlan({ today, phase, weekIndex, lastRuns = [], timeMin, mock2mrSec = null, painJoints = [], hiitAllowed = false, runsPerWeek = 3 }) {
   const budgetSec = Math.max(0, Math.round(timeMin * 60));
   if (painJoints.includes('knee') || painJoints.includes('ankle')) {
     return plan('bike', [{ label: '실내 자전거', sec: Math.min(budgetSec, 1800), kmh: 0 }], false);
@@ -61,14 +61,20 @@ export function runPlan({ today, phase, weekIndex, lastRuns = [], timeMin, mock2
   if (phase === 'P1') return walkRun(weekIndex, budgetSec);
 
   const ws = weekStart(today);
-  const lastWeek = lastRuns.filter((r) => r.date >= addDays(ws, -7) && r.date < ws);
   const thisWeek = lastRuns.filter((r) => r.date >= ws && r.date <= today);
-  const lastWeekKm = sumKm(lastWeek) || FALLBACK_WEEK_KM;
+  // 기준: 최근 4주 중 가장 많이 뛴 주. 한 주를 적게 뛰어도 다음 주가 무너지지 않는다
+  let peak = 0;
+  for (let k = 1; k <= 4; k++) {
+    const from = addDays(ws, -7 * k);
+    const to = addDays(ws, -7 * (k - 1));
+    peak = Math.max(peak, sumKm(lastRuns.filter((r) => r.date >= from && r.date < to)));
+  }
+  const lastWeekKm = peak || FALLBACK_WEEK_KM;
   const noIncrease = lastTwoHard(lastRuns.filter((r) => r.date < ws)) || lastTwoHard(lastRuns.filter((r) => r.date <= today));
   let weekly = noIncrease ? lastWeekKm : lastWeekKm * 1.1;
   if (phase === 'TAPER') weekly = lastWeekKm * 0.5;
   const remaining = weekly - sumKm(thisWeek);
-  const target = Math.min(remaining, weekly / 3);
+  const target = Math.min(remaining, weekly / Math.max(1, runsPerWeek));
 
   const easyKmh = mock2mrSec ? round1(goalKmh(mock2mrSec) * 0.8) : EASY;
   if (target < MIN_RUN_KM) {
