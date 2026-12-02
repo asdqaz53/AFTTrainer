@@ -26,6 +26,13 @@ export function resolveEnlist(p) {
   return { ...DEFAULT_ENLIST, assumed: true };
 }
 
+// 세션 장소 표시. 지운 헬스장은 "삭제된 헬스장" (D-09)
+export function placeLabel(place, profile) {
+  if (place === 'home') return '집';
+  const g = ((profile && profile.gyms) || []).find((x) => x.id === place);
+  return g ? g.name : '삭제된 헬스장';
+}
+
 export function aftColumn(p) {
   if (p.standard === 'combat') return 'M|C';
   return p.sex === 'F' ? 'F' : 'M|C';
