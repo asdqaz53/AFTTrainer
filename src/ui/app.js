@@ -106,6 +106,12 @@ async function start() {
     },
     navigate: (name, params) => router.navigate(name, params),
     updateReady: false,
+    applyUpdate() {
+      const reg = ctx.updateReady;
+      if (!reg || !reg.waiting) return;
+      ctx.applyingUpdate = true;
+      reg.waiting.postMessage('skipWaiting');
+    },
     sessionActive: false,
   };
 
