@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
 import { readFileSync } from 'node:fs';
 import { initialState, nextState, increaseStep } from '../../src/core/progression.js';
+import { INCREMENTS } from '../../src/core/units.js';
 import { gapAdjustment, applyGap } from '../../src/core/gaps.js';
 import { planSession } from '../../src/core/planner.js';
 import { LOCKED } from '../../src/core/locks.js';
@@ -54,6 +55,7 @@ describe('safety properties', () => {
       fc.property(fc.constantFrom(...weighted.map((e) => e.id)), fc.array(step, { minLength: 1, maxLength: 40 }), (id, steps) => {
         const ex = byId[id];
         const inc = increaseStep(ex);
+        const unit = INCREMENTS[ex.increment];
         const log = run(ex, steps);
         for (let j = 0; j < log.length; j++) {
           const { next, used, st } = log[j];
@@ -61,7 +63,7 @@ describe('safety properties', () => {
           for (let i = 0; i <= j; i++) {
             if (daysBetween(log[i].date, log[j].date) >= 7) continue;
             const w = log[i].used;
-            if (next > Math.max(w * 1.1, w + inc) + 1e-9) return false;
+            if (next > Math.max(w * 1.1, w + unit) + 1e-9) return false;
           }
         }
         return true;
@@ -116,7 +118,7 @@ describe('safety properties', () => {
         // 일부 운동만 자세 확인. 확인 안 된 운동은 주 수와 상관없이 절대 나오면 안 된다
         const formChecked = Object.fromEntries(checked.map((id) => [id, '2027-03-01']));
         const s = plan(addDays('2027-03-01', dayOffset), ci, formChecked, data);
-        for (const it of s.items) if (LOCKED.includes(it.exerciseId) && !checked.includes(it.exerciseId) && it.kind !== 'aft') return false;
+        for (const it of s.items) if (LOCKED.includes(it.exerciseId) && !checked.includes(it.exerciseId)) return false;
         return true;
       }),
       { ...OPTS, numRuns: 500 },

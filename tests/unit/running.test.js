@@ -81,20 +81,6 @@ describe('running', () => {
     expect(runPlan(base({ painJoints: ['wrist'] })).type).not.toBe('bike');
   });
 
-  it('R-02b 한 주를 적게 뛰어도 다음 주 거리가 무너지지 않는다 (최근 4주 중 가장 많이 뛴 주 기준)', () => {
-    const runs = [
-      { date: '2027-04-06', distanceKm: 6, feedback: 'ok' },
-      { date: '2027-04-13', distanceKm: 6, feedback: 'ok' },
-      { date: '2027-04-20', distanceKm: 6, feedback: 'ok' },
-      { date: '2027-04-27', distanceKm: 1.5, feedback: 'ok' },
-    ];
-    const p = runPlan(base({ today: '2027-05-03', lastRuns: runs, timeMin: 60, runsPerWeek: 3 }));
-    expect(p.distanceKm).toBeCloseTo(2.2, 5);
-    // 5주 전 기록은 기준에 들지 않는다
-    const old = runPlan(base({ today: '2027-05-03', lastRuns: [{ date: '2027-03-29', distanceKm: 20, feedback: 'ok' }, runs[3]], timeMin: 60, runsPerWeek: 3 }));
-    expect(old.distanceKm).toBeCloseTo((1.5 * 1.1) / 3, 2);
-  });
-
   it('R-02c 주에 달리는 날 수로 나눈다', () => {
     const runs = [{ date: '2027-04-27', distanceKm: 6, feedback: 'ok' }];
     expect(runPlan(base({ today: '2027-05-03', lastRuns: runs, timeMin: 60, runsPerWeek: 2 })).distanceKm).toBeCloseTo(3.3, 5);

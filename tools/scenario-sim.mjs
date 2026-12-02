@@ -43,7 +43,7 @@ export function simulate12Weeks({ exercises, programs, scoring, equipment }) {
           const prev = states[it.exerciseId];
           if (!prev) continue;
           states[it.exerciseId] = nextState(prev, { sets: work, feedback: fb }, {
-            exercise: ex, today, lightDay: session.lightDay, deload: session.deload, noIncrease: false,
+            exercise: ex, today, lightDay: session.lightDay, deload: session.deload, noIncrease: !!(session.noIncrease || it.noIncrease),
             exploration: daysBetween(profile.startDate, today) < 14,
           });
           it.feedback = fb;

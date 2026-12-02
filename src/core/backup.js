@@ -44,9 +44,13 @@ export function validateBackup(backup, currentVersion = SCHEMA_VERSION) {
   if (!data || typeof data !== 'object') return fail('백업 파일이 손상됐어요 (데이터 없음)');
   for (const s of LIST_STORES) if (data[s] !== undefined && !Array.isArray(data[s])) return fail(`백업 파일이 손상됐어요 (${s})`);
   const counts = countsOf(data);
-  for (const s of LIST_STORES) {
-    if (!backup.counts || backup.counts[s] !== counts[s]) return fail('백업 파일이 손상됐어요 (기록 수가 맞지 않음)');
+  // 옛 버전 백업에는 없는 저장소가 있을 수 있다: 백업이 적어 둔 저장소만 센다
+  if (!backup.counts || typeof backup.counts !== 'object') return fail('백업 파일이 손상됐어요 (기록 수 없음)');
+  for (const s of Object.keys(backup.counts)) {
+    if (!LIST_STORES.includes(s)) continue;
+    if (backup.counts[s] !== counts[s]) return fail('백업 파일이 손상됐어요 (기록 수가 맞지 않음)');
   }
+  for (const s of LIST_STORES) if (data[s] !== undefined && backup.counts[s] === undefined) return fail('백업 파일이 손상됐어요 (기록 수가 맞지 않음)');
   const sessions = data.sessions || [];
   const dates = sessions.map((x) => x.date).filter(Boolean).sort();
   const doneDates = sessions.filter((x) => x.completedAt != null).map((x) => x.date).sort();

@@ -50,7 +50,7 @@ export function nextState(state, result, ctx) {
     ...state,
     lastFeedback: feedback,
     lastDoneDate: today,
-    history: [...state.history, { date: today, kg: state.workingKg, reps: result.sets.map((s) => s.reps), feedback }].slice(-HISTORY_MAX),
+    history: [...state.history, { date: today, kg: typeof result.kg === 'number' ? result.kg : state.workingKg, reps: result.sets.map((s) => s.reps), feedback }].slice(-HISTORY_MAX),
     noIncreaseLeft: Math.max(0, (state.noIncreaseLeft || 0) - 1),
   };
 
@@ -113,7 +113,9 @@ export function applySafetyCaps(prevState, proposedState, exercise, today, { exp
   }
   if (before != null) candidates.push(before);
   const ref = Math.min(...candidates.filter((x) => typeof x === 'number'));
-  const weekly = Math.max(ref * 1.1, ref + inc);
+  // 7일 예외는 기구 최소 단위 1회만 (G-11: 20kg → 22.5kg). 증량폭(inc)이 아니다
+  const unit = INCREMENTS[exercise.increment] || inc;
+  const weekly = Math.max(ref * 1.1, ref + unit);
 
   const capped = Math.min(proposedState.workingKg, perIncrease, weekly);
   const rounded = roundToIncrement(capped, exercise.increment, { down: true });

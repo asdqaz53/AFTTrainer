@@ -62,16 +62,19 @@ export function runPlan({ today, phase, weekIndex, lastRuns = [], timeMin, mock2
 
   const ws = weekStart(today);
   const thisWeek = lastRuns.filter((r) => r.date >= ws && r.date <= today);
-  // 기준: 최근 4주 중 가장 많이 뛴 주. 한 주를 적게 뛰어도 다음 주가 무너지지 않는다
+  // 기준: 지난주 거리. 한 주를 적게 뛰었으면 최근 4주 최고의 절반 아래로는 내리지 않는다.
+  // 14일 넘게 안 뛰었으면 처음 기준으로 돌아간다 (공백 복귀)
   let peak = 0;
   for (let k = 1; k <= 4; k++) {
     const from = addDays(ws, -7 * k);
     const to = addDays(ws, -7 * (k - 1));
     peak = Math.max(peak, sumKm(lastRuns.filter((r) => r.date >= from && r.date < to)));
   }
-  const lastWeekKm = peak || FALLBACK_WEEK_KM;
+  const lastWeek = sumKm(lastRuns.filter((r) => r.date >= addDays(ws, -7) && r.date < ws));
+  const recent = lastRuns.some((r) => r.date >= addDays(today, -14) && r.date < today && r.distanceKm > 0);
+  const lastWeekKm = recent ? Math.max(lastWeek, peak * 0.5) || FALLBACK_WEEK_KM : FALLBACK_WEEK_KM;
   const noIncrease = lastTwoHard(lastRuns.filter((r) => r.date < ws)) || lastTwoHard(lastRuns.filter((r) => r.date <= today));
-  let weekly = noIncrease ? lastWeekKm : lastWeekKm * 1.1;
+  let weekly = noIncrease || !recent ? lastWeekKm : lastWeekKm * 1.1;
   if (phase === 'TAPER') weekly = lastWeekKm * 0.5;
   const remaining = weekly - sumKm(thisWeek);
   const target = Math.min(remaining, weekly / Math.max(1, runsPerWeek));

@@ -98,10 +98,12 @@ export async function openStore({ indexedDB, name = 'aft-trainer', migrations = 
       return d;
     },
     // 모두 검증한 뒤 트랜잭션 하나로 바꾼다. 하나라도 틀리면 아무것도 바꾸지 않는다
-    async replaceAll(dump) {
+    async replaceAll(dump, { schemaVersion } = {}) {
       const errors = checkDump(dump);
       if (errors.length) throw new Error(`불러올 수 없어요: ${errors.slice(0, 3).join(' / ')}`);
-      const t = tx(DATA_STORES, 'readwrite');
+      const t = tx([...DATA_STORES, 'meta'], 'readwrite');
+      // 스키마 버전도 같은 트랜잭션에 쓴다: 중간에 앱이 꺼져도 마이그레이션이 두 번 돌지 않는다
+      if (schemaVersion != null) t.objectStore('meta').put({ id: 'schema', version: schemaVersion });
       for (const s of DATA_STORES) {
         const os = t.objectStore(s);
         os.clear();
@@ -153,8 +155,7 @@ export async function openStore({ indexedDB, name = 'aft-trainer', migrations = 
     } else if (v < currentVersion) {
       await store.snapshot('before-migration');
       const migrated = migrateDump(await store.dumpAll(), v, currentVersion, migrations);
-      await store.replaceAll(migrated);
-      await store.setSchemaVersion(currentVersion);
+      await store.replaceAll(migrated, { schemaVersion: currentVersion });
     }
   } catch (e) {
     db.close();

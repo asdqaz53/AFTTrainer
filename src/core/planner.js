@@ -101,20 +101,27 @@ function blankSession({ today, sessions, phase, place, mode, slotId, slotName, c
   };
 }
 
-function mockAftSession(base, { equipment, unlockCtx }) {
+function mockAftSession(base, { equipment, unlockCtx, states, byId }) {
   const has = (q) => equipment.includes(q);
   const ev = (aftEvent, exerciseId, extra = {}) => ({
     exerciseId, kind: 'aft', aftEvent, sets: [{ done: false }], result: null, feedback: null, skipped: null, note: '', ...extra,
   });
-  const mdlSub = has('trapbar') ? null : has('barbell') ? 'barbell_deadlift' : 'db_rdl';
+  // MDL: 트랩바가 있고 자세 확인으로 열렸으면 트랩바. 없으면 열린 바벨 데드리프트(추정).
+  // 둘 다 안 되면 잠긴 바를 앞에 두지 않고 덤벨 RDL을 정해진 가벼운 무게로 잰다 (점수는 추정)
+  let mdl;
+  if (has('trapbar') && isUnlocked('trapbar_deadlift', unlockCtx)) mdl = ev('MDL', 'trapbar_deadlift', { lightTest: false, substitution: null });
+  else if (has('barbell') && isUnlocked('barbell_deadlift', unlockCtx)) mdl = ev('MDL', 'barbell_deadlift', { lightTest: false, substitution: 'barbell' });
+  else {
+    const rdl = byId.db_rdl;
+    const kg = (states.db_rdl && states.db_rdl.workingKg) || (rdl ? rdl.startKg : 6);
+    mdl = ev('MDL', 'db_rdl', { lightTest: true, substitution: 'db_rdl', sets: [{ targetReps: 8, targetKg: kg, done: false }] });
+  }
   const items = [
     ...warmupItems(),
-    ev('MDL', mdlSub || 'trapbar_deadlift', {
-      lightTest: !isUnlocked('trapbar_deadlift', unlockCtx) || (mdlSub === 'barbell_deadlift' && !isUnlocked('barbell_deadlift', unlockCtx)),
-      substitution: mdlSub,
-    }),
+    mdl,
     ev('HRP', 'pushup_hand_release'),
-    ev('SDC', has('sled') ? 'sled_drag' : 'shuttle_farmers', { substitution: has('sled') ? null : 'shuttle' }),
+    // 썰매 운동은 1차 출시에 동작 안내가 없어 셔틀런 + 파머스 워크로 잰다 (점수는 추정)
+    ev('SDC', 'shuttle_farmers', { substitution: 'shuttle' }),
     ev('PLK', 'plank'),
     ev('2MR', 'treadmill', { outdoor: !has('treadmill') }),
   ];
@@ -122,7 +129,7 @@ function mockAftSession(base, { equipment, unlockCtx }) {
 }
 
 export function planSession(input) {
-  const { today, profile, data, states = {}, sessions = [], checkIn, recentCheckIns = [] } = input;
+  const { today, profile, data, sessions = [], checkIn, recentCheckIns = [], declineMock = false } = input;
   const notices = [];
   const stateUpdates = {};
   const can = canPlan(profile);
@@ -149,21 +156,44 @@ export function planSession(input) {
   if (gap.factor < 1) notices.push(`${daysBetween(lastGymDate, today)}일 쉬었어요. 무게를 ${Math.round((1 - gap.factor) * 100)}% 낮췄어요`);
   if (p1Return) notices.push('오래 쉬어서 이번 주는 기초 단계로 돌아가요');
 
-  const unlockCtx = { p1WeeksDone: ph.p1WeeksDone, formChecked: profile.formChecked || {} };
+  // 공백 복귀: 오늘 세션에 없는 운동까지 무게 운동 상태를 모두 한 번만 줄인다 (같은 공백에 두 번 줄이지 않음)
+  const states = { ...(input.states || {}) };
+  if (gap.factor < 1) {
+    for (const [id, st] of Object.entries(states)) {
+      const ex = byId[id];
+      if (!ex || !st || st.gapAppliedFor === lastGymDate) continue;
+      if (!st.lastDoneDate || st.lastDoneDate > lastGymDate) continue;
+      const g = applyGap(st, gap, ex);
+      if (g === st) continue;
+      stateUpdates[id] = { ...g, gapAppliedFor: lastGymDate };
+      states[id] = stateUpdates[id];
+    }
+  }
+
+  // 잠금 해제 주 수는 단계와 상관없이 운동을 시작한 뒤 지난 주 수로 센다 (짧은 P1에서도 열린다)
+  const weeksTrained = Math.max(0, Math.floor(daysBetween(profile.startDate, today) / 7));
+  const unlockCtx = { p1WeeksDone: weeksTrained, formChecked: profile.formChecked || {} };
   const days = effectiveDaysPerWeek(profile, today);
 
   // 모의 AFT 날 (L-08)
   const lastMock = maxDate(done.filter((s) => s.mode === 'mockAft').map((s) => s.date));
+  const deload = !home && !p1Return && isDeloadWeek({ startDate: profile.startDate, enlist, today });
   if (!home && (phase === 'P2' || phase === 'P3') && daysBetween(lastMock || profile.startDate, today) >= 28) {
-    if (adj.excludedJoints.length) {
-      notices.push('통증이 있어 모의 AFT는 다음으로 미뤘어요');
+    const why = adj.excludedJoints.length ? '통증이 있어'
+      : gap.factor < 1 || p1Return ? '쉬었다 돌아온 첫 주라'
+        : adj.lightDay ? '오늘은 가벼운 날이라'
+          : deload ? '회복 주간이라'
+            : (adj.soreParts || []).length ? '근육통이 있어'
+              : adj.timeMin < 60 ? '시간이 60분보다 짧아'
+                : declineMock ? '오늘은 하지 않기로 해서' : null;
+    if (why) {
+      notices.push(`${why} 모의 AFT는 다음 운동 날로 미뤘어요`);
     } else {
       const base = blankSession({ today, sessions, phase, place, mode: 'mockAft', slotId: 'mock', slotName: '모의 AFT', checkIn });
-      return { session: mockAftSession(base, { equipment, unlockCtx }), notices: [...notices, '오늘은 모의 AFT 날이에요'], stateUpdates };
+      return { session: mockAftSession(base, { equipment, unlockCtx, states, byId }), notices: [...notices, '오늘은 모의 AFT 날이에요'], stateUpdates };
     }
   }
 
-  const deload = !home && !p1Return && isDeloadWeek({ startDate: profile.startDate, enlist, today });
   const taper = !home && phase === 'TAPER';
   let slot;
   let slotId;
@@ -189,11 +219,7 @@ export function planSession(input) {
     const id = pickExercise(si.exerciseId, { exercisesById: byId, equipment, unlockCtx, excludeIds: [...used], excludeJoints: adj.excludedJoints });
     if (!id) { session.dropped.push(si.exerciseId); continue; }
     const ex = byId[id];
-    let state = states[id] || initialState(ex);
-    if (gap.factor < 1) {
-      const g = applyGap(state, gap, ex);
-      if (g !== state) { stateUpdates[id] = g; state = g; }
-    }
+    const state = states[id] || initialState(ex);
     const variant = ex.progression && ex.progression.length ? state.variant || ex.progression[0] : null;
     if (variant && byId[variant] && byId[variant].joints.some((j) => adj.excludedJoints.includes(j))) { session.dropped.push(id); continue; }
     used.add(id);
@@ -229,7 +255,7 @@ export function planSession(input) {
     if (variant) item.variant = variant;
     if (si.aftRelated) item.aftRelated = true;
     if (si.aftEvent || ex.aft) item.aftEvent = si.aftEvent || ex.aft;
-    if (sore) item.sore = true;
+    if (sore) { item.sore = true; item.noIncrease = true; }
     if (id === 'bench_press' && needsBenchSafetyConfirm(profile)) item.safetyConfirm = true;
     if (!home && ex.increment === 'machine' && state.lastDoneDate && !done.some((s) => s.place === place && (s.items || []).some((i) => i.exerciseId === id))) {
       item.firstAtGym = true;
@@ -309,6 +335,6 @@ export function planSession(input) {
   session.lightDay = adj.lightDay;
   session.deload = deload;
   session.taper = taper;
-  session.noIncrease = adj.lightDay || deload || gap.noIncreaseSessions > 0;
+  session.noIncrease = adj.lightDay || deload || taper || gap.noIncreaseSessions > 0;
   return { session, notices, stateUpdates };
 }
