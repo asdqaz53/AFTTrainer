@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#0F1115">
+<meta name="description" content="AFT 체력 시험을 준비하는 헬스장 운동 도우미">
 <title>AFT 트레이너</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="src/ui/theme.css">
+<script type="module" src="src/ui/app.js"></script>
 </head>
 <body>
 <main id="app"></main>
+<div id="toast-root" aria-live="polite"></div>
 </body>
 </html>

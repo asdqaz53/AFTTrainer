@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인 견본 (개발용)</title>
+<link rel="stylesheet" href="../src/ui/theme.css">
+</head>
+<body>
+<main id="app"></main>
+<script type="module">
+import { h, button, chips, card, banner } from '../src/ui/components.js';
+import { toPoints } from '../src/anim/pose.js';
+import { renderFigure } from '../src/anim/figure.js';
+const theme = new URLSearchParams(location.search).get('theme') || 'dark';
+document.documentElement.setAttribute('data-theme', theme);
+const skeleton = await (await fetch('../src/data/skeleton.json')).json();
+const poses = await (await fetch('../src/data/poses.json')).json();
+const pose = poses.find((p) => p.id === 'lat_pulldown');
+const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+svg.setAttribute('viewBox', '0 0 200 200');
+svg.setAttribute('class', 'fig');
+const k = pose.keyframes[1];
+renderFigure(svg, toPoints(k.angles, k.base, skeleton), pose.equipment, { muscles: ['back'] });
+
+document.getElementById('app').append(h('main', { class: 'screen full' },
+  h('div', { class: 'topbar' }, button('그만하기', { variant: 'ghost' }), h('span', { class: 'status', text: '운동 2/5 · 세트 1/3 · 23분' })),
+  banner('warn', '무릎 통증이 3회 연속이에요. 쉬면서 진료를 받아 보세요'),
+  chips(['좋음', '보통', '피곤함'], '보통', { label: '컨디션' }),
+  h('div', { class: 'memo-strip' }, h('span', { class: 'tag', text: '메모' }), h('span', { class: 'text', text: '의자 4번, 손잡이 2칸' })),
+  h('div', { class: 'figure-box' }, svg),
+  h('div', { class: 'card-title' }, h('h2', { text: '랫풀다운' }), h('span', { class: 'pr-badge', text: '최고 42.5kg' })),
+  h('div', { class: 'row' }, h('span', { class: 'num-xl', text: '40' }), h('span', { class: 'unit', text: 'kg' }), h('span', { class: 'num-m', text: '× 10' }), h('span', { class: 'unit', text: '회' })),
+  h('div', { class: 'dots' }, h('i', { class: 'dot done' }), h('i', { class: 'dot now' }), h('i', { class: 'dot' })),
+  h('p', { class: 'muted small', text: '마지막 세트 뒤 피드백 (아무것도 미리 선택되지 않음)' }),
+  h('div', { class: 'btn-row' },
+    button('쉬웠어요', { variant: 'easy', size: 'xl', sub: '2회+ 더' }),
+    button('적당해요', { variant: 'ok', size: 'xl', sub: '1~2회' }),
+    button('힘들었어요', { variant: 'hard', size: 'xl', sub: '겨우 함' })),
+  h('div', { class: 'thumb-zone' }, button('세트 완료', { variant: 'action', size: 'xl', block: true })),
+));
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

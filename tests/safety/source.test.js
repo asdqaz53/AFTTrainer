@@ -35,6 +35,22 @@ describe('source guards', () => {
     }
   });
 
+  it('X-06 index.html에 CSP가 있고 외부 주소가 없다', () => {
+    const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+    const csp = /<meta[^>]+http-equiv=["']Content-Security-Policy["'][^>]+content="([^"]+)"/i.exec(html);
+    expect(csp, 'CSP meta 태그').toBeTruthy();
+    expect(csp[1]).toContain("default-src 'self'");
+    expect(csp[1]).toContain("script-src 'self'");
+    expect(csp[1]).not.toMatch(/unsafe-inline|unsafe-eval|https?:/);
+    expect(html).not.toMatch(/(src|href)=["']https?:\/\//i);
+    expect(html).not.toMatch(/(src|href)=["']\//); // 절대 경로 금지 (하위 경로 배포, E-13)
+    expect(html).toMatch(/<html lang="ko" data-theme="dark">/);
+    const manifest = JSON.parse(readFileSync(join(ROOT, 'manifest.webmanifest'), 'utf8'));
+    expect(manifest.start_url).toBe('./');
+    expect(manifest.scope).toBe('./');
+    for (const i of manifest.icons) expect(i.src).not.toMatch(/^\/|https?:/);
+  });
+
   it('X-08 src/core는 window·document·indexedDB·Date.now·Math.random을 쓰지 않는다', () => {
     const bad = [];
     for (const f of walk(join(ROOT, 'src/core'), ['.js'])) {
