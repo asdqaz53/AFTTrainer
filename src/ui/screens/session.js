@@ -1,6 +1,375 @@
-// 자리 표시 화면. 다음 작업에서 채운다.
-import { h } from '../components.js';
+// 운동 진행 (설계 8.0-5·6·7, 8.4): 전체 화면, 위는 읽는 정보, 아래 엄지 영역에 세트 완료·피드백
+import { h, clear, button, chips, toast, banner } from '../components.js';
+import { remainingSec } from '../../core/timer.js';
+import { formatDuration } from '../../core/units.js';
+import { personalRecords, newRecords } from '../../core/records.js';
+import { suggestAlternative } from '../../core/substitutes.js';
+import { SETUP_NOTE_MAX } from '../../store/schema.js';
+import { playPose } from '../../anim/figure.js';
+import { loadHistory } from '../history.js';
+import { byIdOf, currentIndex, nextSetIndex, displayId, restSecFor, buildItemFor, finishSession } from '../workout.js';
 
-export function render() {
-  return h('main', { class: 'screen', dataset: { screen: 'session' } }, h('h1', { text: '준비 중' }));
+
+const FEEDBACK = [
+  { value: 'easy', label: '쉬웠어요', sub: '2회+ 더', variant: 'easy' },
+  { value: 'ok', label: '적당해요', sub: '1~2회', variant: 'ok' },
+  { value: 'hard', label: '힘들었어요', sub: '겨우 함', variant: 'hard' },
+];
+
+function recordKey(item, ex) {
+  const id = displayId(item);
+  if (ex.unit === 'sec') return { key: `sec:${id}`, unit: '초' };
+  if (ex.increment === 'bodyweight') return { key: `reps:${id}`, unit: '회' };
+  return { key: `kg:${id}`, unit: 'kg' };
 }
+
+export async function render(ctx) {
+  const session = await ctx.store.currentSession();
+  if (!session) { ctx.router.replace('home'); return h('main', { class: 'screen full', dataset: { screen: 'session' } }); }
+  if (session.mode === 'mockAft') { ctx.router.replace('mock'); return h('main', { class: 'screen full', dataset: { screen: 'session' } }); }
+  const hist = await loadHistory(ctx.store);
+  const notes = Object.fromEntries((await ctx.store.list('setupNotes')).map((n) => [n.key, n]));
+  const records = personalRecords({ sessions: hist.sessions, mockTests: hist.mockTests });
+  const byId = byIdOf(ctx);
+  const root = h('main', { class: 'screen full', dataset: { screen: 'session' } });
+  const ui = { player: null, timer: null, panel: null, memoOpen: false, infoOpen: false, editReps: false };
+  const reduced = () => ctx.settings.reducedMotion || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  const save = () => ctx.store.saveCurrentSession(session).catch(() => toast('저장하지 못했어요. 진행은 화면에 남아 있어요'));
+
+  // 휴식 타이머 (U-06): 시작 시각 + 길이로 남은 시간을 계산한다
+  function startRest(item, setIdx) {
+    const idx = currentIndex(session);
+    const next = nextSetIndex(item);
+    const total = item.sets.length;
+    session.rest = {
+      id: `rest-${session.id}-${idx}-${setIdx}`,
+      startedAt: ctx.now(),
+      durationSec: restSecFor(ctx, item, setIdx),
+      nextLabel: `${next + 1}세트째 시작 (${total}세트 중)`,
+    };
+  }
+  function endRest(alert) {
+    if (!session.rest) return;
+    if (alert) ctx.alerts.restDone({ id: session.rest.id, nextLabel: session.rest.nextLabel });
+    session.rest = null;
+    save();
+    draw();
+  }
+  function tick() {
+    if (!session.rest) return;
+    const left = remainingSec(session.rest, ctx.now());
+    const num = root.querySelector('[data-remaining]');
+    if (num) { num.dataset.remaining = String(left); num.textContent = formatDuration(left); }
+    if (left <= 0) endRest(true);
+  }
+
+  function setDone() {
+    const idx = currentIndex(session);
+    const item = session.items[idx];
+    const si = nextSetIndex(item);
+    if (si >= item.sets.length) return;
+    item.sets[si].done = true;
+    const last = nextSetIndex(item) >= item.sets.length;
+    if (!last) startRest(item, si);
+    // 최고 기록: 모든 본 세트를 마친 뒤 비교 (K-01, K-03)
+    if (last) {
+      const nr = newRecords({ ...session, items: [item] }, { sessions: hist.sessions, mockTests: hist.mockTests });
+      const ex = byId[item.exerciseId];
+      const k = recordKey(item, ex).key;
+      const hit = nr.find((r) => r.key === k);
+      if (hit) item.newRecord = hit;
+    }
+    save();
+    draw();
+    toast(`${si + 1}세트 완료`, { action: { label: '되돌리기', onTap: () => {
+      item.sets[si].done = false;
+      delete item.newRecord;
+      session.rest = null;
+      save();
+      draw();
+    } } });
+  }
+
+  function finishItem(patch) {
+    const item = session.items[currentIndex(session)];
+    Object.assign(item, patch, { finished: true });
+    session.rest = null;
+    ui.panel = null;
+    ui.memoOpen = false;
+    ui.infoOpen = false;
+    ui.editReps = false;
+    save();
+    draw();
+  }
+
+  async function finishAll() {
+    const result = await finishSession(ctx, session, hist);
+    ctx.lastSummary = { ...result, notices: session.notices || [] };
+    ctx.sessionActive = false;
+    ctx.navigate('summary');
+  }
+
+  async function quit() {
+    const back = h('div', { class: 'modal-back', role: 'dialog', 'aria-modal': 'true' });
+    const close = () => back.remove();
+    back.appendChild(h('div', { class: 'modal' },
+      h('h2', { text: '운동을 그만할까요?' }),
+      h('p', { class: 'muted', text: '나중에 이어서 하거나, 여기까지 한 것만 기록할 수 있어요.' }),
+      button('나중에 이어서', { block: true, onTap: () => { close(); ctx.navigate('home'); } }),
+      button('여기서 끝내기', { variant: 'action', block: true, onTap: () => { close(); finishAll(); } }),
+      button('계속하기', { variant: 'ghost', block: true, onTap: close })));
+    document.body.appendChild(back);
+  }
+
+  function skipPanel(item) {
+    const box = h('section', { class: 'card', dataset: { skip: '' } }, h('h3', { text: '왜 건너뛰나요?' }));
+    if (ui.panel && ui.panel.alt) {
+      const alt = byId[ui.panel.alt];
+      box.append(
+        h('p', { text: `대신 ${alt.name} 어때요?` }),
+        h('div', { class: 'btn-row' },
+          button('이걸로 바꾸기', { variant: 'action', onTap: () => {
+            const idx = currentIndex(session);
+            session.items[idx] = buildItemFor(ctx, hist.states, ui.panel.alt, item);
+            ui.panel = null;
+            save();
+            draw();
+          } }),
+          button('그냥 건너뛰기', { onTap: () => finishItem({ skipped: 'busy' }) })));
+      return box;
+    }
+    if (ui.panel && ui.panel.noAlt) box.appendChild(h('p', { class: 'muted', text: '지금 바꿀 만한 운동이 없어요.' }));
+    box.appendChild(h('div', { class: 'btn-row' },
+      button('기구 사용 중', { onTap: () => {
+        const gym = ctx.profile.gyms.find((g) => g.id === session.place);
+        const alt = suggestAlternative(item.exerciseId, session.items.map((i) => i.exerciseId), {
+          exercisesById: byId, equipment: session.place === 'home' ? [] : gym ? gym.equipment : [],
+          unlockCtx: { p1WeeksDone: 99, formChecked: ctx.profile.formChecked || {} }, excludeIds: [], excludeJoints: [],
+        });
+        ui.panel = alt ? { alt } : { noAlt: true };
+        if (!alt) { finishItem({ skipped: 'busy' }); return; }
+        draw();
+      } }),
+      button('아픔', { variant: 'danger', onTap: () => { toast('아프면 무리하지 마세요. 계속 아프면 진료를 받아 보세요'); finishItem({ skipped: 'pain' }); } }),
+      button('시간 없음', { onTap: () => finishItem({ skipped: 'time' }) })));
+    box.appendChild(button('취소', { variant: 'ghost', block: true, onTap: () => { ui.panel = null; draw(); } }));
+    return box;
+  }
+
+  function memoRow(item) {
+    const gymId = session.place;
+    const key = `${gymId}|${item.exerciseId}`;
+    const note = notes[key];
+    if (ui.memoOpen) {
+      const ta = h('textarea', { class: 'input', 'aria-label': '세팅 메모', maxlength: String(SETUP_NOTE_MAX), placeholder: '예: 의자 4번, 손잡이 2칸' });
+      ta.value = note ? note.text : '';
+      return h('div', { class: 'stack' }, ta, h('div', { class: 'btn-row' },
+        button('취소', { onTap: () => { ui.memoOpen = false; draw(); } }),
+        button('메모 저장', { variant: 'action', onTap: async () => {
+          const text = ta.value.trim().slice(0, SETUP_NOTE_MAX);
+          const obj = { schemaVersion: 1, key, gymId, exerciseId: item.exerciseId, text };
+          await ctx.store.put('setupNotes', obj);
+          notes[key] = obj;
+          ui.memoOpen = false;
+          draw();
+        } })));
+    }
+    return h('div', { class: 'memo-strip' },
+      h('span', { class: 'tag', text: '메모' }),
+      h('span', { class: 'text', text: note && note.text ? note.text : '기구 세팅을 적어 두면 다음에 보여요' }),
+      button('메모', { variant: 'ghost', onTap: () => { ui.memoOpen = true; draw(); } }));
+  }
+
+  function infoPanel(ex) {
+    const q = encodeURIComponent(`${ex.name} 자세`);
+    return h('section', { class: 'card' },
+      h('h3', { text: '핵심 포인트' }), h('ul', { class: 'stack' }, ...ex.cues.map((c) => h('li', { text: c }))),
+      h('h3', { text: '흔한 실수' }), h('ul', { class: 'stack' }, ...ex.mistakes.map((c) => h('li', { text: c }))),
+      h('p', { text: `호흡: ${ex.breathing}` }),
+      h('p', { class: 'muted', text: `기구: ${ex.setup}` }),
+      h('a', { href: `https://www.youtube.com/results?search_query=${q}`, target: '_blank', rel: 'noopener noreferrer', class: 'btn btn-ghost' }, '영상으로 더 보기 (인터넷 필요)'));
+  }
+
+  function figure(ex) {
+    const box = h('div', { class: reduced() ? 'figure-box static' : 'figure-box', dataset: { figure: ex.id } });
+    const pose = ex.anim ? ctx.data.poses.find((p) => p.id === ex.anim) : null;
+    if (!pose) {
+      box.appendChild(h('p', { class: 'muted center', text: '동작 그림이 아직 없어요. 아래 주의점을 보세요.' }));
+      return box;
+    }
+    if (ui.player) ui.player.stop();
+    ui.player = playPose(box, pose, ctx.data.skeleton, { reducedMotion: reduced(), muscles: ex.muscles });
+    return box;
+  }
+
+  function strengthView(item) {
+    const ex = byId[displayId(item)] || byId[item.exerciseId];
+    const base = byId[item.exerciseId];
+    const si = nextSetIndex(item);
+    const finishedSets = si >= item.sets.length;
+    const set = item.sets[Math.min(si, item.sets.length - 1)];
+    const warmCount = item.sets.filter((s) => s.warmup).length;
+    const { key, unit } = recordKey(item, base);
+    const prev = records[key];
+    const els = [];
+    if (session.place !== 'home' || item.kind !== 'warmup') els.push(memoRow(item));
+    els.push(figure(ex));
+    els.push(h('div', { class: 'card-title' },
+      h('h2', { dataset: { exName: '' }, text: ex.name }),
+      item.newRecord ? h('span', { class: 'pr-badge new', text: `최고 기록! ${item.newRecord.value}${unit}` })
+        : prev ? h('span', { class: 'pr-badge', text: `최고 ${prev.value}${unit}` }) : null));
+    if (item.replaced) els.push(h('p', { class: 'muted small', text: `${byId[item.replaced].name} 대신` }));
+    if (item.firstAtGym) els.push(banner('info', '이 헬스장에서 처음 쓰는 기구예요. 가볍게 시작해서 맞추세요'));
+    if (item.safetyConfirm) els.push(banner('warn', '벤치프레스는 안전바를 가슴보다 조금 아래에 걸거나 보조자와 함께 하세요'));
+    if (item.sore) els.push(h('p', { class: 'muted small', text: '근육통이 있어 무게를 20% 낮췄어요' }));
+    const big = h('div', { class: 'row' });
+    if (typeof set.targetKg === 'number') big.append(h('span', { class: 'num-xl', text: String(set.targetKg) }), h('span', { class: 'unit', text: 'kg' }));
+    if (set.targetSec != null) big.append(h('span', { class: typeof set.targetKg === 'number' ? 'num-m' : 'num-xl', text: String(set.targetSec) }), h('span', { class: 'unit', text: '초' }));
+    else big.append(h('span', { class: typeof set.targetKg === 'number' ? 'num-m' : 'num-xl', text: `${typeof set.targetKg === 'number' ? '× ' : ''}${set.targetReps}` }), h('span', { class: 'unit', text: '회' }));
+    els.push(big);
+    const label = finishedSets ? '세트 끝' : set.warmup ? `준비 세트 ${si + 1}/${warmCount} (가볍게)` : `세트 ${si - warmCount + 1}/${item.sets.length - warmCount}`;
+    const dots = h('div', { class: 'dots', 'aria-label': label });
+    item.sets.forEach((s, i) => dots.appendChild(h('i', { class: `dot${s.done ? ' done' : i === si ? ' now' : ''}` })));
+    els.push(h('div', { class: 'row' }, h('span', { dataset: { setLabel: '' }, class: 'muted', text: label }), dots));
+    els.push(h('div', { class: 'btn-row' },
+      button(ui.infoOpen ? '주의점 닫기' : '주의점', { variant: 'ghost', onTap: () => { ui.infoOpen = !ui.infoOpen; draw(); } }),
+      button('건너뛰기', { variant: 'ghost', onTap: () => { ui.panel = ui.panel ? null : {}; draw(); } })));
+    if (ui.infoOpen) els.push(infoPanel(ex));
+    if (ui.panel) els.push(skipPanel(item));
+
+    // 못 채운 세트 고치기 (설계 6.4: 세트 체크 = 목표 성공, 못 채운 세트는 실제 횟수로 고친다)
+    const lastDone = [...item.sets].map((s, i) => [s, i]).filter(([s]) => s.done && !s.warmup).pop();
+    if (lastDone && ui.editReps) {
+      const [s] = lastDone;
+      const target = s.targetSec != null ? s.targetSec : s.targetReps;
+      const values = [];
+      for (let v = Math.max(0, target - 6); v <= target; v++) values.push(v);
+      els.push(h('section', { class: 'card' }, h('p', { text: '방금 세트를 실제로 몇 번 했나요?' }),
+        chips(values.map((v) => ({ value: v, label: `${v}${s.targetSec != null ? '초' : '회'}` })), typeof s.reps === 'number' ? s.reps : target, {
+          label: '실제 횟수',
+          onChange: (v) => { if (s.targetSec != null) s.sec = v; else s.reps = v; delete item.newRecord; save(); ui.editReps = false; draw(); },
+        })));
+    }
+
+    const zone = h('div', { class: 'thumb-zone' });
+    if (!finishedSets) {
+      zone.appendChild(button('세트 완료', { variant: 'action', size: 'xl', block: true, onTap: setDone }));
+      if (lastDone) zone.appendChild(button('방금 세트 횟수 고치기', { variant: 'ghost', block: true, onTap: () => { ui.editReps = !ui.editReps; draw(); } }));
+    } else {
+      zone.appendChild(h('p', { class: 'muted small center', text: '마지막 세트, 어땠나요?' }));
+      zone.appendChild(h('div', { class: 'btn-row', dataset: { feedback: '' } }, ...FEEDBACK.map((f) => button(f.label, {
+        variant: f.variant, size: 'xl', sub: f.sub, attrs: { 'aria-pressed': 'false' }, onTap: () => finishItem({ feedback: f.value }),
+      }))));
+      zone.appendChild(h('div', { class: 'btn-row' },
+        button('횟수 고치기', { variant: 'ghost', onTap: () => { ui.editReps = !ui.editReps; draw(); } }),
+        button('피드백 없이 넘어가기', { variant: 'ghost', onTap: () => finishItem({ feedback: null }) })));
+    }
+    return { body: els, zone };
+  }
+
+  function simpleView(item, label, sub) {
+    const ex = byId[item.exerciseId];
+    const els = [figure(ex), h('h2', { dataset: { exName: '' }, text: ex.name }), h('p', { class: 'muted', text: sub })];
+    if (ui.infoOpen) els.push(infoPanel(ex));
+    els.push(button(ui.infoOpen ? '주의점 닫기' : '주의점', { variant: 'ghost', onTap: () => { ui.infoOpen = !ui.infoOpen; draw(); } }));
+    const zone = h('div', { class: 'thumb-zone' },
+      button(label, { variant: 'action', size: 'xl', block: true, onTap: () => { item.sets.forEach((s) => { s.done = true; }); finishItem({}); } }),
+      button('건너뛰기', { variant: 'ghost', block: true, onTap: () => finishItem({ skipped: 'time' }) }));
+    return { body: els, zone };
+  }
+
+  function cardioView(item) {
+    const ex = byId[item.exerciseId];
+    const run = item.run;
+    const els = [figure(ex), h('h2', { dataset: { exName: '' }, text: item.outdoor ? '야외 달리기' : ex.name })];
+    if (run) {
+      els.push(h('ul', { class: 'list' }, ...run.segments.map((s) => h('li', { class: 'list-item' },
+        h('span', { class: 'grow', text: s.label }), h('span', { text: formatDuration(s.sec) }), s.kmh ? h('span', { class: 'muted', text: `시속 ${s.kmh}` }) : null))));
+      if (run.distanceKm) els.push(h('p', { class: 'muted', text: `약 ${run.distanceKm.toFixed(1)} km` }));
+    }
+    const ran = item.sets.some((s) => s.done);
+    const zone = h('div', { class: 'thumb-zone' });
+    if (!ran) {
+      zone.appendChild(button('러닝 시작', { variant: 'action', size: 'xl', block: true, onTap: () => ctx.navigate('session', { run: '1' }) }));
+      zone.appendChild(button('다 했어요', { block: true, onTap: () => { item.sets.forEach((s) => { s.done = true; }); save(); draw(); } }));
+      zone.appendChild(button('건너뛰기', { variant: 'ghost', block: true, onTap: () => finishItem({ skipped: 'time' }) }));
+    } else {
+      zone.appendChild(h('p', { class: 'muted small center', text: '오늘 달리기, 어땠나요?' }));
+      zone.appendChild(h('div', { class: 'btn-row', dataset: { feedback: '' } }, ...FEEDBACK.map((f) => button(f.label, { variant: f.variant, size: 'xl', sub: f.value === 'easy' ? '여유 있음' : f.value === 'ok' ? '할 만함' : '벅참', attrs: { 'aria-pressed': 'false' }, onTap: () => finishItem({ feedback: f.value }) }))));
+    }
+    return { body: els, zone };
+  }
+
+  function restView() {
+    const r = session.rest;
+    const left = remainingSec(r, ctx.now());
+    return [
+      h('div', { class: 'spacer' }),
+      h('div', { class: 'stack center', dataset: { screenRest: '' } },
+        h('p', { class: 'muted', text: '쉬는 시간' }),
+        h('div', { class: 'num-xl', dataset: { remaining: String(left) }, text: formatDuration(left) }),
+        h('p', { text: `다음: ${r.nextLabel}` })),
+      h('div', { class: 'spacer' }),
+      h('div', { class: 'thumb-zone' }, h('div', { class: 'btn-row' },
+        button('+30초', { size: 'xl', onTap: () => { r.durationSec += 30; save(); tick(); } }),
+        button('바로 시작', { variant: 'action', size: 'xl', onTap: () => endRest(false) }))),
+    ];
+  }
+
+  function draw() {
+    if (ui.player) { ui.player.stop(); ui.player = null; }
+    clear(root);
+    const idx = currentIndex(session);
+    const total = session.items.length;
+    const item = session.items[idx];
+    const minutes = Math.floor((ctx.now() - (session.startedAt || ctx.now())) / 60000);
+    const setInfo = item && item.sets.length > 1 ? ` · 세트 ${Math.min(nextSetIndex(item) + 1, item.sets.length)}/${item.sets.length}` : '';
+    root.appendChild(h('div', { class: 'topbar' },
+      button('그만하기', { variant: 'ghost', onTap: quit }),
+      h('span', { class: 'status', text: `운동 ${Math.min(idx + 1, total)}/${total}${setInfo} · ${minutes}분` })));
+    if (session.notices && session.notices.length && idx <= 2) {
+      for (const n of session.notices) if (/병원|통증|쉬었어요|가벼운 날|회복/.test(n)) root.appendChild(banner(/병원|통증/.test(n) ? 'warn' : 'info', n));
+    }
+    if (!item) {
+      root.append(h('h1', { text: '오늘 운동을 다 했어요' }), h('div', { class: 'spacer' }),
+        h('div', { class: 'thumb-zone' }, button('운동 끝내기', { variant: 'action', size: 'xl', block: true, onTap: finishAll })));
+      return;
+    }
+    if (session.rest) {
+      root.classList.add('resting');
+      root.append(...restView());
+      return;
+    }
+    root.classList.remove('resting');
+    let view;
+    if (item.kind === 'warmup') view = simpleView(item, '다 했어요', item.exerciseId === 'march_in_place' ? '제자리 걷기 5분 (러닝머신 걷기도 좋아요)' : '다리 앞뒤 흔들기 양쪽 10회씩 2번');
+    else if (item.kind === 'cardio') view = cardioView(item);
+    else view = strengthView(item);
+    root.append(...view.body, h('div', { class: 'spacer' }), view.zone);
+  }
+
+  ctx.sessionActive = true;
+  draw();
+
+  // 화면에 붙은 뒤: 타이머, Wake Lock, 화면 복귀 처리
+  ui.timer = setInterval(tick, 250);
+  let lock = null;
+  const wantLock = async () => {
+    if (!ctx.settings.wakeLock || !navigator.wakeLock || document.visibilityState !== 'visible') return;
+    try { lock = await navigator.wakeLock.request('screen'); } catch { lock = null; }
+  };
+  const onVis = () => { if (document.visibilityState === 'visible') { tick(); wantLock(); } else tick(); };
+  document.addEventListener('visibilitychange', onVis);
+  wantLock();
+  ctx.cleanup = () => {
+    clearInterval(ui.timer);
+    if (ui.player) ui.player.stop();
+    document.removeEventListener('visibilitychange', onVis);
+    if (lock) { try { lock.release(); } catch { /* 무시 */ } lock = null; }
+    ctx.sessionActive = false;
+  };
+  return root;
+}
+
+

@@ -2,7 +2,7 @@
 // 새 버전은 앱이 'skipWaiting' 메시지를 보낼 때만 적용한다 (운동 중에는 바꾸지 않음, E-10).
 /* eslint-env serviceworker */
 // STAMP-BEGIN (npm run stamp가 쓴다. 직접 고치지 않는다)
-const VERSION = '92d46ea681b5';
+const VERSION = 'cf78b5e27823';
 const FILES = [
  "./",
  "./index.html",
@@ -53,6 +53,7 @@ const FILES = [
  "./src/ui/screens/summary.js",
  "./src/ui/theme.css",
  "./src/ui/time.js",
+ "./src/ui/workout.js",
  "./src/version.js",
  "./icons/icon-192.png",
  "./icons/icon-512.png",

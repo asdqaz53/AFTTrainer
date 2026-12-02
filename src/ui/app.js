@@ -126,10 +126,11 @@ async function start() {
     const token = ++renderToken;
     tabbar.hidden = FULLSCREEN.includes(target) || !ctx.profile;
     for (const b of tabbar.querySelectorAll('.tab')) b.setAttribute('aria-current', b.dataset.tab === target ? 'page' : 'false');
+    // 이전 화면의 타이머·Wake Lock을 먼저 정리한다. 새 화면은 render 안에서 자기 cleanup을 등록한다
+    if (ctx.cleanup) { try { ctx.cleanup(); } catch { /* 무시 */ } ctx.cleanup = null; }
     const mod = await SCREENS[target]();
     const el = await mod.render(ctx, params);
-    if (token !== renderToken) return; // 그 사이 다른 화면으로 이동함
-    if (ctx.cleanup) { try { ctx.cleanup(); } catch { /* 무시 */ } ctx.cleanup = null; }
+    if (token !== renderToken) { if (ctx.cleanup) { try { ctx.cleanup(); } catch { /* 무시 */ } ctx.cleanup = null; } return; }
     clear(root).appendChild(el);
     if (mod.mounted) mod.mounted(ctx, el, params);
     window.scrollTo(0, 0);

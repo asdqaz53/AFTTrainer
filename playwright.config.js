@@ -11,6 +11,7 @@ export default defineConfig({
     timezoneId: 'Asia/Seoul',
     colorScheme: 'dark',
     serviceWorkers: 'block',
+    screenshot: 'only-on-failure',
   },
   webServer: {
     command: 'node tools/serve.mjs',

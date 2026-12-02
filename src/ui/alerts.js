@@ -99,9 +99,13 @@ export function browserAlertParts({ win, loadBinary, onPopup }) {
   };
   const notifier = {
     permission: () => (win.Notification ? win.Notification.permission : 'denied'),
-    show: (title, opts) => (win.navigator.serviceWorker && win.navigator.serviceWorker.ready
-      ? win.navigator.serviceWorker.ready.then((reg) => reg.showNotification(title, { ...opts, icon: './icons/icon-192.png', silent: false }))
-      : Promise.reject(new Error('no sw'))),
+    // 서비스 워커가 페이지를 맡고 있으면 그쪽으로(안드로이드는 이 방법만 됨), 아니면 Notification 생성자로
+    show: (title, opts) => {
+      const o = { ...opts, icon: './icons/icon-192.png', silent: false };
+      const sw = win.navigator.serviceWorker;
+      if (sw && sw.controller) return sw.ready.then((reg) => reg.showNotification(title, o));
+      return Promise.resolve(new win.Notification(title, o));
+    },
   };
   const speak = win.speechSynthesis && win.SpeechSynthesisUtterance ? {
     voices: () => win.speechSynthesis.getVoices(),
