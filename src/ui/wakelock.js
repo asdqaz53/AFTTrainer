@@ -4,7 +4,12 @@ export function holdWakeLock(ctx) {
   let active = true;
   const want = async () => {
     if (!active || !ctx.settings.wakeLock || !navigator.wakeLock || document.visibilityState !== 'visible') return;
-    try { lock = await navigator.wakeLock.request('screen'); } catch { lock = null; }
+    try {
+      const l = await navigator.wakeLock.request('screen');
+      // 기다리는 사이 화면을 떠났으면 바로 놓는다
+      if (!active) { l.release(); return; }
+      lock = l;
+    } catch { lock = null; }
   };
   const onVis = () => { if (document.visibilityState === 'visible') want(); };
   document.addEventListener('visibilitychange', onVis);

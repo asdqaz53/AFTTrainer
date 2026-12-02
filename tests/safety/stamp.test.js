@@ -32,3 +32,11 @@ describe('service worker stamp', () => {
     expect(a.version).toMatch(/^[0-9a-f]{12}$/);
   });
 });
+
+describe('service worker behaviour', () => {
+  it('X-07b 설치 때 HTTP 캐시를 건너뛰고 새 파일을 받는다, 알림을 누르면 앱으로', () => {
+    const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
+    expect(sw).toMatch(/cache: 'reload'/);
+    expect(sw).toMatch(/notificationclick/);
+  });
+});

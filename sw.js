@@ -2,7 +2,7 @@
 // 새 버전은 앱이 'skipWaiting' 메시지를 보낼 때만 적용한다 (운동 중에는 바꾸지 않음, E-10).
 /* eslint-env serviceworker */
 // STAMP-BEGIN (npm run stamp가 쓴다. 직접 고치지 않는다)
-const VERSION = '76caf7c51a17';
+const VERSION = 'd0e91fc9fdae';
 const FILES = [
  "./",
  "./index.html",
@@ -70,7 +70,8 @@ const FILES = [
 const CACHE = `aft-${VERSION}`;
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
+  // HTTP 캐시(GitHub Pages는 10분)를 건너뛰어 새 버전 파일을 확실히 받는다
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', (event) => {
@@ -93,4 +94,13 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: true })).then((hit) => hit || fetch(req)),
   );
+});
+
+// 시스템 알림(휴식 끝 등)을 누르면 열려 있는 앱으로 돌아가거나 새로 연다
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    for (const c of list) if ('focus' in c) return c.focus();
+    return self.clients.openWindow('./');
+  }));
 });
