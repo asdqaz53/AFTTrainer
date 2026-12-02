@@ -5,12 +5,9 @@ import { h, clear, icon, alertPopup } from './components.js';
 import { createAlerts, browserAlertParts } from './alerts.js';
 import { loadAppData, loadBinary } from './loaddata.js';
 import { localToday, nowMs, nowIso } from './time.js';
+import { DEFAULT_SETTINGS } from './defaults.js';
 
-export const DEFAULT_SETTINGS = {
-  schemaVersion: 1, id: 'app', lastBackupAt: null, firstUseAt: null, theme: 'dark', restSecDefault: null,
-  alertSound: 'beep-1', alertVolume: 1, voiceGuide: false, systemNotify: true, vibration: false, wakeLock: true,
-  reducedMotion: false, appVersionSeen: null, splitScreenTipShown: false,
-};
+export { DEFAULT_SETTINGS };
 
 const TAB_LABELS = { home: '홈', records: '기록', mock: '모의 AFT', settings: '설정' };
 const TAB_ICONS = { home: 'home', records: 'records', mock: 'mock', settings: 'settings' };
