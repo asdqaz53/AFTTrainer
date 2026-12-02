@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포즈 편집기 (개발용)</title>
+<style>
+  :root { --bg:#111418; --fg:#e8ecf1; --muted:#8a96a3; --accent:#4cc38a; --card:#1b2026; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.4 system-ui, sans-serif; }
+  main { display:grid; grid-template-columns: minmax(280px, 420px) 1fr; gap:16px; padding:16px; }
+  svg.fig { width:100%; aspect-ratio:1; background:var(--card); border-radius:12px; }
+  .fig-bone { stroke:var(--fg); stroke-width:5; stroke-linecap:round; }
+  .fig-hl { stroke:var(--accent); }
+  .fig-head { fill:none; stroke:var(--fg); stroke-width:4; }
+  .fig-eq { fill:none; stroke:var(--muted); stroke-width:3; }
+  label { display:grid; grid-template-columns: 90px 1fr 48px; align-items:center; gap:8px; margin:4px 0; }
+  button { min-height:44px; margin:4px 4px 4px 0; padding:0 12px; background:var(--card); color:var(--fg); border:1px solid var(--muted); border-radius:8px; }
+  button.on { border-color:var(--accent); color:var(--accent); }
+  textarea { width:100%; height:220px; background:var(--card); color:var(--fg); border:1px solid var(--muted); border-radius:8px; font:13px monospace; }
+  #kfs button { min-width:56px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <svg id="view" class="fig" viewBox="0 0 200 200"></svg>
+    <div>
+      <button id="play">재생</button>
+      <label>길이(ms) <input id="dur" type="number" value="2400" step="100"></label>
+      <label>장비 <input id="eq" value="floor"></label>
+    </div>
+  </section>
+  <section>
+    <div id="kfs"></div>
+    <button id="add">키프레임 추가</button>
+    <button id="del">선택 삭제</button>
+    <div id="sliders"></div>
+    <button id="copy">JSON 복사</button>
+    <button id="load">JSON 불러오기</button>
+    <textarea id="json" spellcheck="false"></textarea>
+  </section>
+</main>
+<script type="module">
+import { ANGLE_KEYS, interpolate, toPoints } from '../src/anim/pose.js';
+import { renderFigure } from '../src/anim/figure.js';
+
+const skeleton = await (await fetch('../src/data/skeleton.json')).json();
+const view = document.getElementById('view');
+const pose = { id: 'new_pose', durationMs: 2400, equipment: ['floor'], keyframes: [
+  { t: 0, angles: { trunk: 0, neck: 0, shoulder: 0, elbow: 0, hip: 0, knee: 0, ankle: 0 }, base: { x: 100, y: 100 } },
+] };
+let sel = 0;
+let playing = false;
+let start = 0;
+
+const sliders = document.getElementById('sliders');
+const inputs = {};
+for (const k of [...ANGLE_KEYS, 'x', 'y', 't']) {
+  const range = k === 't' ? [0, 0.99] : k === 'x' || k === 'y' ? [0, 200] : skeleton.ranges[k];
+  const lab = document.createElement('label');
+  const inp = document.createElement('input');
+  inp.type = 'range'; inp.min = range[0]; inp.max = range[1]; inp.step = k === 't' ? 0.01 : 1;
+  const out = document.createElement('span');
+  lab.append(k, inp, out);
+  sliders.append(lab);
+  inputs[k] = { inp, out };
+  inp.addEventListener('input', () => {
+    const f = pose.keyframes[sel];
+    const v = Number(inp.value);
+    if (k === 'x' || k === 'y') f.base[k] = v; else if (k === 't') f.t = sel === 0 ? 0 : v; else f.angles[k] = v;
+    out.textContent = String(v);
+    draw();
+  });
+}
+
+function syncSliders() {
+  const f = pose.keyframes[sel];
+  for (const k of Object.keys(inputs)) {
+    const v = k === 'x' || k === 'y' ? f.base[k] : k === 't' ? f.t : f.angles[k];
+    inputs[k].inp.value = v; inputs[k].out.textContent = String(v);
+  }
+}
+
+function renderList() {
+  const box = document.getElementById('kfs');
+  box.textContent = '';
+  pose.keyframes.forEach((f, i) => {
+    const b = document.createElement('button');
+    b.textContent = `#${i} t=${f.t}`;
+    if (i === sel) b.className = 'on';
+    b.onclick = () => { sel = i; renderList(); syncSliders(); draw(); };
+    box.append(b);
+  });
+}
+
+function draw(now) {
+  pose.durationMs = Number(document.getElementById('dur').value) || 2400;
+  pose.equipment = document.getElementById('eq').value.split(',').map((s) => s.trim()).filter(Boolean);
+  const f = playing ? interpolate(pose, (now || performance.now()) - start) : pose.keyframes[sel];
+  renderFigure(view, toPoints(f.angles, f.base, skeleton), pose.equipment, {});
+  document.getElementById('json').value = JSON.stringify(pose, null, 1);
+}
+
+function loop(now) { if (!playing) return; draw(now); requestAnimationFrame(loop); }
+
+document.getElementById('play').onclick = (e) => {
+  playing = !playing; e.target.textContent = playing ? '정지' : '재생';
+  start = performance.now();
+  if (playing) requestAnimationFrame(loop); else draw();
+};
+document.getElementById('add').onclick = () => {
+  const last = pose.keyframes[pose.keyframes.length - 1];
+  pose.keyframes.push({ t: Math.min(0.99, Math.round((last.t + 0.25) * 100) / 100), angles: { ...last.angles }, base: { ...last.base } });
+  sel = pose.keyframes.length - 1; renderList(); syncSliders(); draw();
+};
+document.getElementById('del').onclick = () => {
+  if (pose.keyframes.length <= 1 || sel === 0) return;
+  pose.keyframes.splice(sel, 1); sel = 0; renderList(); syncSliders(); draw();
+};
+document.getElementById('copy').onclick = () => navigator.clipboard.writeText(document.getElementById('json').value);
+document.getElementById('load').onclick = () => {
+  const p = JSON.parse(document.getElementById('json').value);
+  Object.assign(pose, p); sel = 0; renderList(); syncSliders(); draw();
+};
+renderList(); syncSliders(); draw();
+</script>
+</body>
+</html>
