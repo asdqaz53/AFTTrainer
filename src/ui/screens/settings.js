@@ -66,6 +66,7 @@ function profileEditor(ctx, onDone) {
         const br = birth.read();
         if (!hr.ok || !br.ok || !Number.isInteger(br.value)) return;
         if ((year && !month) || (!year && month)) { err.textContent = '입대 연도와 달을 둘 다 골라 주세요'; return; }
+        if (year && `${year}-${String(month).padStart(2, '0')}` < ctx.today().slice(0, 7)) { err.textContent = '지난 달은 고를 수 없어요'; return; }
         const next = { ...p, heightCm: hr.value, birthYear: br.value, sex, standard, daysPerWeek: days, enlistTarget: year ? { year, month } : null };
         const v = validateProfile(next);
         if (!v.ok) { err.textContent = v.errors.join(', '); return; }
@@ -176,9 +177,15 @@ export async function render(ctx) {
         if (!first) return;
         const second = await confirmDialog('정말 지울까요?', { ok: '모두 지우기', danger: true });
         if (!second) return;
-        await ctx.store.snapshot('before-wipe');
-        await ctx.store.replaceAll({ profile: null, bodyLogs: [], checkIns: [], sessions: [], exerciseStates: [], mockTests: [], setupNotes: [], settings: { ...ctx.settings, lastBackupAt: null } });
-        await ctx.store.saveCurrentSession(null);
+        try {
+          await ctx.store.replaceAll({ profile: null, bodyLogs: [], checkIns: [], sessions: [], exerciseStates: [], mockTests: [], setupNotes: [], settings: { ...ctx.settings, lastBackupAt: null, firstUseAt: ctx.today(), splitScreenTipShown: false } });
+          await ctx.store.clear('snapshots');
+          await ctx.store.saveCurrentSession(null);
+        } catch (e) {
+          toast(`지우지 못했어요: ${e.message}`);
+          return;
+        }
+        ctx.settings = { ...ctx.settings, lastBackupAt: null, firstUseAt: ctx.today(), splitScreenTipShown: false };
         ctx.profile = null;
         ctx.navigate('onboarding');
       } })));

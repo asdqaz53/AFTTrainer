@@ -1,6 +1,9 @@
 // 세션 끝 요약: 오늘 세운 최고 기록과 다음 무게 변화 (설계 8.4)
 import { h, button, card } from '../components.js';
 import { exerciseName } from '../history.js';
+import { formatDuration } from '../../core/units.js';
+
+const AFT_NAMES = { MDL: '데드리프트', HRP: '핸드릴리즈 푸쉬업', SDC: '스프린트·드래그·캐리', PLK: '플랭크', '2MR': '2마일' };
 
 export function recordLabel(ctx, key, value) {
   const [kind, id] = key.includes(':') ? key.split(':') : [key, ''];
@@ -9,7 +12,9 @@ export function recordLabel(ctx, key, value) {
   if (kind === 'reps') return `${name} ${value}회`;
   if (kind === 'sec') return `${name} ${value}초`;
   if (key === 'runMaxKm') return `한 번에 가장 멀리 ${value.toFixed(2)} km`;
-  return `${key} ${value}`;
+  if (key === 'run2mi') return `2마일 ${formatDuration(value)}`;
+  if (kind === 'aft') return id === 'total' ? `모의 AFT 총점 ${value}점` : `모의 AFT ${AFT_NAMES[id] || id} ${value}점`;
+  return `${value}`;
 }
 
 export function render(ctx) {

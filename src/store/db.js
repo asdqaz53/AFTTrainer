@@ -113,6 +113,23 @@ export async function openStore({ indexedDB, name = 'aft-trainer', migrations = 
       }
       await done(t);
     },
+    // 여러 객체를 한 트랜잭션에: 세션 끝내기(운동 상태 + 세션 + 진행 중 세션 지우기)가 반만 되지 않게
+    async commit(puts, { clearCurrent = false } = {}) {
+      for (const [s, obj] of puts) {
+        const r = validate(s, obj);
+        if (!r.ok) throw new Error(`저장할 수 없어요: ${r.errors.join(', ')}`);
+      }
+      const names = [...new Set([...puts.map(([s]) => s), 'meta'])];
+      const t = tx(names, 'readwrite');
+      for (const [s, obj] of puts) t.objectStore(s).put(obj);
+      if (clearCurrent) t.objectStore('meta').delete('currentSession');
+      await done(t);
+    },
+    async clear(s) {
+      const t = tx([s], 'readwrite');
+      t.objectStore(s).clear();
+      await done(t);
+    },
     async snapshot(label) {
       const dump = await store.dumpAll();
       const t = tx(['snapshots'], 'readwrite');

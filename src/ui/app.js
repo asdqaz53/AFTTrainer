@@ -1,7 +1,7 @@
 // 앱 시작 (설계 8, 13). 순서: 테마 → 저장소 열기 → 못 열면 안내 → 프로필 없으면 첫 설정 → 홈.
 import { openStore } from '../store/db.js';
 import { createRouter, TABS, FULLSCREEN } from './router.js';
-import { h, clear, icon, alertPopup } from './components.js';
+import { h, clear, icon, alertPopup, closeToasts } from './components.js';
 import { createAlerts, browserAlertParts } from './alerts.js';
 import { loadAppData, loadBinary } from './loaddata.js';
 import { localToday, nowMs, nowIso } from './time.js';
@@ -123,6 +123,8 @@ async function start() {
     if (target !== name) { router.replace(target); return; }
     const token = ++renderToken;
     tabbar.hidden = FULLSCREEN.includes(target) || !ctx.profile;
+    document.body.classList.toggle('fullscreen', FULLSCREEN.includes(target));
+    closeToasts();
     for (const b of tabbar.querySelectorAll('.tab')) b.setAttribute('aria-current', b.dataset.tab === target ? 'page' : 'false');
     // 이전 화면의 타이머·Wake Lock을 먼저 정리한다. 새 화면은 render 안에서 자기 cleanup을 등록한다
     if (ctx.cleanup) { try { ctx.cleanup(); } catch { /* 무시 */ } ctx.cleanup = null; }

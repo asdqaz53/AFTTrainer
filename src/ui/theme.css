@@ -25,11 +25,11 @@
   --line: #D9DDE3;
   --text: #111827;
   --muted: #4B5563;
-  --action: #059669;
+  --action: #047857;
   --on-action: #FFFFFF;
-  --easy: #059669;
+  --easy: #047857;
   --ok: #2563EB;
-  --hard: #EA580C;
+  --hard: #C2410C;
   --on-feedback: #FFFFFF;
   --memo: #B45309;
   --pr: #A16207;
@@ -146,7 +146,7 @@ a { color: var(--ok); }
 .btn-link { min-height: 56px; background: none; border: none; color: var(--ok); font: inherit; font-weight: 600; padding: 0 calc(2 * var(--u)); }
 
 /* 칩: 체크인 선택지 */
-.chips { display: flex; flex-wrap: wrap; gap: calc(2 * var(--u)); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--gap); }
 .chip {
   min-height: 56px;
   min-width: 64px;
@@ -369,3 +369,14 @@ textarea.input { padding: calc(3 * var(--u)) calc(4 * var(--u)); min-height: 96p
 .cal-day.today { outline: 2px solid var(--text); }
 .cal-day.future { opacity: 0.35; }
 .pr-badge:empty { padding: 2px 6px; }
+
+/* 2차 검토 반영 */
+/* 엄지 영역은 내용이 짧아도 화면 아래에 붙는다 */
+.screen > .thumb-zone { margin-top: auto; }
+/* 운동 화면(탭 없음)에서는 토스트를 위쪽에 띄워 세트 완료·피드백 버튼을 가리지 않는다 */
+body.fullscreen #toast-root { top: 72px; bottom: auto; }
+/* 휴식 끝 팝업은 위쪽에: 확인 버튼이 세트 완료 자리와 겹치지 않게 */
+.modal-back.alert-back { align-items: flex-start; padding-top: 72px; }
+/* 아래에서 올라오는 선택 창 (건너뛰기, 횟수 고치기) */
+.modal.sheet { max-height: 80vh; overflow-y: auto; }
+[data-info] { scroll-margin-top: 72px; }

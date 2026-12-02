@@ -51,7 +51,7 @@ export function render(ctx) {
     return h('div', { class: 'thumb-zone' },
       button(nextLabel, { variant: 'action', size: 'xl', block: true, disabled, onTap: onNext }),
       later ? button('나중에', { variant: 'ghost', block: true, onTap: later }) : null,
-      s.step > 1 ? button('이전', { variant: 'ghost', block: true, onTap: () => go(s.step - 1) }) : null);
+      null);
   }
 
   const views = {
@@ -130,6 +130,7 @@ export function render(ctx) {
       const years = [y0, y0 + 1, y0 + 2, y0 + 3].map((y) => ({ value: y, label: `${y}년` }));
       const months = Array.from({ length: 12 }, (_, i) => ({ value: i + 1, label: `${i + 1}월` }));
       const ok = s.enlistUnknown || (s.enlistYear && s.enlistMonth);
+      const enlistErr = h('div', { class: 'error' });
       return [
         progress(3),
         h('h1', { text: '입대 예정' }),
@@ -140,7 +141,12 @@ export function render(ctx) {
         h('h2', { text: '목표 기준' }),
         chips([{ value: 'combat', label: '전투 병과 350점 (추천)' }, { value: 'general', label: '일반 300점' }], s.standard, { label: '목표 기준', onChange: (v) => { s.standard = v; } }),
         h('p', { class: 'muted small', text: '전투 기준은 성별과 상관없이 남성 열 점수표를 써요. 더 엄격한 쪽으로 준비하면 안전해요.' }),
-        nav({ disabled: !ok, onNext: () => go(4) }),
+        enlistErr,
+        nav({ disabled: !ok, onNext: () => {
+          const now = ctx.today().slice(0, 7);
+          if (!s.enlistUnknown && `${s.enlistYear}-${String(s.enlistMonth).padStart(2, '0')}` < now) { enlistErr.textContent = '지난 달은 고를 수 없어요'; return; }
+          go(4);
+        } }),
       ];
     },
     4: () => [
@@ -227,6 +233,7 @@ export function render(ctx) {
 
   function draw() {
     clear(root);
+    if (s.step > 1) root.appendChild(h('div', { class: 'topbar' }, button('이전', { variant: 'ghost', onTap: () => go(s.step - 1) })));
     for (const el of views[s.step]()) if (el) root.appendChild(el);
     window.scrollTo(0, 0);
   }

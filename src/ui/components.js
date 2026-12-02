@@ -79,8 +79,15 @@ function toastRoot() {
 }
 
 // 되돌리기 토스트 (설계 8.0-4). action: {label, onTap}
+export function closeToasts() {
+  const r = document.getElementById('toast-root');
+  if (r) clear(r);
+}
+
+// 토스트는 한 번에 하나만. 새 토스트가 오면 이전 것은 닫힌다 (지난 되돌리기가 남지 않게)
 export function toast(text, { action, ms = 5000 } = {}) {
   const root = toastRoot();
+  clear(root);
   let timer = null;
   const close = () => { clearTimeout(timer); if (el.parentNode) el.parentNode.removeChild(el); };
   const el = h('div', { class: 'toast', role: 'status' },

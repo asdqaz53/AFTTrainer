@@ -1,7 +1,8 @@
 // 모의 AFT (설계 8.7, 11): 종목별 기록 → 점수·총점·통과. 대체 종목은 "추정", 점수표 미확인이면 경고
-import { h, clear, button, card, banner, numberInput } from '../components.js';
+import { h, clear, button, card, banner, numberInput, confirmDialog } from '../components.js';
 import { scoreMockTest, rescore, EVENTS } from '../../core/aft.js';
-import { kgToLbsFloor, parseDuration, formatDuration, parseKg } from '../../core/units.js';
+import { kgToLbsFloor, formatDuration, parseKg } from '../../core/units.js';
+import { parseClock } from '../time.js';
 import { finishSession } from '../workout.js';
 import { loadHistory } from '../history.js';
 import { formatKoreanDate } from '../time.js';
@@ -11,14 +12,18 @@ export const EVENT_NAMES = { MDL: '데드리프트 (3회 최대)', HRP: '핸드�
 const SUB_NAMES = { db_rdl: '덤벨 RDL 가벼운 측정', barbell: '바벨 데드리프트', shuttle: '셔틀런 + 파머스 워크' };
 
 function timeInput(label, value) {
-  const input = h('input', { class: 'input', type: 'text', inputmode: 'numeric', 'aria-label': label, placeholder: '분:초 (예: 2:28)', autocomplete: 'off' });
+  // 휴대폰 숫자 자판에는 ":"가 없다: 2:28, 2.28, 2 28, 228 모두 받는다
+  const input = h('input', { class: 'input', type: 'text', inputmode: 'decimal', 'aria-label': label, placeholder: '예: 2:28 또는 228', autocomplete: 'off' });
   if (value) input.value = value;
   const err = h('div', { class: 'error' });
   const el = h('label', { class: 'stack' }, h('span', { class: 'field-label', text: label }), input, err);
   const read = () => {
     const t = input.value.trim();
     if (!t) { err.textContent = ''; return { ok: true, value: null }; }
-    try { const v = parseDuration(t); err.textContent = ''; return { ok: true, value: v }; } catch { err.textContent = '분:초 형식으로 적어 주세요'; return { ok: false }; }
+    const v = parseClock(t);
+    if (v == null) { err.textContent = '분:초 형식으로 적어 주세요 (예: 2:28 또는 228)'; return { ok: false }; }
+    err.textContent = '';
+    return { ok: true, value: v };
   };
   return { el, input, read };
 }
@@ -98,7 +103,7 @@ export async function render(ctx) {
         let ok = true;
         const m = mdl.input.value.trim() ? mdl.read() : { ok: true, value: null };
         const p = hrp.input.value.trim() ? hrp.read() : { ok: true, value: null };
-        if (p.ok && p.value != null && !Number.isInteger(p.value)) { p.ok = false; }
+        if (p.ok && p.value != null && !Number.isInteger(p.value)) { p.ok = false; hrp.input.setAttribute('aria-invalid', 'true'); clear(err).appendChild(banner('warn', '푸쉬업 횟수는 정수로 적어 주세요')); }
         for (const [k, r] of [['MDL', m], ['HRP', p], ['SDC', sdc.read()], ['PLK', plk.read()], ['2MR', run.read()]]) {
           if (!r.ok) ok = false; else vals[k] = r.value;
         }
@@ -127,7 +132,13 @@ export async function render(ctx) {
       root.append(card(mdl.el, lbs), card(hrp.el), card(sdc.el), card(plk.el), card(run.el), err,
         h('div', { class: 'thumb-zone' },
           button('점수 보기', { variant: 'action', size: 'xl', block: true, onTap: submit }),
-          !mockSession ? button('취소', { variant: 'ghost', block: true, onTap: () => { entering = false; draw(); } }) : null));
+          !mockSession ? button('취소', { variant: 'ghost', block: true, onTap: () => { entering = false; draw(); } })
+            : button('오늘은 모의 AFT 안 하기', { variant: 'ghost', block: true, onTap: async () => {
+              const ok = await confirmDialog('오늘 모의 AFT를 그만둘까요?', { ok: '그만두기', detail: '기록하지 않고, 다음 운동 날에 다시 물어봐요.' });
+              if (!ok) return;
+              await ctx.store.saveCurrentSession(null);
+              ctx.navigate('home');
+            } })));
       return;
     }
 

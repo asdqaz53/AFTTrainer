@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { onboard } from './helpers.js';
+import { onboard, doSets } from './helpers.js';
 import { installFakes } from './fakes.js';
 
 // X-04: 앱 전체 흐름을 돌리는 동안 같은 출처(/AFTTrainer/) 밖으로 나가는 요청이 0건
@@ -20,8 +20,7 @@ test('X-04 첫 설정·운동·모의 AFT·기록·설정·백업 동안 외부 
   const yt = page.getByRole('link', { name: /영상으로 더 보기/ });
   await expect(yt).toHaveAttribute('target', '_blank');
   await expect(yt).toHaveAttribute('rel', /noopener/);
-  await page.getByRole('button', { name: '세트 완료' }).click();
-  await page.getByRole('button', { name: '바로 시작' }).click();
+  await doSets(page, 1);
   await page.getByRole('button', { name: '그만하기' }).click();
   await page.getByRole('button', { name: '여기서 끝내기' }).click();
   await page.getByRole('button', { name: '홈으로' }).click();

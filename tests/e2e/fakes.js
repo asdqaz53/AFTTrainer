@@ -1,7 +1,7 @@
 // 브라우저 기능 가짜: 오디오·알림·Wake Lock·음성·진동 호출을 window.__calls에 기록한다
 export async function installFakes(page, { permission = 'granted', wakeLock = true, vibrate = true, share = true, voices = ['ko-KR'] } = {}) {
   await page.addInitScript(({ permission, wakeLock, vibrate, share, voices }) => {
-    const calls = { sounds: 0, notifications: [], wakeLock: 0, wakeRelease: 0, speak: [], vibrate: 0 };
+    const calls = { sounds: 0, notifications: [], wakeLock: 0, wakeRelease: 0, speak: [], vibrate: 0, permissionAsked: 0 };
     window.__calls = calls;
     class FakeCtx {
       constructor() { this.state = 'running'; this.destination = {}; }
@@ -14,7 +14,7 @@ export async function installFakes(page, { permission = 'granted', wakeLock = tr
     window.webkitAudioContext = FakeCtx;
     class FakeNotification {
       constructor(title, opts) { calls.notifications.push({ title, ...(opts || {}) }); }
-      static requestPermission() { return Promise.resolve(FakeNotification.permission); }
+      static requestPermission() { calls.permissionAsked += 1; FakeNotification.permission = 'granted'; return Promise.resolve('granted'); }
     }
     FakeNotification.permission = permission;
     window.Notification = FakeNotification;

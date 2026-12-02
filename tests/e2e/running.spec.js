@@ -43,6 +43,7 @@ test('E-19 러닝 구간이 바뀌면 소리 + 음성 "2분 걷기, 시속 5.5",
   expect((await calls(page)).sounds).toBeGreaterThanOrEqual(1);
   // 다시 들어와도 안내는 다시 안 나온다
   await page.getByRole('button', { name: '그만 달리기' }).click();
+  await page.locator('[data-role="ok"]').click();
   await expect(page.locator('[data-screen="session"]')).toBeVisible();
   await page.getByRole('button', { name: /적당해요/ }).click();
 });
@@ -74,6 +75,9 @@ test('E-23 집 20분 홈트 → 완료 → 주간 진행 증가, 헬스장 다�
   await page.getByRole('button', { name: '오늘 루틴 만들기' }).click();
   await expect(page.locator('[data-screen="session"]')).toBeVisible();
   await expect(page.locator('.memo-strip')).toHaveCount(0);
+  await page.getByRole('button', { name: '다 했어요' }).click();
+  await page.getByRole('button', { name: '다 했어요' }).click();
+  await page.getByRole('button', { name: '세트 완료' }).click();
   await page.getByRole('button', { name: '그만하기' }).click();
   await page.getByRole('button', { name: '여기서 끝내기' }).click();
   await page.getByRole('button', { name: '홈으로' }).click();

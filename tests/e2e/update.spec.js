@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { onboard } from './helpers.js';
+import { onboard, doSets } from './helpers.js';
 
 const SW = fileURLToPath(new URL('../../sw.js', import.meta.url));
 
@@ -26,6 +26,9 @@ test.describe('업데이트', () => {
       await page.waitForTimeout(300);
       await expect(page.getByText('업데이트가 있어요')).toHaveCount(0);
 
+      await page.getByRole('button', { name: '다 했어요' }).click();
+      await page.getByRole('button', { name: '다 했어요' }).click();
+      await doSets(page, 1);
       await page.getByRole('button', { name: '그만하기' }).click();
       await page.getByRole('button', { name: '여기서 끝내기' }).click();
       await expect(page.getByText('업데이트가 있어요')).toHaveCount(0);

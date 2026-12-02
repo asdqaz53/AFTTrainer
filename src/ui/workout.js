@@ -57,6 +57,13 @@ export function buildItemFor(ctx, states, altId, template) {
 // 세션 끝내기: 운동별로 nextState를 적용하고 세션을 기록에 넣는다. 요약에 쓸 변화와 최고 기록을 돌려준다
 export async function finishSession(ctx, session, hist) {
   const byId = byIdOf(ctx);
+  // 두 번 눌러도 한 번만: 이미 끝난 세션이면 아무것도 바꾸지 않는다
+  const existing = await ctx.store.get('sessions', session.id);
+  if (existing && existing.completedAt) {
+    await ctx.store.saveCurrentSession(null);
+    return { session: existing, changes: [], records: [], minutes: 0, duplicate: true };
+  }
+  const puts = [];
   const today = session.date;
   const changes = [];
   const exploration = daysBetween(ctx.profile.startDate, today) < 14;
@@ -82,14 +89,13 @@ export async function finishSession(ctx, session, hist) {
       exercise: ex, today, lightDay: !!session.lightDay, deload: !!session.deload,
       noIncrease: !!(session.noIncrease || it.noIncrease), exploration,
     });
-    await ctx.store.put('exerciseStates', next);
-    hist.states[it.exerciseId] = next;
+    puts.push(['exerciseStates', next]);
     changes.push({ name: ex.name, text: describeChange(ex, prev, next) });
   }
   const done = { ...session, rest: null, completedAt: ctx.now() };
   delete done.notices;
-  await ctx.store.put('sessions', done);
-  await ctx.store.saveCurrentSession(null);
+  await ctx.store.commit([...puts, ['sessions', done]], { clearCurrent: true });
+  for (const [, st] of puts) hist.states[st.exerciseId] = st;
   const records = newRecords(done, { sessions: hist.sessions, mockTests: hist.mockTests });
   const minutes = Math.max(1, Math.round((done.completedAt - (session.startedAt || done.completedAt)) / 60000));
   return { session: done, changes, records, minutes };
@@ -102,4 +108,9 @@ function describeChange(ex, prev, next) {
   const unit = ex.unit === 'sec' ? '초' : '회';
   if (next.repTarget !== prev.repTarget) return `${prev.repTarget} → ${next.repTarget}${unit}`;
   return '그대로';
+}
+
+// 본 세트·유산소·모의 AFT 기록이 하나라도 있으면 true. 아무것도 안 했으면 기록하지 않는다
+export function hasWork(session) {
+  return session.items.some((it) => it.kind !== 'warmup' && (!it.skipped || it.partial) && (it.sets || []).some((s) => !s.warmup && (s.done || typeof s.reps === 'number' || typeof s.sec === 'number')));
 }

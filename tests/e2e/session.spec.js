@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { onboard } from './helpers.js';
+import { onboard, doSets } from './helpers.js';
 import { installFakes, calls } from './fakes.js';
 
 const T0 = new Date('2026-12-03T10:00:00+09:00');
@@ -42,7 +42,7 @@ test('체크인 화면은 Note8 크기에서 스크롤 없이 한 화면, 기본
 test('E-02 체크인 → 세트 → 휴식 → 피드백 → 끝내기 → 홈 주간 진행 증가 (E-15 피드백 미선택)', async ({ page }) => {
   await start(page);
   await toFirstStrength(page);
-  await expect(page.locator('[data-set-label]')).toContainText('준비 세트');
+  await expect(page.locator('[data-set-label]')).toContainText('준비 1/2');
   for (let i = 0; i < 5; i++) {
     await setDone(page);
     if (i < 4) {
@@ -163,8 +163,7 @@ test('E-11 Wake Lock·진동·공유가 없어도 오류 없이 진행, 있으�
   page.on('pageerror', (e) => errors.push(e.message));
   await start(page, { wakeLock: false, vibrate: false, share: false });
   await toFirstStrength(page);
-  await setDone(page);
-  await skipRestIfAny(page);
+  await doSets(page, 1);
   await page.getByRole('button', { name: '그만하기' }).click();
   await page.getByRole('button', { name: '여기서 끝내기' }).click();
   await expect(page.locator('[data-screen="summary"]')).toBeVisible();
@@ -189,6 +188,7 @@ test('E-21 세팅 메모: 같은 헬스장의 같은 운동 카드 맨 위에 �
   await page.getByLabel('세팅 메모').fill('등받이 3, 안전봉 2');
   await page.getByRole('button', { name: '메모 저장' }).click();
   await expect(page.locator('.memo-strip')).toContainText('등받이 3, 안전봉 2');
+  await doSets(page, 1);
   await page.getByRole('button', { name: '그만하기' }).click();
   await page.getByRole('button', { name: '여기서 끝내기' }).click();
   await page.getByRole('button', { name: '홈으로' }).click();

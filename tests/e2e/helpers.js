@@ -40,3 +40,12 @@ export async function noSmallButtons(page) {
   expect(r.small, '56px 미만 버튼').toEqual([]);
   expect(r.sw, '가로 스크롤').toBeLessThanOrEqual(r.iw);
 }
+
+// 첫 근력 운동의 준비 세트 2개 + 본 세트 n개를 하고 휴식을 넘긴다
+export async function doSets(page, work = 1) {
+  for (let i = 0; i < 2 + work; i++) {
+    await page.getByRole('button', { name: '세트 완료' }).click();
+    const rest = page.getByRole('button', { name: '바로 시작' });
+    try { await rest.waitFor({ state: 'visible', timeout: 1500 }); await rest.click(); } catch { /* 마지막 세트 */ }
+  }
+}

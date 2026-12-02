@@ -1,5 +1,5 @@
 // 러닝 (설계 8.5): 구간 타이머, 구간이 바뀔 때 소리·음성·알림, 처음 한 번 화면 분할 안내
-import { h, clear, button } from '../components.js';
+import { h, clear, button, confirmDialog } from '../components.js';
 import { currentSegment } from '../../core/timer.js';
 import { formatDuration } from '../../core/units.js';
 import { segmentsDistanceKm } from '../../core/running.js';
@@ -37,7 +37,10 @@ export async function render(ctx) {
   let timer = null;
 
   const save = () => ctx.store.saveCurrentSession(session).catch(() => {});
+  let stopped = false;
   const stop = (finished) => {
+    if (stopped) return;
+    stopped = true;
     const now = ctx.now();
     item.coveredKm = item.runStartedAt ? (finished ? segmentsDistanceKm(segs) : coveredKm(segs, item.runStartedAt, now)) : 0;
     item.sets.forEach((s) => { s.done = true; });
@@ -47,7 +50,10 @@ export async function render(ctx) {
   function draw() {
     clear(root);
     root.appendChild(h('div', { class: 'topbar' },
-      button('그만 달리기', { variant: 'ghost', onTap: () => stop(false) }),
+      button('그만 달리기', { variant: 'ghost', onTap: async () => {
+        if (!item.runStartedAt) { ctx.navigate('session'); return; }
+        if (await confirmDialog('러닝을 여기서 끝낼까요?', { ok: '끝내기', detail: '달린 만큼만 기록해요.' })) stop(false);
+      } }),
       h('span', { class: 'status', text: item.run.distanceKm ? `약 ${item.run.distanceKm.toFixed(1)} km` : '' })));
     if (!item.runStartedAt) {
       root.append(
@@ -74,7 +80,9 @@ export async function render(ctx) {
       next ? h('p', { class: 'muted', text: `다음: ${next.label} ${formatDuration(next.sec)}${next.kmh ? ` · 시속 ${next.kmh}` : ''}` }) : h('p', { class: 'muted', text: '마지막 구간이에요' }),
       h('div', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: { width: `${Math.round(((cur.index + (seg.sec - cur.remainingSec) / seg.sec) / segs.length) * 100)}%` } })),
       h('div', { class: 'spacer' }),
-      h('div', { class: 'thumb-zone' }, button('다 달렸어요', { variant: 'action', size: 'xl', block: true, onTap: () => stop(true) })));
+      h('div', { class: 'thumb-zone' }, button('다 달렸어요', { variant: 'action', size: 'xl', block: true, onTap: async () => {
+        if (await confirmDialog('러닝을 끝낼까요?', { ok: '끝내기', detail: '지금까지 달린 거리를 기록해요.' })) stop(false);
+      } })));
   }
 
   function tick() {

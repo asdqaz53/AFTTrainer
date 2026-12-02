@@ -46,8 +46,14 @@ export async function render(ctx) {
   if (!preview.session) root.appendChild(banner('warn', preview.notices[0] || '프로필을 확인해 주세요'));
   if (ph.shortWarning) root.appendChild(banner('info', '입대까지 남은 기간이 짧아 기초 단계를 4주만 하고 AFT 맞춤 단계로 가요.'));
 
+  // 백업
+  if (backupDue(ctx.settings, today)) {
+    const days = ctx.settings.lastBackupAt ? daysBetween(ctx.settings.lastBackupAt.slice(0, 10), today) : null;
+    root.appendChild(banner('warn', days != null ? `마지막 백업 ${days}일 전` : '아직 백업을 안 했어요', button('백업', { onTap: () => ctx.navigate('backup') })));
+  }
+
   if (current) {
-    root.appendChild(banner('info', '끝내지 않은 운동이 있어요', button('이어서 하기', { variant: 'action', onTap: () => ctx.navigate('session') })));
+    root.appendChild(banner('info', '끝내지 않은 운동이 있어요. 아래 버튼으로 이어서 하세요'));
   }
   if (ctx.updateReady && !current) {
     root.appendChild(banner('info', '업데이트가 있어요', button('적용', { variant: 'action', onTap: () => ctx.applyUpdate() })));
@@ -59,7 +65,8 @@ export async function render(ctx) {
     const adj = deriveAdjustments(last, hist.checkIns.slice(-6));
     if (adj.painWarning) root.appendChild(banner('warn', `${JOINT_NAMES[adj.painWarning.joint]} 통증이 ${adj.painWarning.streak}회 연속이에요. 운동을 쉬고 병원 진료를 받아 보세요.`));
   }
-  for (const id of Object.keys(hist.states)) {
+  const seenIds = new Set(hist.sessions.flatMap((s) => (s.items || []).map((i) => i.exerciseId)));
+  for (const id of seenIds) {
     if (painSkipWarning(hist.sessions, id)) root.appendChild(banner('warn', `${exerciseName(ctx, id)}을(를) 아파서 3번 연속 건너뛰었어요. 그 부위 진료를 받아 보세요.`));
   }
 
@@ -80,7 +87,7 @@ export async function render(ctx) {
         ctx.navigate('home');
       },
     }));
-  weekCard.appendChild(button('이번 주만 바꾸기', { variant: 'ghost', onTap: () => { overrideBox.hidden = !overrideBox.hidden; } }));
+  weekCard.appendChild(h('button', { type: 'button', class: 'btn-link', onClick: () => { overrideBox.hidden = !overrideBox.hidden; } }, '이번 주만 바꾸기'));
   weekCard.appendChild(overrideBox);
   root.appendChild(weekCard);
 
@@ -105,12 +112,6 @@ export async function render(ctx) {
     h('div', { class: 'card-title' }, h('h3', { text: 'AFT' })),
     h('p', { text: `2마일 ${lastMock && lastMock.results['2MR'] ? `최근 ${formatDuration(lastMock.results['2MR'])}` : '기록 없음'}${sixty ? ` · 60점 기준 ${formatDuration(sixty)}` : ''}` }),
     h('p', { class: 'muted', text: ph.phase === 'P1' ? '모의 AFT는 P2부터 4주마다 해요' : untilMock > 0 ? `다음 모의 AFT: ${untilMock}일 뒤` : '다음 운동 날에 모의 AFT를 해요' })));
-
-  // 백업
-  if (backupDue(ctx.settings, today)) {
-    const days = ctx.settings.lastBackupAt ? daysBetween(ctx.settings.lastBackupAt.slice(0, 10), today) : null;
-    root.appendChild(banner('warn', days != null ? `마지막 백업 ${days}일 전` : '아직 백업을 안 했어요', button('백업', { onTap: () => ctx.navigate('backup') })));
-  }
 
   root.appendChild(h('div', { class: 'spacer' }));
   root.appendChild(h('div', { class: 'thumb-zone' },
