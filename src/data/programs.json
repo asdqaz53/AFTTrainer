@@ -1,0 +1,1853 @@
+{
+ "P1": {
+  "2": [
+   {
+    "id": "P1-A",
+    "name": "전신 A",
+    "items": [
+     {
+      "exerciseId": "leg_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 2
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 2,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": true
+   },
+   {
+    "id": "P1-B",
+    "name": "전신 B",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1
+     },
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "leg_curl",
+      "priority": 3
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 2
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": true
+   }
+  ],
+  "3": [
+   {
+    "id": "P1-A",
+    "name": "전신 A",
+    "items": [
+     {
+      "exerciseId": "leg_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 2
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 2,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": true
+   },
+   {
+    "id": "P1-B",
+    "name": "전신 B",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1
+     },
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "leg_curl",
+      "priority": 3
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 2
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": true
+   },
+   {
+    "id": "P1-C",
+    "name": "전신 C",
+    "items": [
+     {
+      "exerciseId": "leg_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 2
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 3
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": true
+   }
+  ],
+  "4": [
+   {
+    "id": "P1-A",
+    "name": "전신 A",
+    "items": [
+     {
+      "exerciseId": "leg_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 2
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 2,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": true
+   },
+   {
+    "id": "P1-B",
+    "name": "전신 B",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1
+     },
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "leg_curl",
+      "priority": 3
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 2
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": true
+   },
+   {
+    "id": "P1-C",
+    "name": "전신 C",
+    "items": [
+     {
+      "exerciseId": "leg_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 2
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 3
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": true
+   },
+   {
+    "id": "P1-D",
+    "name": "전신 D",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 2,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "glute_bridge",
+      "priority": 3
+     },
+     {
+      "exerciseId": "mountain_climber_slow",
+      "priority": 3
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": true
+   }
+  ],
+  "5": [
+   {
+    "id": "P1-A",
+    "name": "전신 A",
+    "items": [
+     {
+      "exerciseId": "leg_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 2
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 2,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": true
+   },
+   {
+    "id": "P1-B",
+    "name": "전신 B",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1
+     },
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "leg_curl",
+      "priority": 3
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 2
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": true
+   },
+   {
+    "id": "P1-C",
+    "name": "전신 C",
+    "items": [
+     {
+      "exerciseId": "leg_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 2
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 3
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": true
+   },
+   {
+    "id": "P1-D",
+    "name": "전신 D",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 2,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "glute_bridge",
+      "priority": 3
+     },
+     {
+      "exerciseId": "mountain_climber_slow",
+      "priority": 3
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": true
+   },
+   {
+    "id": "P1-E",
+    "name": "유산소 + 코어",
+    "items": [
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 2
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 2
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": false
+   }
+  ]
+ },
+ "P2": {
+  "2": [
+   {
+    "id": "P2-UA",
+    "name": "상체 A",
+    "items": [
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 1
+     },
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 2,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   },
+   {
+    "id": "P2-LA",
+    "name": "하체 A",
+    "items": [
+     {
+      "exerciseId": "leg_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "leg_curl",
+      "priority": 2
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   }
+  ],
+  "3": [
+   {
+    "id": "P2-UA",
+    "name": "상체 A",
+    "items": [
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 1
+     },
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 2,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   },
+   {
+    "id": "P2-LA",
+    "name": "하체 A",
+    "items": [
+     {
+      "exerciseId": "leg_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "leg_curl",
+      "priority": 2
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "P2-UB",
+    "name": "상체 B",
+    "items": [
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 1
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 2,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 2
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 3
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": false
+   }
+  ],
+  "4": [
+   {
+    "id": "P2-UA",
+    "name": "상체 A",
+    "items": [
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 1
+     },
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 2,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   },
+   {
+    "id": "P2-LA",
+    "name": "하체 A",
+    "items": [
+     {
+      "exerciseId": "leg_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "leg_curl",
+      "priority": 2
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "P2-UB",
+    "name": "상체 B",
+    "items": [
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 1
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 2,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 2
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 3
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": false
+   },
+   {
+    "id": "P2-LB",
+    "name": "하체 B",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "glute_bridge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "leg_curl",
+      "priority": 3
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 2,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   }
+  ],
+  "5": [
+   {
+    "id": "P2-UA",
+    "name": "상체 A",
+    "items": [
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 1
+     },
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 2,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   },
+   {
+    "id": "P2-LA",
+    "name": "하체 A",
+    "items": [
+     {
+      "exerciseId": "leg_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "leg_curl",
+      "priority": 2
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "P2-UB",
+    "name": "상체 B",
+    "items": [
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 1
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 1
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 2,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 2
+     },
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 3
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": false
+   },
+   {
+    "id": "P2-LB",
+    "name": "하체 B",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "glute_bridge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "leg_curl",
+      "priority": 3
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 2,
+      "aftRelated": true
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "P2-C",
+    "name": "체력 + 코어",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "mountain_climber_slow",
+      "priority": 2
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": false
+   }
+  ]
+ },
+ "P3": {
+  "2": [
+   {
+    "id": "P3-A",
+    "name": "AFT 하체 (MDL)",
+    "items": [
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "leg_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 3
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "P3-B",
+    "name": "AFT 상체 (HRP)",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   }
+  ],
+  "3": [
+   {
+    "id": "P3-A",
+    "name": "AFT 하체 (MDL)",
+    "items": [
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "leg_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 3
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "P3-B",
+    "name": "AFT 상체 (HRP)",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   },
+   {
+    "id": "P3-C",
+    "name": "AFT 하체 2",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 3
+     },
+     {
+      "exerciseId": "mountain_climber_slow",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   }
+  ],
+  "4": [
+   {
+    "id": "P3-A",
+    "name": "AFT 하체 (MDL)",
+    "items": [
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "leg_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 3
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "P3-B",
+    "name": "AFT 상체 (HRP)",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   },
+   {
+    "id": "P3-C",
+    "name": "AFT 하체 2",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 3
+     },
+     {
+      "exerciseId": "mountain_climber_slow",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "P3-D",
+    "name": "AFT 상체 2",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   }
+  ],
+  "5": [
+   {
+    "id": "P3-A",
+    "name": "AFT 하체 (MDL)",
+    "items": [
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "leg_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 3
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "P3-B",
+    "name": "AFT 상체 (HRP)",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   },
+   {
+    "id": "P3-C",
+    "name": "AFT 하체 2",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 3
+     },
+     {
+      "exerciseId": "mountain_climber_slow",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "P3-D",
+    "name": "AFT 상체 2",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   },
+   {
+    "id": "P3-E",
+    "name": "러닝 + 코어",
+    "items": [
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 2
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 2
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": false
+   }
+  ]
+ },
+ "TAPER": {
+  "2": [
+   {
+    "id": "T-A",
+    "name": "AFT 하체 (MDL)",
+    "items": [
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "leg_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 3
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "T-B",
+    "name": "AFT 상체 (HRP)",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   }
+  ],
+  "3": [
+   {
+    "id": "T-A",
+    "name": "AFT 하체 (MDL)",
+    "items": [
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "leg_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 3
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "T-B",
+    "name": "AFT 상체 (HRP)",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   },
+   {
+    "id": "T-C",
+    "name": "AFT 하체 2",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 3
+     },
+     {
+      "exerciseId": "mountain_climber_slow",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   }
+  ],
+  "4": [
+   {
+    "id": "T-A",
+    "name": "AFT 하체 (MDL)",
+    "items": [
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "leg_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 3
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "T-B",
+    "name": "AFT 상체 (HRP)",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   },
+   {
+    "id": "T-C",
+    "name": "AFT 하체 2",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 3
+     },
+     {
+      "exerciseId": "mountain_climber_slow",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "T-D",
+    "name": "AFT 상체 2",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   }
+  ],
+  "5": [
+   {
+    "id": "T-A",
+    "name": "AFT 하체 (MDL)",
+    "items": [
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "leg_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lat_pulldown",
+      "priority": 3
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "T-B",
+    "name": "AFT 상체 (HRP)",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "chest_press",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   },
+   {
+    "id": "T-C",
+    "name": "AFT 하체 2",
+    "items": [
+     {
+      "exerciseId": "goblet_squat",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "db_rdl",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 3
+     },
+     {
+      "exerciseId": "mountain_climber_slow",
+      "priority": 3
+     }
+    ],
+    "cardio": "light",
+    "lowerDay": true
+   },
+   {
+    "id": "T-D",
+    "name": "AFT 상체 2",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     }
+    ],
+    "cardio": "interval",
+    "lowerDay": false
+   },
+   {
+    "id": "T-E",
+    "name": "러닝 + 코어",
+    "items": [
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 2
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 2
+     }
+    ],
+    "cardio": "easy",
+    "lowerDay": false
+   }
+  ]
+ },
+ "home": {
+  "20": [
+   {
+    "id": "H-20",
+    "name": "홈트 20분",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "bw_squat",
+      "priority": 2
+     },
+     {
+      "exerciseId": "glute_bridge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": null,
+    "lowerDay": false
+   }
+  ],
+  "30": [
+   {
+    "id": "H-30",
+    "name": "홈트 30분",
+    "items": [
+     {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true
+     },
+     {
+      "exerciseId": "bw_squat",
+      "priority": 2
+     },
+     {
+      "exerciseId": "lunge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "glute_bridge",
+      "priority": 2
+     },
+     {
+      "exerciseId": "bird_dog",
+      "priority": 3
+     },
+     {
+      "exerciseId": "mountain_climber_slow",
+      "priority": 3
+     },
+     {
+      "exerciseId": "dead_bug",
+      "priority": 3
+     }
+    ],
+    "cardio": null,
+    "lowerDay": false
+   }
+  ]
+ }
+}

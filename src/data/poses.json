@@ -1,0 +1,1015 @@
+[
+ {
+  "id": "march_in_place",
+  "durationMs": 1200,
+  "equipment": [
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 0,
+     "neck": 0,
+     "shoulder": -20,
+     "elbow": 40,
+     "hip": 0,
+     "knee": 0,
+     "ankle": 0
+    },
+    "base": {
+     "x": 100,
+     "y": 92
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 0,
+     "neck": 0,
+     "shoulder": 45,
+     "elbow": 80,
+     "hip": 75,
+     "knee": 85,
+     "ankle": 0
+    },
+    "base": {
+     "x": 100,
+     "y": 92
+    }
+   }
+  ]
+ },
+ {
+  "id": "dynamic_stretch",
+  "durationMs": 1800,
+  "equipment": [
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 0,
+     "neck": 0,
+     "shoulder": 80,
+     "elbow": 10,
+     "hip": -25,
+     "knee": 5,
+     "ankle": -10
+    },
+    "base": {
+     "x": 100,
+     "y": 92
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 0,
+     "neck": 0,
+     "shoulder": 80,
+     "elbow": 10,
+     "hip": 75,
+     "knee": 5,
+     "ankle": 10
+    },
+    "base": {
+     "x": 100,
+     "y": 92
+    }
+   }
+  ]
+ },
+ {
+  "id": "bw_squat",
+  "durationMs": 2400,
+  "equipment": [
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 0,
+     "neck": 0,
+     "shoulder": 90,
+     "elbow": 0,
+     "hip": 0,
+     "knee": 0,
+     "ankle": 0
+    },
+    "base": {
+     "x": 100,
+     "y": 92
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 35,
+     "neck": 0,
+     "shoulder": 125,
+     "elbow": 0,
+     "hip": 110.3,
+     "knee": 115.9,
+     "ankle": 40.5
+    },
+    "base": {
+     "x": 86,
+     "y": 131
+    }
+   }
+  ]
+ },
+ {
+  "id": "goblet_squat",
+  "durationMs": 2400,
+  "equipment": [
+   "dumbbell",
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 5,
+     "neck": 0,
+     "shoulder": 15,
+     "elbow": 135,
+     "hip": 5,
+     "knee": 0,
+     "ankle": 0
+    },
+    "base": {
+     "x": 100,
+     "y": 92
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 35,
+     "neck": 0,
+     "shoulder": 45,
+     "elbow": 130,
+     "hip": 110.3,
+     "knee": 115.9,
+     "ankle": 40.5
+    },
+    "base": {
+     "x": 86,
+     "y": 131
+    }
+   }
+  ]
+ },
+ {
+  "id": "lunge",
+  "durationMs": 2600,
+  "equipment": [
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 0,
+     "neck": 0,
+     "shoulder": 0,
+     "elbow": 0,
+     "hip": 0,
+     "knee": 0,
+     "ankle": 0
+    },
+    "base": {
+     "x": 100,
+     "y": 92
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 0,
+     "neck": 0,
+     "shoulder": 0,
+     "elbow": 0,
+     "hip": 90,
+     "knee": 90,
+     "ankle": 0
+    },
+    "base": {
+     "x": 100,
+     "y": 132
+    }
+   }
+  ]
+ },
+ {
+  "id": "glute_bridge",
+  "durationMs": 2400,
+  "equipment": [
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": -90,
+     "neck": 0,
+     "shoulder": 0,
+     "elbow": 0,
+     "hip": 46.7,
+     "knee": 114.2,
+     "ankle": -22.5
+    },
+    "base": {
+     "x": 100,
+     "y": 162
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": -119,
+     "neck": 0,
+     "shoulder": -29,
+     "elbow": 0,
+     "hip": -21.2,
+     "knee": 88.2,
+     "ankle": -9.7
+    },
+    "base": {
+     "x": 96,
+     "y": 136
+    }
+   }
+  ]
+ },
+ {
+  "id": "dead_bug",
+  "durationMs": 2400,
+  "equipment": [
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": -90,
+     "neck": 0,
+     "shoulder": 90,
+     "elbow": 0,
+     "hip": 90,
+     "knee": 90,
+     "ankle": 0
+    },
+    "base": {
+     "x": 110,
+     "y": 162
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": -90,
+     "neck": 0,
+     "shoulder": 165,
+     "elbow": 0,
+     "hip": 15,
+     "knee": 5,
+     "ankle": 0
+    },
+    "base": {
+     "x": 110,
+     "y": 162
+    }
+   }
+  ]
+ },
+ {
+  "id": "bird_dog",
+  "durationMs": 2600,
+  "equipment": [
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 75,
+     "neck": 0,
+     "shoulder": 72.1,
+     "elbow": 5.4,
+     "hip": 74.9,
+     "knee": 92.9,
+     "ankle": -37
+    },
+    "base": {
+     "x": 100,
+     "y": 130
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 75,
+     "neck": 0,
+     "shoulder": 165,
+     "elbow": 0,
+     "hip": -15,
+     "knee": 0,
+     "ankle": -40
+    },
+    "base": {
+     "x": 100,
+     "y": 130
+    }
+   }
+  ]
+ },
+ {
+  "id": "plank",
+  "durationMs": 3000,
+  "equipment": [
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 80,
+     "neck": 0,
+     "shoulder": 80,
+     "elbow": 90,
+     "hip": 0,
+     "knee": 0,
+     "ankle": -10
+    },
+    "base": {
+     "x": 100,
+     "y": 141
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 80,
+     "neck": 8,
+     "shoulder": 80,
+     "elbow": 90,
+     "hip": 0,
+     "knee": 0,
+     "ankle": -10
+    },
+    "base": {
+     "x": 100,
+     "y": 141
+    }
+   }
+  ]
+ },
+ {
+  "id": "pushup_standard",
+  "durationMs": 2400,
+  "equipment": [
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 70,
+     "neck": 0,
+     "shoulder": 70,
+     "elbow": 0,
+     "hip": 0,
+     "knee": 0,
+     "ankle": -20
+    },
+    "base": {
+     "x": 90,
+     "y": 131
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 84,
+     "neck": 0,
+     "shoulder": 5.5,
+     "elbow": 123.6,
+     "hip": 0,
+     "knee": 0,
+     "ankle": -20
+    },
+    "base": {
+     "x": 97,
+     "y": 152
+    }
+   }
+  ]
+ },
+ {
+  "id": "pushup_hand_release",
+  "durationMs": 3200,
+  "equipment": [
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 70,
+     "neck": 0,
+     "shoulder": 70,
+     "elbow": 0,
+     "hip": 0,
+     "knee": 0,
+     "ankle": -20
+    },
+    "base": {
+     "x": 90,
+     "y": 131
+    }
+   },
+   {
+    "t": 0.35,
+    "angles": {
+     "trunk": 88,
+     "neck": 0,
+     "shoulder": -12.2,
+     "elbow": 141.8,
+     "hip": 0,
+     "knee": 0,
+     "ankle": -20
+    },
+    "base": {
+     "x": 98,
+     "y": 158
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 88,
+     "neck": 0,
+     "shoulder": 178,
+     "elbow": 0,
+     "hip": 0,
+     "knee": 0,
+     "ankle": -20
+    },
+    "base": {
+     "x": 98,
+     "y": 158
+    }
+   },
+   {
+    "t": 0.65,
+    "angles": {
+     "trunk": 88,
+     "neck": 0,
+     "shoulder": -12.2,
+     "elbow": 141.8,
+     "hip": 0,
+     "knee": 0,
+     "ankle": -20
+    },
+    "base": {
+     "x": 98,
+     "y": 158
+    }
+   }
+  ]
+ },
+ {
+  "id": "pushup_knee",
+  "durationMs": 2400,
+  "equipment": [
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 70,
+     "neck": 0,
+     "shoulder": 70,
+     "elbow": 0,
+     "hip": 40,
+     "knee": 60,
+     "ankle": -40
+    },
+    "base": {
+     "x": 95,
+     "y": 133
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 82,
+     "neck": 0,
+     "shoulder": 16.4,
+     "elbow": 111.5,
+     "hip": 30,
+     "knee": 60,
+     "ankle": -40
+    },
+    "base": {
+     "x": 100,
+     "y": 148
+    }
+   }
+  ]
+ },
+ {
+  "id": "pushup_incline",
+  "durationMs": 2400,
+  "equipment": [
+   "box",
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 45,
+     "neck": 0,
+     "shoulder": 42.6,
+     "elbow": 41.5,
+     "hip": 0,
+     "knee": 0,
+     "ankle": -10
+    },
+    "base": {
+     "x": 80,
+     "y": 118
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 55,
+     "neck": 0,
+     "shoulder": 16.5,
+     "elbow": 97.8,
+     "hip": 0,
+     "knee": 0,
+     "ankle": -10
+    },
+    "base": {
+     "x": 85,
+     "y": 124
+    }
+   }
+  ]
+ },
+ {
+  "id": "mountain_climber_slow",
+  "durationMs": 2000,
+  "equipment": [
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 70,
+     "neck": 0,
+     "shoulder": 70,
+     "elbow": 0,
+     "hip": 0,
+     "knee": 0,
+     "ankle": -20
+    },
+    "base": {
+     "x": 90,
+     "y": 131
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 70,
+     "neck": 0,
+     "shoulder": 70,
+     "elbow": 0,
+     "hip": 100,
+     "knee": 110,
+     "ankle": 0
+    },
+    "base": {
+     "x": 90,
+     "y": 131
+    }
+   }
+  ]
+ },
+ {
+  "id": "leg_press",
+  "durationMs": 2600,
+  "equipment": [
+   "seat",
+   "platform"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": -50,
+     "neck": 0,
+     "shoulder": 10,
+     "elbow": 30,
+     "hip": 100,
+     "knee": 88,
+     "ankle": 43
+    },
+    "base": {
+     "x": 70,
+     "y": 130
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": -50,
+     "neck": 0,
+     "shoulder": 10,
+     "elbow": 30,
+     "hip": 75,
+     "knee": 10,
+     "ankle": 0
+    },
+    "base": {
+     "x": 70,
+     "y": 130
+    }
+   }
+  ]
+ },
+ {
+  "id": "leg_curl",
+  "durationMs": 2200,
+  "equipment": [
+   "seat"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": -5,
+     "neck": 0,
+     "shoulder": 30,
+     "elbow": 30,
+     "hip": 85,
+     "knee": 10,
+     "ankle": 0
+    },
+    "base": {
+     "x": 90,
+     "y": 120
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": -5,
+     "neck": 0,
+     "shoulder": 30,
+     "elbow": 30,
+     "hip": 85,
+     "knee": 100,
+     "ankle": 0
+    },
+    "base": {
+     "x": 90,
+     "y": 120
+    }
+   }
+  ]
+ },
+ {
+  "id": "db_rdl",
+  "durationMs": 2600,
+  "equipment": [
+   "dumbbell",
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 0,
+     "neck": 0,
+     "shoulder": 0,
+     "elbow": 0,
+     "hip": 0,
+     "knee": 0,
+     "ankle": 0
+    },
+    "base": {
+     "x": 100,
+     "y": 92
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 75,
+     "neck": 0,
+     "shoulder": 75,
+     "elbow": 0,
+     "hip": 96.9,
+     "knee": 26.3,
+     "ankle": 4.4
+    },
+    "base": {
+     "x": 88,
+     "y": 95
+    }
+   }
+  ]
+ },
+ {
+  "id": "chest_press",
+  "durationMs": 2400,
+  "equipment": [
+   "seat"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": -10,
+     "neck": 0,
+     "shoulder": -55,
+     "elbow": 135,
+     "hip": 80,
+     "knee": 90,
+     "ankle": 0
+    },
+    "base": {
+     "x": 80,
+     "y": 120
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": -10,
+     "neck": 0,
+     "shoulder": 75,
+     "elbow": 5,
+     "hip": 80,
+     "knee": 90,
+     "ankle": 0
+    },
+    "base": {
+     "x": 80,
+     "y": 120
+    }
+   }
+  ]
+ },
+ {
+  "id": "shoulder_press",
+  "durationMs": 2400,
+  "equipment": [
+   "seat"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": -5,
+     "neck": 0,
+     "shoulder": 15,
+     "elbow": 150,
+     "hip": 80,
+     "knee": 90,
+     "ankle": 0
+    },
+    "base": {
+     "x": 80,
+     "y": 120
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": -5,
+     "neck": 0,
+     "shoulder": 170,
+     "elbow": 3,
+     "hip": 80,
+     "knee": 90,
+     "ankle": 0
+    },
+    "base": {
+     "x": 80,
+     "y": 120
+    }
+   }
+  ]
+ },
+ {
+  "id": "lat_pulldown",
+  "durationMs": 2400,
+  "equipment": [
+   "seat",
+   "cable"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": -10,
+     "neck": 0,
+     "shoulder": 165,
+     "elbow": 3,
+     "hip": 80,
+     "knee": 90,
+     "ankle": 0
+    },
+    "base": {
+     "x": 90,
+     "y": 120
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": -10,
+     "neck": 0,
+     "shoulder": 0,
+     "elbow": 140,
+     "hip": 80,
+     "knee": 90,
+     "ankle": 0
+    },
+    "base": {
+     "x": 90,
+     "y": 120
+    }
+   }
+  ]
+ },
+ {
+  "id": "seated_row",
+  "durationMs": 2400,
+  "equipment": [
+   "seat",
+   "cable_low"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": -5,
+     "neck": 0,
+     "shoulder": 83,
+     "elbow": 0,
+     "hip": 75,
+     "knee": 20,
+     "ankle": 20
+    },
+    "base": {
+     "x": 70,
+     "y": 140
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": -5,
+     "neck": 0,
+     "shoulder": -55,
+     "elbow": 130,
+     "hip": 75,
+     "knee": 20,
+     "ankle": 20
+    },
+    "base": {
+     "x": 70,
+     "y": 140
+    }
+   }
+  ]
+ },
+ {
+  "id": "treadmill",
+  "durationMs": 800,
+  "equipment": [
+   "treadmill"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 8,
+     "neck": 0,
+     "shoulder": -40,
+     "elbow": 90,
+     "hip": -20,
+     "knee": 30,
+     "ankle": -10
+    },
+    "base": {
+     "x": 100,
+     "y": 90
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 8,
+     "neck": 0,
+     "shoulder": 40,
+     "elbow": 90,
+     "hip": 55,
+     "knee": 80,
+     "ankle": 10
+    },
+    "base": {
+     "x": 100,
+     "y": 90
+    }
+   }
+  ]
+ },
+ {
+  "id": "bike",
+  "durationMs": 1200,
+  "equipment": [
+   "bike"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 30,
+     "neck": 0,
+     "shoulder": 60,
+     "elbow": 20,
+     "hip": 75,
+     "knee": 110,
+     "ankle": 0
+    },
+    "base": {
+     "x": 90,
+     "y": 110
+    }
+   },
+   {
+    "t": 0.25,
+    "angles": {
+     "trunk": 30,
+     "neck": 0,
+     "shoulder": 60,
+     "elbow": 20,
+     "hip": 55,
+     "knee": 70,
+     "ankle": 10
+    },
+    "base": {
+     "x": 90,
+     "y": 110
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 30,
+     "neck": 0,
+     "shoulder": 60,
+     "elbow": 20,
+     "hip": 35,
+     "knee": 35,
+     "ankle": 0
+    },
+    "base": {
+     "x": 90,
+     "y": 110
+    }
+   },
+   {
+    "t": 0.75,
+    "angles": {
+     "trunk": 30,
+     "neck": 0,
+     "shoulder": 60,
+     "elbow": 20,
+     "hip": 55,
+     "knee": 80,
+     "ankle": -10
+    },
+    "base": {
+     "x": 90,
+     "y": 110
+    }
+   }
+  ]
+ }
+]

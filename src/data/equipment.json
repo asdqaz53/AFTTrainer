@@ -1,0 +1,18 @@
+[
+  { "id": "leg_press", "name": "레그프레스 머신" },
+  { "id": "leg_curl", "name": "레그컬 머신" },
+  { "id": "leg_extension", "name": "레그익스텐션 머신" },
+  { "id": "chest_press", "name": "체스트프레스 머신" },
+  { "id": "shoulder_press", "name": "숄더프레스 머신" },
+  { "id": "lat_pulldown", "name": "랫풀다운 머신" },
+  { "id": "cable_row", "name": "시티드 로우 머신" },
+  { "id": "cable", "name": "케이블 머신" },
+  { "id": "dumbbell", "name": "덤벨" },
+  { "id": "bench", "name": "벤치" },
+  { "id": "barbell", "name": "바벨" },
+  { "id": "squat_rack", "name": "스쿼트 랙 (안전바)" },
+  { "id": "trapbar", "name": "트랩바" },
+  { "id": "sled", "name": "썰매" },
+  { "id": "treadmill", "name": "러닝머신" },
+  { "id": "bike", "name": "실내 자전거" }
+]

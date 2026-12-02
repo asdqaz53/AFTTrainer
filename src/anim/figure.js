@@ -2,6 +2,7 @@
 import { interpolate, toPoints, staticFrames } from './pose.js';
 
 const NS = 'http://www.w3.org/2000/svg';
+const GROUND_Y = 172;
 
 // 근육 → 색칠할 뼈
 const MUSCLE_BONES = {
@@ -25,7 +26,7 @@ function line(a, b, cls) {
 
 function equipmentShapes(points, equipment) {
   const out = [];
-  const ground = Math.max(points.toe.y, points.ankle.y) + 2;
+  const ground = GROUND_Y; // 포즈 데이터는 바닥 y=170 기준으로 만든다 (tools/make-poses.mjs)
   const w = points.wrist;
   for (const eq of equipment || []) {
     switch (eq) {
@@ -54,6 +55,23 @@ function equipmentShapes(points, equipment) {
       case 'cable':
         out.push(line({ x: w.x, y: w.y }, { x: points.shoulder.x + 30, y: 10 }, 'fig-eq fig-cable'));
         break;
+      case 'cable_low':
+        out.push(line({ x: w.x, y: w.y }, { x: 195, y: w.y }, 'fig-eq fig-cable'));
+        break;
+      case 'box':
+        out.push(el('rect', { x: w.x - 16, y: w.y + 2, width: 32, height: Math.max(4, ground - w.y - 2), rx: 2, class: 'fig-eq' }));
+        break;
+      case 'platform': {
+        const dx = points.toe.x - points.ankle.x;
+        const dy = points.toe.y - points.ankle.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        const nx = -uy * 4;
+        const ny = ux * 4;
+        out.push(line({ x: points.ankle.x - ux * 10 - nx, y: points.ankle.y - uy * 10 - ny }, { x: points.toe.x + ux * 10 - nx, y: points.toe.y + uy * 10 - ny }, 'fig-eq fig-plate'));
+        break;
+      }
       case 'sled':
         out.push(el('rect', { x: w.x + 25, y: ground - 14, width: 30, height: 14, rx: 2, class: 'fig-eq' }));
         out.push(line(w, { x: w.x + 25, y: ground - 7 }, 'fig-eq fig-cable'));

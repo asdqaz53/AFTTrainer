@@ -1,4 +1,41 @@
 {
-  "bones": { "head": 12, "torso": 50, "upperArm": 28, "forearm": 25, "thigh": 40, "shin": 38, "foot": 12 },
-  "ranges": { "knee": [0, 150], "hip": [-30, 140], "shoulder": [-60, 180], "elbow": [0, 150], "ankle": [-30, 45], "trunk": [-10, 100], "neck": [-30, 40] }
+  "bones": {
+    "head": 12,
+    "torso": 50,
+    "upperArm": 28,
+    "forearm": 25,
+    "thigh": 40,
+    "shin": 38,
+    "foot": 12
+  },
+  "ranges": {
+    "knee": [
+      0,
+      150
+    ],
+    "hip": [
+      -30,
+      140
+    ],
+    "shoulder": [
+      -60,
+      180
+    ],
+    "elbow": [
+      0,
+      150
+    ],
+    "ankle": [
+      -60,
+      45
+    ],
+    "trunk": [
+      -130,
+      100
+    ],
+    "neck": [
+      -30,
+      40
+    ]
+  }
 }

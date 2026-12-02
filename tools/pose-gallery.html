@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포즈 모음 (개발용)</title>
+<style>
+  :root { --bg:#111418; --fg:#e8ecf1; --muted:#8a96a3; --accent:#4cc38a; --card:#1b2026; }
+  body { margin:0; padding:12px; background:var(--bg); color:var(--fg); font:14px system-ui, sans-serif; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:8px; }
+  figure { margin:0; background:var(--card); border-radius:8px; padding:4px; }
+  figcaption { font-size:12px; color:var(--muted); }
+  svg { width:100%; aspect-ratio:1; }
+  .fig-bone { stroke:var(--fg); stroke-width:5; stroke-linecap:round; }
+  .fig-hl { stroke:var(--accent); }
+  .fig-head { fill:none; stroke:var(--fg); stroke-width:4; }
+  .fig-eq { fill:none; stroke:var(--muted); stroke-width:3; }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<script type="module">
+import { toPoints } from '../src/anim/pose.js';
+import { renderFigure } from '../src/anim/figure.js';
+const skeleton = await (await fetch('../src/data/skeleton.json')).json();
+const poses = await (await fetch('../src/data/poses.json')).json();
+const grid = document.getElementById('grid');
+for (const p of poses) {
+  for (const k of p.keyframes) {
+    const fig = document.createElement('figure');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 200 200');
+    renderFigure(svg, toPoints(k.angles, k.base, skeleton), p.equipment, {});
+    const cap = document.createElement('figcaption');
+    cap.textContent = `${p.id} t=${k.t}`;
+    fig.append(svg, cap);
+    grid.append(fig);
+  }
+}
+</script>
+</body>
+</html>

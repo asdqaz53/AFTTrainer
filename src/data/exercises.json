@@ -1,0 +1,1550 @@
+[
+  {
+    "id": "march_in_place",
+    "name": "제자리 걷기",
+    "muscles": [
+      "legs"
+    ],
+    "joints": [],
+    "equipment": [],
+    "kind": "warmup",
+    "lower": false,
+    "repRange": [
+      180,
+      300
+    ],
+    "sets": 1,
+    "restSec": 0,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "march_in_place",
+    "homeOk": true,
+    "cues": [
+      "무릎을 허리 높이 가까이 올린다",
+      "팔을 다리와 반대로 크게 흔든다",
+      "숨이 조금 찰 정도로 3~5분"
+    ],
+    "mistakes": [
+      "상체를 뒤로 젖힌다",
+      "발뒤꿈치로 쿵쿵 내려 딛는다"
+    ],
+    "breathing": "코로 들이쉬고 입으로 편하게 내쉰다",
+    "setup": "기구 없음. 러닝머신이 있으면 시속 5~6km 걷기로 바꿔도 된다",
+    "sources": [
+      "ACSM 운동 처방 지침: 준비운동 5~10분"
+    ]
+  },
+  {
+    "id": "dynamic_stretch",
+    "name": "동적 스트레칭 (다리 앞뒤 흔들기)",
+    "muscles": [
+      "legs"
+    ],
+    "joints": [],
+    "equipment": [],
+    "kind": "warmup",
+    "lower": false,
+    "repRange": [
+      10,
+      15
+    ],
+    "sets": 2,
+    "restSec": 0,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "dynamic_stretch",
+    "homeOk": true,
+    "cues": [
+      "벽이나 기둥을 한 손으로 잡는다",
+      "다리를 힘 빼고 앞뒤로 흔든다",
+      "조금씩 높이를 키운다"
+    ],
+    "mistakes": [
+      "반동으로 억지로 높이 찬다",
+      "허리를 같이 크게 숙인다"
+    ],
+    "breathing": "멈추지 말고 자연스럽게 쉰다",
+    "setup": "양쪽 다리 각각 10~15회",
+    "sources": [
+      "ACSM 운동 처방 지침: 동적 스트레칭"
+    ]
+  },
+  {
+    "id": "leg_press",
+    "name": "레그프레스",
+    "muscles": [
+      "legs"
+    ],
+    "joints": [
+      "knee"
+    ],
+    "equipment": [
+      "leg_press"
+    ],
+    "kind": "strength",
+    "lower": true,
+    "repRange": [
+      8,
+      12
+    ],
+    "sets": 3,
+    "restSec": 90,
+    "startKg": 40,
+    "increment": "machine",
+    "subs": [
+      "goblet_squat"
+    ],
+    "anim": "leg_press",
+    "cues": [
+      "발은 발판 가운데에 어깨너비로 둔다",
+      "무릎은 발끝 방향과 같게 굽힌다",
+      "엉덩이와 허리를 등받이에 붙인 채로 민다"
+    ],
+    "mistakes": [
+      "다 폈을 때 무릎을 딱 잠근다",
+      "너무 깊게 내려 엉덩이가 들린다",
+      "무릎이 안쪽으로 모인다"
+    ],
+    "breathing": "내릴 때 들이쉬고, 밀 때 내쉰다",
+    "setup": "등받이 각도는 편한 위치. 내렸을 때 무릎이 90도 조금 넘게 굽는 깊이로 안전 손잡이를 맞춘다",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼",
+      "ACSM 운동 처방 지침"
+    ]
+  },
+  {
+    "id": "goblet_squat",
+    "name": "고블릿 스쿼트",
+    "muscles": [
+      "legs",
+      "core"
+    ],
+    "joints": [
+      "knee"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "kind": "strength",
+    "lower": true,
+    "repRange": [
+      8,
+      12
+    ],
+    "sets": 3,
+    "restSec": 90,
+    "startKg": 6,
+    "increment": "dumbbell",
+    "subs": [
+      "bw_squat"
+    ],
+    "anim": "goblet_squat",
+    "cues": [
+      "덤벨을 가슴 앞에 세로로 붙여 든다",
+      "엉덩이를 뒤로 빼며 앉는다",
+      "발바닥 전체로 바닥을 밀며 일어선다"
+    ],
+    "mistakes": [
+      "허리가 둥글게 말린다",
+      "뒤꿈치가 들린다",
+      "무릎이 안쪽으로 모인다"
+    ],
+    "breathing": "앉기 전에 들이쉬고 배에 힘을 준 채 내려갔다가, 일어서며 내쉰다",
+    "setup": "발은 어깨너비보다 조금 넓게, 발끝은 살짝 바깥",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "leg_curl",
+    "name": "레그컬",
+    "muscles": [
+      "legs"
+    ],
+    "joints": [
+      "knee"
+    ],
+    "equipment": [
+      "leg_curl"
+    ],
+    "kind": "strength",
+    "lower": true,
+    "repRange": [
+      10,
+      15
+    ],
+    "sets": 3,
+    "restSec": 60,
+    "startKg": 15,
+    "increment": "machine",
+    "subs": [
+      "glute_bridge"
+    ],
+    "anim": "leg_curl",
+    "cues": [
+      "무릎 관절을 기계의 회전축에 맞춘다",
+      "발목 패드를 끝까지 당긴다",
+      "천천히 2초 동안 되돌린다"
+    ],
+    "mistakes": [
+      "반동으로 휙 당긴다",
+      "엉덩이가 의자에서 들린다"
+    ],
+    "breathing": "당길 때 내쉬고, 되돌릴 때 들이쉰다",
+    "setup": "등받이를 당겨 무릎이 축과 일직선이 되게. 발목 패드는 아킬레스건 위",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "leg_extension",
+    "name": "레그익스텐션",
+    "muscles": [
+      "legs"
+    ],
+    "joints": [
+      "knee"
+    ],
+    "equipment": [
+      "leg_extension"
+    ],
+    "kind": "strength",
+    "lower": true,
+    "repRange": [
+      10,
+      15
+    ],
+    "sets": 3,
+    "restSec": 60,
+    "startKg": 15,
+    "increment": "machine",
+    "subs": [],
+    "anim": null,
+    "cues": [
+      "무릎을 기계의 회전축에 맞춘다",
+      "끝까지 펴고 1초 멈춘다",
+      "천천히 내린다"
+    ],
+    "mistakes": [
+      "반동을 쓴다",
+      "엉덩이가 들린다"
+    ],
+    "breathing": "펼 때 내쉬고, 내릴 때 들이쉰다",
+    "setup": "발목 패드는 발등 바로 위",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "db_rdl",
+    "name": "덤벨 루마니안 데드리프트",
+    "muscles": [
+      "legs",
+      "back"
+    ],
+    "joints": [
+      "lowerback"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "kind": "strength",
+    "lower": true,
+    "repRange": [
+      8,
+      12
+    ],
+    "sets": 3,
+    "restSec": 90,
+    "startKg": 6,
+    "increment": "dumbbell",
+    "subs": [
+      "glute_bridge"
+    ],
+    "anim": "db_rdl",
+    "cues": [
+      "무릎은 살짝만 굽힌 채 고정한다",
+      "엉덩이를 뒤로 밀며 상체를 숙인다",
+      "덤벨은 허벅지에 스치듯 붙여 내린다"
+    ],
+    "mistakes": [
+      "허리가 둥글게 말린다",
+      "무릎을 굽혀 스쿼트처럼 앉는다",
+      "고개를 들어 목을 꺾는다"
+    ],
+    "breathing": "숙이기 전에 들이쉬고 배에 힘을 준 채 내려갔다가, 일어서며 내쉰다",
+    "setup": "덤벨 두 개를 양손에. 허벅지 뒤가 당길 때까지만 내린다",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼",
+      "FM 7-22 (H2F) MDL 보조 운동"
+    ]
+  },
+  {
+    "id": "trapbar_deadlift",
+    "name": "트랩바 데드리프트",
+    "muscles": [
+      "legs",
+      "back"
+    ],
+    "joints": [
+      "knee",
+      "lowerback"
+    ],
+    "equipment": [
+      "trapbar"
+    ],
+    "kind": "strength",
+    "lower": true,
+    "repRange": [
+      3,
+      6
+    ],
+    "sets": 3,
+    "restSec": 150,
+    "startKg": 20,
+    "increment": "barbell",
+    "subs": [
+      "barbell_deadlift"
+    ],
+    "anim": null,
+    "aft": "MDL",
+    "cues": [
+      "바 가운데에 서서 손잡이를 잡는다",
+      "가슴을 펴고 등을 곧게 한 채 다리로 바닥을 민다",
+      "다 일어서면 엉덩이를 조이고 멈춘다"
+    ],
+    "mistakes": [
+      "허리가 둥글게 말린다",
+      "엉덩이가 먼저 올라간다",
+      "내릴 때 바를 떨어뜨린다"
+    ],
+    "breathing": "들기 전에 크게 들이쉬고 배에 힘을 준 채 든다. 다 일어서서 내쉰다",
+    "setup": "AFT 시험 종목. 손잡이 높이가 두 가지면 높은 쪽부터",
+    "formChecklist": [
+      "등이 곧은가 (둥글게 말리지 않음)",
+      "바가 몸 가운데에서 수직으로 움직이는가",
+      "엉덩이와 어깨가 같이 올라가는가",
+      "무릎이 발끝 방향을 따라가는가",
+      "다 일어섰을 때 허리를 젖히지 않는가"
+    ],
+    "sources": [
+      "FM 7-22 (H2F) AFT MDL 기준",
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "barbell_deadlift",
+    "name": "바벨 데드리프트",
+    "muscles": [
+      "legs",
+      "back"
+    ],
+    "joints": [
+      "knee",
+      "lowerback"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "kind": "strength",
+    "lower": true,
+    "repRange": [
+      3,
+      6
+    ],
+    "sets": 3,
+    "restSec": 150,
+    "startKg": 20,
+    "increment": "barbell",
+    "subs": [
+      "db_rdl"
+    ],
+    "anim": null,
+    "cues": [
+      "바가 발 가운데 위에 오게 선다",
+      "등을 곧게 하고 바를 정강이에 붙여 든다",
+      "엉덩이와 어깨가 같이 올라온다"
+    ],
+    "mistakes": [
+      "허리가 둥글게 말린다",
+      "바가 몸에서 멀어진다",
+      "다 일어서서 허리를 뒤로 젖힌다"
+    ],
+    "breathing": "들기 전에 크게 들이쉬고 배에 힘을 준 채 든다",
+    "setup": "빈 바(20kg)부터. 원판 높이가 낮으면 받침을 쓴다",
+    "formChecklist": [
+      "등이 곧은가",
+      "바가 정강이·허벅지에 붙어 올라가는가",
+      "엉덩이가 먼저 올라가지 않는가",
+      "고개가 등과 일직선인가",
+      "다 일어섰을 때 허리를 젖히지 않는가"
+    ],
+    "sources": [
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "barbell_squat",
+    "name": "바벨 스쿼트",
+    "muscles": [
+      "legs",
+      "core"
+    ],
+    "joints": [
+      "knee",
+      "lowerback"
+    ],
+    "equipment": [
+      "barbell",
+      "squat_rack"
+    ],
+    "kind": "strength",
+    "lower": true,
+    "repRange": [
+      5,
+      8
+    ],
+    "sets": 3,
+    "restSec": 150,
+    "startKg": 20,
+    "increment": "barbell",
+    "subs": [
+      "goblet_squat"
+    ],
+    "anim": null,
+    "cues": [
+      "바는 어깨 뒤 근육 위에 얹는다",
+      "엉덩이를 뒤로 빼며 허벅지가 바닥과 평행할 때까지 앉는다",
+      "발바닥 전체로 밀며 일어선다"
+    ],
+    "mistakes": [
+      "허리가 둥글게 말린다",
+      "무릎이 안쪽으로 모인다",
+      "안전바 없이 무거운 무게를 든다"
+    ],
+    "breathing": "앉기 전에 들이쉬고 배에 힘을 준 채 내려갔다가, 일어서며 내쉰다",
+    "setup": "안전바를 앉았을 때 바 높이보다 조금 아래에 꼭 건다",
+    "formChecklist": [
+      "안전바 높이를 맞췄는가",
+      "등이 곧은가",
+      "무릎이 발끝 방향을 따라가는가",
+      "뒤꿈치가 바닥에 붙어 있는가",
+      "바가 발 가운데 위에서 수직으로 움직이는가"
+    ],
+    "sources": [
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "lunge",
+    "name": "런지",
+    "muscles": [
+      "legs"
+    ],
+    "joints": [
+      "knee"
+    ],
+    "equipment": [],
+    "kind": "bodyweight",
+    "lower": true,
+    "repRange": [
+      8,
+      15
+    ],
+    "sets": 3,
+    "restSec": 60,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "lunge",
+    "homeOk": true,
+    "cues": [
+      "한 발을 크게 앞으로 내딛는다",
+      "뒷무릎이 바닥에 닿기 직전까지 내려간다",
+      "앞발 뒤꿈치로 밀어 돌아온다"
+    ],
+    "mistakes": [
+      "앞무릎이 안쪽으로 모인다",
+      "상체가 앞으로 쏠린다"
+    ],
+    "breathing": "내려가며 들이쉬고, 올라오며 내쉰다",
+    "setup": "횟수는 한쪽 다리 기준. 균형이 어려우면 벽을 짚는다",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼",
+      "FM 7-22 (H2F)"
+    ]
+  },
+  {
+    "id": "bw_squat",
+    "name": "맨몸 스쿼트",
+    "muscles": [
+      "legs"
+    ],
+    "joints": [
+      "knee"
+    ],
+    "equipment": [],
+    "kind": "bodyweight",
+    "lower": true,
+    "repRange": [
+      10,
+      25
+    ],
+    "sets": 3,
+    "restSec": 60,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "bw_squat",
+    "homeOk": true,
+    "cues": [
+      "팔을 앞으로 뻗어 균형을 잡는다",
+      "엉덩이를 뒤로 빼며 앉는다",
+      "뒤꿈치로 바닥을 밀며 일어선다"
+    ],
+    "mistakes": [
+      "뒤꿈치가 들린다",
+      "허리가 둥글게 말린다"
+    ],
+    "breathing": "앉으며 들이쉬고, 일어서며 내쉰다",
+    "setup": "발은 어깨너비, 발끝은 살짝 바깥",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "glute_bridge",
+    "name": "글루트 브릿지",
+    "muscles": [
+      "legs",
+      "core"
+    ],
+    "joints": [],
+    "equipment": [],
+    "kind": "bodyweight",
+    "lower": true,
+    "repRange": [
+      10,
+      20
+    ],
+    "sets": 3,
+    "restSec": 60,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "glute_bridge",
+    "homeOk": true,
+    "cues": [
+      "누워서 무릎을 세우고 발을 엉덩이 가까이 둔다",
+      "엉덩이를 조이며 어깨~무릎이 일직선이 되게 올린다",
+      "위에서 1초 멈춘다"
+    ],
+    "mistakes": [
+      "허리를 과하게 젖힌다",
+      "발끝으로 민다"
+    ],
+    "breathing": "올릴 때 내쉬고, 내릴 때 들이쉰다",
+    "setup": "매트나 바닥. 팔은 몸 옆에 둔다",
+    "sources": [
+      "ACSM 운동 처방 지침"
+    ]
+  },
+  {
+    "id": "chest_press",
+    "name": "체스트프레스 머신",
+    "muscles": [
+      "chest",
+      "arms",
+      "shoulders"
+    ],
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "equipment": [
+      "chest_press"
+    ],
+    "kind": "strength",
+    "lower": false,
+    "repRange": [
+      8,
+      12
+    ],
+    "sets": 3,
+    "restSec": 90,
+    "startKg": 20,
+    "increment": "machine",
+    "subs": [
+      "db_bench",
+      "pushup"
+    ],
+    "anim": "chest_press",
+    "cues": [
+      "손잡이가 가슴 가운데 높이에 오게 의자를 맞춘다",
+      "어깨를 내리고 가슴을 편다",
+      "팔을 끝까지 펴되 팔꿈치를 잠그지 않는다"
+    ],
+    "mistakes": [
+      "어깨가 귀 쪽으로 올라간다",
+      "등이 등받이에서 떨어진다"
+    ],
+    "breathing": "밀 때 내쉬고, 돌아올 때 들이쉰다",
+    "setup": "의자 높이: 손잡이가 가슴 가운데. 시작 위치에서 팔꿈치가 몸통보다 너무 뒤로 가지 않게",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼",
+      "FM 7-22 (H2F) HRP 보조 운동"
+    ]
+  },
+  {
+    "id": "db_bench",
+    "name": "덤벨 벤치프레스",
+    "muscles": [
+      "chest",
+      "arms",
+      "shoulders"
+    ],
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "kind": "strength",
+    "lower": false,
+    "repRange": [
+      8,
+      12
+    ],
+    "sets": 3,
+    "restSec": 90,
+    "startKg": 6,
+    "increment": "dumbbell",
+    "subs": [
+      "pushup"
+    ],
+    "anim": null,
+    "cues": [
+      "벤치에 누워 발을 바닥에 단단히 둔다",
+      "덤벨을 가슴 옆까지 천천히 내린다",
+      "가슴 위로 밀어 올린다"
+    ],
+    "mistakes": [
+      "엉덩이가 벤치에서 뜬다",
+      "팔꿈치를 옆으로 90도 벌린다"
+    ],
+    "breathing": "내릴 때 들이쉬고, 밀 때 내쉰다",
+    "setup": "덤벨을 허벅지에 올려 앉은 뒤 함께 눕는다",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "bench_press",
+    "name": "벤치프레스",
+    "muscles": [
+      "chest",
+      "arms",
+      "shoulders"
+    ],
+    "joints": [
+      "shoulder",
+      "elbow",
+      "wrist"
+    ],
+    "equipment": [
+      "barbell",
+      "bench",
+      "squat_rack"
+    ],
+    "kind": "strength",
+    "lower": false,
+    "repRange": [
+      5,
+      8
+    ],
+    "sets": 3,
+    "restSec": 150,
+    "startKg": 20,
+    "increment": "barbell",
+    "subs": [
+      "chest_press"
+    ],
+    "anim": null,
+    "cues": [
+      "눈이 바 바로 아래에 오게 눕는다",
+      "바를 가슴 아래쪽에 닿을 듯 내린다",
+      "발로 바닥을 밀며 바를 밀어 올린다"
+    ],
+    "mistakes": [
+      "바를 가슴에 튕긴다",
+      "엉덩이가 벤치에서 뜬다",
+      "안전바 없이 혼자 든다"
+    ],
+    "breathing": "내릴 때 들이쉬고, 밀 때 내쉰다",
+    "setup": "안전바를 가슴보다 조금 아래 높이에 건다. 처음에는 빈 바",
+    "formChecklist": [
+      "안전바(또는 보조자)를 준비했는가",
+      "엉덩이가 벤치에 붙어 있는가",
+      "손목이 꺾이지 않고 곧은가",
+      "바가 가슴 아래쪽으로 내려오는가",
+      "팔꿈치가 몸통과 45~75도인가"
+    ],
+    "sources": [
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "shoulder_press",
+    "name": "숄더프레스 머신",
+    "muscles": [
+      "shoulders",
+      "arms"
+    ],
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "equipment": [
+      "shoulder_press"
+    ],
+    "kind": "strength",
+    "lower": false,
+    "repRange": [
+      8,
+      12
+    ],
+    "sets": 3,
+    "restSec": 90,
+    "startKg": 15,
+    "increment": "machine",
+    "subs": [],
+    "anim": "shoulder_press",
+    "cues": [
+      "손잡이가 어깨 높이에 오게 의자를 맞춘다",
+      "머리 위로 곧게 민다",
+      "등을 등받이에 붙인다"
+    ],
+    "mistakes": [
+      "허리를 젖혀 민다",
+      "어깨를 으쓱 올린다"
+    ],
+    "breathing": "밀 때 내쉬고, 내릴 때 들이쉰다",
+    "setup": "의자 높이: 손잡이가 어깨 바로 위",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "pushup",
+    "name": "푸쉬업",
+    "muscles": [
+      "chest",
+      "arms",
+      "core"
+    ],
+    "joints": [
+      "shoulder",
+      "elbow",
+      "wrist"
+    ],
+    "equipment": [],
+    "kind": "bodyweight",
+    "lower": false,
+    "repRange": [
+      5,
+      15
+    ],
+    "sets": 3,
+    "restSec": 60,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "pushup_standard",
+    "homeOk": true,
+    "aft": "HRP",
+    "progression": [
+      "pushup_incline",
+      "pushup_knee",
+      "pushup_standard",
+      "pushup_hand_release"
+    ],
+    "cues": [
+      "손은 어깨 바로 아래",
+      "머리부터 발끝까지 일직선",
+      "가슴이 바닥 가까이 갈 때까지 내린다"
+    ],
+    "mistakes": [
+      "엉덩이가 처지거나 들린다",
+      "팔꿈치를 옆으로 활짝 벌린다"
+    ],
+    "breathing": "내릴 때 들이쉬고, 밀 때 내쉰다",
+    "setup": "단계는 앱이 정한다: 인클라인 → 무릎 → 일반 → 핸드릴리즈",
+    "sources": [
+      "FM 7-22 (H2F) HRP",
+      "ACSM 운동 처방 지침"
+    ]
+  },
+  {
+    "id": "pushup_incline",
+    "name": "인클라인 푸쉬업",
+    "muscles": [
+      "chest",
+      "arms"
+    ],
+    "joints": [
+      "shoulder",
+      "elbow",
+      "wrist"
+    ],
+    "equipment": [],
+    "kind": "bodyweight",
+    "lower": false,
+    "repRange": [
+      5,
+      15
+    ],
+    "sets": 3,
+    "restSec": 60,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "pushup_incline",
+    "homeOk": true,
+    "variantOf": "pushup",
+    "cues": [
+      "벤치나 책상 모서리를 어깨너비로 짚는다",
+      "몸을 일직선으로 유지한다",
+      "가슴을 모서리 가까이 내린다"
+    ],
+    "mistakes": [
+      "엉덩이가 뒤로 빠진다",
+      "고개만 숙여 내려간 척한다"
+    ],
+    "breathing": "내릴 때 들이쉬고, 밀 때 내쉰다",
+    "setup": "높은 곳일수록 쉽다. 밀리지 않는 단단한 곳을 짚는다",
+    "sources": [
+      "ACSM 운동 처방 지침"
+    ]
+  },
+  {
+    "id": "pushup_knee",
+    "name": "무릎 푸쉬업",
+    "muscles": [
+      "chest",
+      "arms"
+    ],
+    "joints": [
+      "shoulder",
+      "elbow",
+      "wrist"
+    ],
+    "equipment": [],
+    "kind": "bodyweight",
+    "lower": false,
+    "repRange": [
+      5,
+      15
+    ],
+    "sets": 3,
+    "restSec": 60,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "pushup_knee",
+    "homeOk": true,
+    "variantOf": "pushup",
+    "cues": [
+      "무릎을 바닥에 대고 손은 어깨 아래",
+      "머리부터 무릎까지 일직선",
+      "가슴을 바닥 가까이 내린다"
+    ],
+    "mistakes": [
+      "엉덩이를 뒤로 뺀다",
+      "팔꿈치를 옆으로 활짝 벌린다"
+    ],
+    "breathing": "내릴 때 들이쉬고, 밀 때 내쉰다",
+    "setup": "무릎 아래에 수건이나 매트를 깐다",
+    "sources": [
+      "ACSM 운동 처방 지침"
+    ]
+  },
+  {
+    "id": "pushup_standard",
+    "name": "일반 푸쉬업",
+    "muscles": [
+      "chest",
+      "arms",
+      "core"
+    ],
+    "joints": [
+      "shoulder",
+      "elbow",
+      "wrist"
+    ],
+    "equipment": [],
+    "kind": "bodyweight",
+    "lower": false,
+    "repRange": [
+      5,
+      15
+    ],
+    "sets": 3,
+    "restSec": 60,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "pushup_standard",
+    "homeOk": true,
+    "variantOf": "pushup",
+    "cues": [
+      "손은 어깨 바로 아래",
+      "머리부터 발끝까지 일직선",
+      "가슴이 바닥 가까이 갈 때까지 내린다"
+    ],
+    "mistakes": [
+      "엉덩이가 처진다",
+      "끝까지 내려가지 않는다"
+    ],
+    "breathing": "내릴 때 들이쉬고, 밀 때 내쉰다",
+    "setup": "발은 모으거나 조금 벌린다",
+    "sources": [
+      "FM 7-22 (H2F)",
+      "ACSM 운동 처방 지침"
+    ]
+  },
+  {
+    "id": "pushup_hand_release",
+    "name": "핸드릴리즈 푸쉬업",
+    "muscles": [
+      "chest",
+      "arms",
+      "core"
+    ],
+    "joints": [
+      "shoulder",
+      "elbow",
+      "wrist"
+    ],
+    "equipment": [],
+    "kind": "bodyweight",
+    "lower": false,
+    "repRange": [
+      5,
+      20
+    ],
+    "sets": 3,
+    "restSec": 90,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "pushup_hand_release",
+    "homeOk": true,
+    "variantOf": "pushup",
+    "aft": "HRP",
+    "cues": [
+      "가슴·배·허벅지가 바닥에 닿게 완전히 내린다",
+      "바닥에서 손을 잠깐 떼어 앞으로 뻗었다가 다시 짚는다",
+      "몸 전체를 한 번에 밀어 올린다"
+    ],
+    "mistakes": [
+      "엉덩이부터 올라간다",
+      "손을 떼지 않고 바로 민다"
+    ],
+    "breathing": "내려가며 들이쉬고, 밀며 내쉰다",
+    "setup": "AFT HRP 시험 동작. 2분 동안 바른 동작으로 센다",
+    "sources": [
+      "FM 7-22 (H2F) AFT HRP 기준"
+    ]
+  },
+  {
+    "id": "lat_pulldown",
+    "name": "랫풀다운",
+    "muscles": [
+      "back",
+      "arms"
+    ],
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "equipment": [
+      "lat_pulldown"
+    ],
+    "kind": "strength",
+    "lower": false,
+    "repRange": [
+      8,
+      12
+    ],
+    "sets": 3,
+    "restSec": 90,
+    "startKg": 20,
+    "increment": "machine",
+    "subs": [
+      "seated_row",
+      "db_row"
+    ],
+    "anim": "lat_pulldown",
+    "cues": [
+      "바를 어깨너비보다 넓게 잡는다",
+      "가슴을 펴고 바를 쇄골 쪽으로 당긴다",
+      "천천히 팔을 펴며 올린다"
+    ],
+    "mistakes": [
+      "몸을 뒤로 크게 젖혀 당긴다",
+      "바를 목 뒤로 당긴다"
+    ],
+    "breathing": "당길 때 내쉬고, 올릴 때 들이쉰다",
+    "setup": "허벅지 패드가 허벅지를 단단히 누르게 높이를 맞춘다",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "seated_row",
+    "name": "시티드 케이블 로우",
+    "muscles": [
+      "back",
+      "arms"
+    ],
+    "joints": [
+      "shoulder",
+      "elbow",
+      "lowerback"
+    ],
+    "equipment": [
+      "cable_row"
+    ],
+    "kind": "strength",
+    "lower": false,
+    "repRange": [
+      8,
+      12
+    ],
+    "sets": 3,
+    "restSec": 90,
+    "startKg": 20,
+    "increment": "machine",
+    "subs": [
+      "db_row"
+    ],
+    "anim": "seated_row",
+    "cues": [
+      "가슴을 펴고 허리를 세운다",
+      "손잡이를 배꼽 쪽으로 당긴다",
+      "날개뼈를 모았다가 천천히 편다"
+    ],
+    "mistakes": [
+      "상체를 앞뒤로 흔든다",
+      "어깨가 귀 쪽으로 올라간다"
+    ],
+    "breathing": "당길 때 내쉬고, 펼 때 들이쉰다",
+    "setup": "무릎은 살짝 굽혀 발판에 발을 단단히 둔다",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "db_row",
+    "name": "덤벨 로우",
+    "muscles": [
+      "back",
+      "arms"
+    ],
+    "joints": [
+      "shoulder",
+      "elbow",
+      "lowerback"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "kind": "strength",
+    "lower": false,
+    "repRange": [
+      8,
+      12
+    ],
+    "sets": 3,
+    "restSec": 90,
+    "startKg": 6,
+    "increment": "dumbbell",
+    "subs": [],
+    "anim": null,
+    "cues": [
+      "한 손과 한 무릎을 벤치에 둔다",
+      "등을 바닥과 평행하게 곧게 편다",
+      "덤벨을 허리 쪽으로 당긴다"
+    ],
+    "mistakes": [
+      "몸통을 비틀어 당긴다",
+      "등이 둥글게 말린다"
+    ],
+    "breathing": "당길 때 내쉬고, 내릴 때 들이쉰다",
+    "setup": "횟수는 한쪽 팔 기준",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "face_pull",
+    "name": "페이스풀",
+    "muscles": [
+      "shoulders",
+      "back"
+    ],
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "kind": "strength",
+    "lower": false,
+    "repRange": [
+      12,
+      15
+    ],
+    "sets": 3,
+    "restSec": 60,
+    "startKg": 5,
+    "increment": "machine",
+    "subs": [],
+    "anim": null,
+    "cues": [
+      "케이블을 얼굴 높이에 건다",
+      "줄을 얼굴 쪽으로 당기며 양손을 벌린다",
+      "날개뼈를 모은다"
+    ],
+    "mistakes": [
+      "허리를 젖혀 당긴다",
+      "무게가 너무 무겁다"
+    ],
+    "breathing": "당길 때 내쉬고, 펼 때 들이쉰다",
+    "setup": "로프 손잡이를 쓴다",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "plank",
+    "name": "플랭크",
+    "muscles": [
+      "core"
+    ],
+    "joints": [
+      "shoulder",
+      "lowerback"
+    ],
+    "equipment": [],
+    "kind": "bodyweight",
+    "lower": false,
+    "repRange": [
+      20,
+      220
+    ],
+    "repStep": 5,
+    "unit": "sec",
+    "sets": 2,
+    "restSec": 60,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "plank",
+    "homeOk": true,
+    "aft": "PLK",
+    "progression": [
+      "plank"
+    ],
+    "cues": [
+      "팔꿈치는 어깨 바로 아래",
+      "머리부터 발끝까지 일직선",
+      "배와 엉덩이에 힘을 준다"
+    ],
+    "mistakes": [
+      "엉덩이가 처진다",
+      "엉덩이를 높이 든다",
+      "숨을 참는다"
+    ],
+    "breathing": "짧고 고르게 계속 쉰다. 참지 않는다",
+    "setup": "목표 시간은 초. AFT PLK는 바른 자세가 무너지면 끝난다",
+    "sources": [
+      "FM 7-22 (H2F) AFT PLK 기준"
+    ]
+  },
+  {
+    "id": "dead_bug",
+    "name": "데드버그",
+    "muscles": [
+      "core"
+    ],
+    "joints": [
+      "lowerback"
+    ],
+    "equipment": [],
+    "kind": "bodyweight",
+    "lower": false,
+    "repRange": [
+      6,
+      12
+    ],
+    "sets": 3,
+    "restSec": 45,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "dead_bug",
+    "homeOk": true,
+    "cues": [
+      "누워서 팔은 천장으로, 무릎은 90도로 든다",
+      "허리를 바닥에 붙인 채 반대쪽 팔과 다리를 뻗는다",
+      "천천히 돌아와 반대쪽"
+    ],
+    "mistakes": [
+      "허리가 바닥에서 뜬다",
+      "빨리 휘두른다"
+    ],
+    "breathing": "뻗을 때 내쉬고, 돌아올 때 들이쉰다",
+    "setup": "횟수는 한쪽 기준",
+    "sources": [
+      "ACSM 운동 처방 지침"
+    ]
+  },
+  {
+    "id": "bird_dog",
+    "name": "버드독",
+    "muscles": [
+      "core",
+      "back"
+    ],
+    "joints": [
+      "lowerback"
+    ],
+    "equipment": [],
+    "kind": "bodyweight",
+    "lower": false,
+    "repRange": [
+      6,
+      12
+    ],
+    "sets": 3,
+    "restSec": 45,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "bird_dog",
+    "homeOk": true,
+    "cues": [
+      "손은 어깨 아래, 무릎은 엉덩이 아래",
+      "반대쪽 팔과 다리를 바닥과 평행하게 뻗는다",
+      "2초 멈췄다가 돌아온다"
+    ],
+    "mistakes": [
+      "허리를 젖힌다",
+      "골반이 옆으로 돌아간다"
+    ],
+    "breathing": "뻗을 때 내쉬고, 돌아올 때 들이쉰다",
+    "setup": "횟수는 한쪽 기준. 무릎 아래에 매트",
+    "sources": [
+      "ACSM 운동 처방 지침"
+    ]
+  },
+  {
+    "id": "mountain_climber_slow",
+    "name": "마운틴 클라이머 (천천히)",
+    "muscles": [
+      "core",
+      "legs"
+    ],
+    "joints": [
+      "shoulder",
+      "wrist"
+    ],
+    "equipment": [],
+    "kind": "bodyweight",
+    "lower": false,
+    "repRange": [
+      8,
+      20
+    ],
+    "sets": 3,
+    "restSec": 45,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "mountain_climber_slow",
+    "homeOk": true,
+    "cues": [
+      "푸쉬업 시작 자세에서 시작한다",
+      "한쪽 무릎을 가슴 쪽으로 천천히 당긴다",
+      "발을 바닥에 조용히 내려놓고 반대쪽"
+    ],
+    "mistakes": [
+      "엉덩이를 높이 든다",
+      "뛰듯이 빨리 바꾼다 (아랫집 소음)"
+    ],
+    "breathing": "당길 때 내쉬고, 내릴 때 들이쉰다",
+    "setup": "횟수는 한쪽 기준. 점프 없이",
+    "sources": [
+      "ACSM 운동 처방 지침"
+    ]
+  },
+  {
+    "id": "sled_drag",
+    "name": "썰매 끌기",
+    "muscles": [
+      "legs",
+      "back"
+    ],
+    "joints": [
+      "knee",
+      "ankle",
+      "lowerback"
+    ],
+    "equipment": [
+      "sled"
+    ],
+    "kind": "aft",
+    "lower": true,
+    "repRange": [
+      4,
+      6
+    ],
+    "sets": 4,
+    "restSec": 120,
+    "startKg": 20,
+    "increment": "machine",
+    "subs": [
+      "shuttle_farmers"
+    ],
+    "anim": null,
+    "aft": "SDC",
+    "cues": [
+      "손잡이를 잡고 뒤로 걸으며 끈다",
+      "엉덩이를 낮추고 등을 곧게",
+      "짧고 빠른 걸음"
+    ],
+    "mistakes": [
+      "허리를 숙여 팔로만 당긴다",
+      "발을 끌며 걷는다"
+    ],
+    "breathing": "짧게 리듬 있게 쉰다",
+    "setup": "AFT SDC의 끌기 구간 연습. 1회 = 25m",
+    "sources": [
+      "FM 7-22 (H2F) AFT SDC"
+    ]
+  },
+  {
+    "id": "shuttle_farmers",
+    "name": "셔틀런 + 파머스 워크",
+    "muscles": [
+      "legs",
+      "arms"
+    ],
+    "joints": [
+      "knee",
+      "ankle",
+      "wrist"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "kind": "aft",
+    "lower": true,
+    "repRange": [
+      4,
+      6
+    ],
+    "sets": 4,
+    "restSec": 120,
+    "startKg": 8,
+    "increment": "dumbbell",
+    "subs": [],
+    "anim": null,
+    "aft": "SDC",
+    "cues": [
+      "25m 셔틀런을 왕복한다",
+      "덤벨 두 개를 들고 25m를 빠르게 걷는다",
+      "방향을 바꿀 때 몸을 낮춘다"
+    ],
+    "mistakes": [
+      "방향 전환에서 무릎이 안쪽으로 모인다",
+      "덤벨을 들고 뛴다"
+    ],
+    "breathing": "짧게 리듬 있게 쉰다",
+    "setup": "썰매가 없을 때의 SDC 대체 연습",
+    "sources": [
+      "FM 7-22 (H2F) AFT SDC"
+    ]
+  },
+  {
+    "id": "farmers_walk",
+    "name": "파머스 워크",
+    "muscles": [
+      "arms",
+      "core"
+    ],
+    "joints": [
+      "wrist"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "kind": "strength",
+    "lower": false,
+    "repRange": [
+      30,
+      60
+    ],
+    "unit": "sec",
+    "sets": 3,
+    "restSec": 60,
+    "startKg": 8,
+    "increment": "dumbbell",
+    "subs": [],
+    "anim": null,
+    "cues": [
+      "덤벨을 양손에 들고 똑바로 선다",
+      "어깨를 내리고 빠르게 걷는다",
+      "배에 힘을 준다"
+    ],
+    "mistakes": [
+      "몸이 한쪽으로 기운다",
+      "어깨가 올라간다"
+    ],
+    "breathing": "고르게 쉰다",
+    "setup": "AFT SDC의 운반 구간 연습",
+    "sources": [
+      "FM 7-22 (H2F) AFT SDC"
+    ]
+  },
+  {
+    "id": "shuttle_run",
+    "name": "셔틀런",
+    "muscles": [
+      "legs"
+    ],
+    "joints": [
+      "knee",
+      "ankle"
+    ],
+    "equipment": [],
+    "kind": "aft",
+    "lower": true,
+    "jump": true,
+    "repRange": [
+      4,
+      8
+    ],
+    "sets": 3,
+    "restSec": 90,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": null,
+    "aft": "SDC",
+    "cues": [
+      "25m를 전력으로 달린다",
+      "선에서 몸을 낮춰 방향을 바꾼다",
+      "돌아와 바로 다음"
+    ],
+    "mistakes": [
+      "방향 전환에서 무릎이 안쪽으로 모인다",
+      "준비운동 없이 전력 질주"
+    ],
+    "breathing": "짧게 리듬 있게 쉰다",
+    "setup": "AFT SDC의 스프린트·측면 이동 연습",
+    "sources": [
+      "FM 7-22 (H2F) AFT SDC"
+    ]
+  },
+  {
+    "id": "treadmill",
+    "name": "러닝머신",
+    "muscles": [
+      "legs"
+    ],
+    "joints": [
+      "knee",
+      "ankle"
+    ],
+    "equipment": [
+      "treadmill"
+    ],
+    "kind": "cardio",
+    "lower": false,
+    "aft": "2MR",
+    "repRange": [
+      1,
+      1
+    ],
+    "sets": 1,
+    "restSec": 0,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [
+      "bike"
+    ],
+    "anim": "treadmill",
+    "cues": [
+      "상체를 곧게, 발은 몸 바로 아래에 딛는다",
+      "보폭을 줄이고 발걸음 수를 늘린다",
+      "손잡이를 잡지 않는다"
+    ],
+    "mistakes": [
+      "손잡이를 잡고 매달린다",
+      "발뒤꿈치로 세게 내딛는다"
+    ],
+    "breathing": "쉬운 달리기는 말할 수 있는 정도로",
+    "setup": "경사 1%로 야외와 비슷하게. 비상 정지 줄을 옷에 꽂는다",
+    "sources": [
+      "ACSM 운동 처방 지침",
+      "FM 7-22 (H2F) 2MR"
+    ]
+  },
+  {
+    "id": "bike",
+    "name": "실내 자전거",
+    "muscles": [
+      "legs"
+    ],
+    "joints": [
+      "knee"
+    ],
+    "equipment": [
+      "bike"
+    ],
+    "kind": "cardio",
+    "lower": false,
+    "repRange": [
+      1,
+      1
+    ],
+    "sets": 1,
+    "restSec": 0,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [],
+    "anim": "bike",
+    "cues": [
+      "페달이 가장 아래일 때 무릎이 살짝 굽게 안장 높이를 맞춘다",
+      "상체를 편하게 둔다",
+      "일정한 속도로 돌린다"
+    ],
+    "mistakes": [
+      "안장이 너무 낮아 무릎이 많이 굽는다",
+      "엉덩이가 좌우로 흔들린다"
+    ],
+    "breathing": "고르게 쉰다",
+    "setup": "무릎·발목이 아플 때 러닝 대신 쓴다",
+    "sources": [
+      "ACSM 운동 처방 지침"
+    ]
+  }
+]
