@@ -63,7 +63,8 @@ export async function finishSession(ctx, session, hist) {
   for (const it of session.items) {
     if (it.kind === 'cardio') {
       const ran = it.sets.some((s) => s.done);
-      it.distanceKm = ran && it.run ? Math.round((it.run.distanceKm || 0) * 100) / 100 : 0;
+      const km = typeof it.coveredKm === 'number' ? it.coveredKm : it.run ? it.run.distanceKm || 0 : 0;
+      it.distanceKm = ran ? Math.round(km * 100) / 100 : 0;
       continue;
     }
     if (session.mode === 'mockAft' || it.kind === 'warmup' || it.skipped) continue;

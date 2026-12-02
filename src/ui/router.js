@@ -1,7 +1,7 @@
 // 해시 라우터. #/home, #/records, #/mock, #/settings, #/checkin, #/session, #/onboarding ...
 // 운동 관련 전체 화면에서는 아래 탭을 숨긴다 (설계 8.0-5).
 export const TABS = ['home', 'records', 'mock', 'settings'];
-export const FULLSCREEN = ['onboarding', 'checkin', 'session', 'summary', 'bodylog', 'backup', 'formcheck', 'help', 'storage'];
+export const FULLSCREEN = ['onboarding', 'checkin', 'session', 'running', 'summary', 'bodylog', 'backup', 'formcheck', 'help', 'storage'];
 
 export function parseHash(hash) {
   const raw = String(hash || '').replace(/^#\/?/, '');

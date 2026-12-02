@@ -30,8 +30,10 @@ export function plan(ctx, hist, checkIn, extra = {}) {
   });
 }
 
+// 홈의 "다음:"은 헬스장 다음 차례를 보여 준다. 지난번이 집이었으면 첫 헬스장 기준 (홈트는 헬스장 차례를 바꾸지 않음)
 export function previewPlan(ctx, hist) {
   const ci = { ...defaultCheckIn(lastCheckIn(hist), ctx.profile), id: 'preview', date: ctx.today() };
+  if (ci.place === 'home' && ctx.profile.gyms.length) { ci.place = ctx.profile.gyms[0].id; ci.minutes = 60; }
   return plan(ctx, hist, ci);
 }
 

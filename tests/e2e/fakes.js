@@ -25,7 +25,7 @@ export async function installFakes(page, { permission = 'granted', wakeLock = tr
     }
     Object.defineProperty(navigator, 'vibrate', { configurable: true, value: vibrate ? () => { calls.vibrate += 1; return true; } : undefined });
     if (!share) Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
-    window.speechSynthesis = { getVoices: () => voices.map((lang) => ({ lang })), speak: (u) => calls.speak.push(u.text), cancel() {} };
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => voices.map((lang) => ({ lang })), speak: (u) => calls.speak.push(u.text), cancel() {} } });
     window.SpeechSynthesisUtterance = function U(text) { this.text = text; };
     // 화면 숨김 흉내: window.__setHidden(true)
     let hidden = false;

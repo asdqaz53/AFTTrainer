@@ -7,6 +7,7 @@ import { suggestAlternative } from '../../core/substitutes.js';
 import { SETUP_NOTE_MAX } from '../../store/schema.js';
 import { playPose } from '../../anim/figure.js';
 import { loadHistory } from '../history.js';
+import { holdWakeLock } from '../wakelock.js';
 import { byIdOf, currentIndex, nextSetIndex, displayId, restSecFor, buildItemFor, finishSession } from '../workout.js';
 
 
@@ -199,8 +200,21 @@ export async function render(ctx) {
       return box;
     }
     if (ui.player) ui.player.stop();
-    ui.player = playPose(box, pose, ctx.data.skeleton, { reducedMotion: reduced(), muscles: ex.muscles });
-    return box;
+    ui.player = playPose(box, pose, ctx.data.skeleton, { reducedMotion: reduced(), muscles: ex.muscles, speed: ui.speed || 1 });
+    if (reduced()) return box;
+    const player = ui.player;
+    const pauseBtn = button(ui.paused ? '재생' : '일시정지', { variant: 'ghost', onTap: () => {
+      ui.paused = !ui.paused;
+      if (ui.paused) player.pause(); else player.resume();
+      pauseBtn.firstChild.textContent = ui.paused ? '재생' : '일시정지';
+    } });
+    const speedBtn = button(ui.speed === 0.5 ? '1배' : '0.5배', { variant: 'ghost', onTap: () => {
+      ui.speed = ui.speed === 0.5 ? 1 : 0.5;
+      player.setSpeed(ui.speed);
+      speedBtn.firstChild.textContent = ui.speed === 0.5 ? '1배' : '0.5배';
+    } });
+    if (ui.paused) player.pause();
+    return h('div', { class: 'stack' }, box, h('div', { class: 'btn-row' }, pauseBtn, speedBtn));
   }
 
   function strengthView(item) {
@@ -213,7 +227,7 @@ export async function render(ctx) {
     const { key, unit } = recordKey(item, base);
     const prev = records[key];
     const els = [];
-    if (session.place !== 'home' || item.kind !== 'warmup') els.push(memoRow(item));
+    if (session.place !== 'home') els.push(memoRow(item));
     els.push(figure(ex));
     els.push(h('div', { class: 'card-title' },
       h('h2', { dataset: { exName: '' }, text: ex.name }),
@@ -291,7 +305,7 @@ export async function render(ctx) {
     const ran = item.sets.some((s) => s.done);
     const zone = h('div', { class: 'thumb-zone' });
     if (!ran) {
-      zone.appendChild(button('러닝 시작', { variant: 'action', size: 'xl', block: true, onTap: () => ctx.navigate('session', { run: '1' }) }));
+      zone.appendChild(button('러닝 시작', { variant: 'action', size: 'xl', block: true, onTap: () => ctx.navigate('running') }));
       zone.appendChild(button('다 했어요', { block: true, onTap: () => { item.sets.forEach((s) => { s.done = true; }); save(); draw(); } }));
       zone.appendChild(button('건너뛰기', { variant: 'ghost', block: true, onTap: () => finishItem({ skipped: 'time' }) }));
     } else {
@@ -354,19 +368,14 @@ export async function render(ctx) {
 
   // 화면에 붙은 뒤: 타이머, Wake Lock, 화면 복귀 처리
   ui.timer = setInterval(tick, 250);
-  let lock = null;
-  const wantLock = async () => {
-    if (!ctx.settings.wakeLock || !navigator.wakeLock || document.visibilityState !== 'visible') return;
-    try { lock = await navigator.wakeLock.request('screen'); } catch { lock = null; }
-  };
-  const onVis = () => { if (document.visibilityState === 'visible') { tick(); wantLock(); } else tick(); };
+  const releaseLock = holdWakeLock(ctx);
+  const onVis = () => tick();
   document.addEventListener('visibilitychange', onVis);
-  wantLock();
   ctx.cleanup = () => {
     clearInterval(ui.timer);
     if (ui.player) ui.player.stop();
     document.removeEventListener('visibilitychange', onVis);
-    if (lock) { try { lock.release(); } catch { /* 무시 */ } lock = null; }
+    releaseLock();
     ctx.sessionActive = false;
   };
   return root;

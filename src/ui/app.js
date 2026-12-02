@@ -23,6 +23,7 @@ const SCREENS = {
   settings: () => import('./screens/settings.js'),
   checkin: () => import('./screens/checkin.js'),
   session: () => import('./screens/session.js'),
+  running: () => import('./screens/running.js'),
   summary: () => import('./screens/summary.js'),
   bodylog: () => import('./screens/bodylog.js'),
   backup: () => import('./screens/backup.js'),

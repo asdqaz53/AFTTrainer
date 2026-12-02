@@ -64,6 +64,9 @@ export function createAlerts({ audioCtxFactory, notifier, speak, vibrate, isVisi
         if (voices.some((v) => String(v.lang || '').toLowerCase().startsWith('ko'))) safe(() => speak.say(text));
       }
     },
+    message({ id, title, body }) {
+      notify(id, title, body || '');
+    },
     onVisible() {
       const list = pending;
       pending = [];

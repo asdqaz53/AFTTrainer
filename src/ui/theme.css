@@ -360,3 +360,12 @@ textarea.input { padding: calc(3 * var(--u)) calc(4 * var(--u)); min-height: 96p
 .banner.info { border-color: var(--ok); }
 .banner .grow { flex: 1; }
 .icon { width: 24px; height: 24px; flex: none; }
+
+/* 달력 (기록) */
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.cal-head { font-size: 0.75rem; color: var(--muted); }
+.cal-day { padding: 6px 0; border-radius: 8px; font-variant-numeric: tabular-nums; font-size: 0.9rem; color: var(--muted); }
+.cal-day.on { background: var(--action); color: var(--on-action); font-weight: 700; }
+.cal-day.today { outline: 2px solid var(--text); }
+.cal-day.future { opacity: 0.35; }
+.pr-badge:empty { padding: 2px 6px; }
