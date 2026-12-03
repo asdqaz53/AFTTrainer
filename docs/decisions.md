@@ -60,7 +60,7 @@
 - Final: Ruling: a bare 1–2 digit 2-mile entry is read as minutes; other times need m:ss / m.ss / mss with two-digit seconds — cost if wrong: one more format to learn
 
 - 결정 55 (사용자 요청 2026-12-03): Ruling: 헬스장 운동은 기구 위주로 한다. P1·P2 헬스장 세션에는 맨몸 운동이 없고, 푸쉬업·플랭크·코어는 홈트(주 2회 목표)가 맡는다. P3·테이퍼는 AFT 종목인 푸쉬업·플랭크만 헬스장 세션 끝에 다시 넣는다 (tests/unit/gymfocus.test.js G-01, G-02, G-05, G-08) — cost if wrong: 홈트를 안 하면 P2까지 HRP·PLK 연습이 빠진다 (결정 58로 완화)
-- 결정 56 (사용자 요청): Ruling: 혼자 자세 잡기 어려운 덤벨 RDL과 고블릿 스쿼트를 헬스장 프로그램에서 뺀다. 힙 힌지는 45도 백익스텐션(맨몸 10~20회, 없으면 레그컬→레그익스텐션→글루트 브릿지)으로 하고, P3부터 트랩바 데드리프트(잠금: 6주 + 자세 확인, 잠겨 있으면 백익스텐션). 모의 AFT 가벼운 측정도 백익스텐션 15회 목표, 그 기구가 없을 때만 덤벨 RDL. 새 동작 그림 3개(백익스텐션, 레그익스텐션, 트랩바 데드리프트), 몸통 방향 범위 -130~140° (G-03, G-04, L-08c) — cost if wrong: 백익스텐션은 무게를 못 늘려 하체 뒤쪽 근력 증가가 느리다. 쉬워지면 원판을 안는다
+- 결정 56 (사용자 요청): Ruling: 혼자 자세 잡기 어려운 덤벨 RDL과 고블릿 스쿼트를 헬스장 프로그램에서 뺀다. 힙 힌지는 45도 백익스텐션(맨몸 10~20회, 없으면 레그컬→레그익스텐션. 헬스장에서 맨몸 운동으로 대체하지 않는다. 레그컬의 대체도 레그익스텐션)으로 하고, P3부터 트랩바 데드리프트(잠금: 4주 + 자세 확인, 잠겨 있으면 백익스텐션). 모의 AFT 가벼운 측정도 백익스텐션 15회 목표, 그 기구가 없을 때만 덤벨 RDL. 새 동작 그림 3개(백익스텐션, 레그익스텐션, 트랩바 데드리프트), 몸통 방향 범위 -130~140° (G-03, G-04, L-08c) — cost if wrong: 백익스텐션은 무게를 못 늘려 하체 뒤쪽 근력 증가가 느리다. 쉬워지면 원판을 안는다
 - 결정 57 (사용자 요청): Ruling: 기초 단계(P1)를 최대 8주에서 최대 12주로 늘린다 (최소 4주는 그대로). 체지방 감량과 기초 체력·근력을 먼저 기른다. 체지방은 식단이 결정하므로 앱은 운동만 맡는다 (G-06, P-03, P-08, 12주 시나리오 재생성: 12주 모두 P1) — cost if wrong: P2 분할·인터벌과 첫 모의 AFT가 4주 늦게 시작한다
 - 결정 58: Ruling: 홈 화면 "이번 주" 카드에 이번 주 끝낸 홈트 수(홈트 n/2)를 보여 준다. 알림은 보내지 않는다 (G-07, e2e settings) — cost if wrong: 표시만으로는 홈트를 빼먹을 수 있다
 - 동작 그림: Ruling: 졸라맨에 반대쪽 팔다리를 흐리게 그린다. 좌우가 번갈아 움직이는 동작(제자리 걷기 등)은 따로 움직인다 (N-05, N-06, V-03b) — cost if wrong: 없음
@@ -75,6 +75,11 @@
 - Review2: fixed SW install HTTP-stale cache (cache:'reload'), notificationclick focus, wake lock acquired after cleanup — X-07b RED→GREEN, suite 191/191, e2e 118/118
 - Final review (fresh Opus, whole branch): no Critical; Important 1 knee pain still got the bike and leg warm-ups, 2 mock time without sanity range corrupting records/pace, 3 light deadlift test scored as a real max. Re-graded as Important: Minor 11 (missing wrist/lowerback joints → pain exercises shown) and Minor 6 (mock day resetting the weight-training gap).
 - Final: fixed 1, 2, 3, 6, 11 and minor 4 (mock dated by planned day) — tests/unit/final.test.js F-1..F-5, F-2b, F-3; e2e mockaft F-2, F-3; X-03 tightened (no bike exemption); RED→GREEN; suite 198/198 unit, 122 e2e
+- Gym-focus review (fresh Opus, commit 3befa2f): Critical C1 existing gyms without back extension got glute bridge at the gym; Important I1 users already in P2 move back to P1, I2 12-week scenario now all P1, I3 P1 12 weeks without deload. Minors M1–M7.
+- Gym-focus: fixed C1 (back_extension subs leg_curl→leg_extension, leg_curl subs leg_extension) — G-08/G-09 RED→GREEN; M1 doc lock weeks; M3 home text by phase — G-10 RED→GREEN.
+- Gym-focus: Ruling: I1 accepted — the only user started 2026-12, still in P1 week 1, so nobody is moved back — cost if wrong: a user past week 8 would see P1 slots again
+- Gym-focus: Ruling: I3 accepted — P1 is light machine work with conservative steps; no deload needed in the base phase — cost if wrong: fatigue in weeks 9–12; the check-in's light-day rule still applies
+- Gym-focus: Ruling: I2 accepted — P2 behaviour stays covered by planner unit tests (L-03, L-08, L-11, review1); the scenario fixture now documents the 12-week P1 — cost if wrong: less end-to-end coverage of the P1→P2 handover
 
 ## 미룬 작은 문제 (minor, deferred)
 
@@ -86,6 +91,7 @@
 - Review1: minor (deferred): mockTests keyed by date (two mocks one day overwrite), session id from count (Minors 8–9)
 - Review1: minor (deferred): backupDue slice of UTC string; snapshots keep 5; stale currentSession after import; slot order after week override; bodyweight soreness no adjustment; lastRunsOf needs the UI to copy distanceKm (Minors 10–14 — UI will copy distanceKm and use local time strings)
 - Review2: minor (deferred): settings on/off chips look backwards (M7), long settings page (M8), memo strip size (M5), figure controls placement (M4), plain-form cues and 푸쉬업 spelling (M6), records month label/chart text size (M12), external-link icon (M13), 360px check-in scroll (M14), gym name overwritten by 나중에 (M15), profile editor 미정 style (M16), summary skipped list (M11)
+- Gym-focus: minor (deferred): gap-return run week still 8 (M2); home sessions also count toward the weekly gym target (M4, existing L-16); dropped-items notice blames time when equipment is missing (M5); swap on leg press may still suggest goblet squat (M6); substitutes keep the MDL tag (M7)
 - Review2: minor (deferred): no notificationclick handler; rejected notifier.show not caught; wake lock acquired after cleanup not released; overlapping renders could swap cleanup; two tabs not coordinated; summary lost on reload; no volume control; no per-event mock trend graph; SW addAll may cache HTTP-stale files; E-tests gaps listed by 2b (E-04 offline workout, E-12 all screens, E-16 hidden, E-24 chips — E-24 chips now covered in E-21)
 - Final: minor (deferred): exploration can exceed the per-step cap at 50–100 kg+ (Minor 1)
 - Final: minor (deferred): the pain advice toast is replaced by the skip toast (Minor 2)

@@ -68,11 +68,12 @@ describe('gym focus', () => {
     expect(homeWeeklyCount(sessions, '2027-03-04')).toBe(1);
   });
 
-  it('G-08 실제 계획: 헬스장 P1 세션에 맨몸 운동이 없다', () => {
+  it('G-08 실제 계획: 헬스장 P1 세션에 맨몸 운동이 없다 (백익스텐션이 없는 기존 헬스장도)', () => {
+   for (const gymEq of [equipmentIds, equipmentIds.filter((q) => q !== 'back_extension')]) {
     const profile = {
       schemaVersion: 1, heightCm: 175, birthYear: 2007, sex: 'M', standard: 'combat', daysPerWeek: 3,
       startDate: '2027-03-01', enlistTarget: { year: 2028, month: 3 },
-      gyms: [{ id: 'gA', name: '헬스장', equipment: equipmentIds }],
+      gyms: [{ id: 'gA', name: '헬스장', equipment: gymEq }],
       lastPlace: 'gA', formChecked: {}, weekOverride: null,
       healthScreen: { answers: [false, false], date: '2027-03-01', noticeAcknowledgedAt: null },
     };
@@ -84,5 +85,34 @@ describe('gym focus', () => {
       for (const i of main) expect(noGear(i.exerciseId), `${r.session.slotId} ${i.exerciseId}`).toBe(false);
       sessions = [...sessions, { ...r.session, completedAt: 2 }];
     }
+   }
+  });
+
+  it('G-09 P1·P2 모든 칸: 백익스텐션이 없어도, 시간이 짧아도 맨몸 운동이 안 나온다', () => {
+    const base = {
+      schemaVersion: 1, heightCm: 175, birthYear: 2007, sex: 'M', standard: 'combat', daysPerWeek: 5,
+      startDate: '2027-03-01', enlistTarget: { year: 2028, month: 3 },
+      gyms: [{ id: 'gA', name: '헬스장', equipment: equipmentIds.filter((q) => q !== 'back_extension') }],
+      lastPlace: 'gA', formChecked: {}, weekOverride: null,
+      healthScreen: { answers: [false, false], date: '2027-03-01', noticeAcknowledgedAt: null },
+    };
+    for (const [today, phase] of [['2027-03-03', 'P1'], ['2027-06-09', 'P2']]) for (const minutes of [45, 90]) {
+      let sessions = [{ id: 'm', date: addDays(today, -3), phase, place: 'gA', mode: 'mockAft', slotId: 'mock', items: [], startedAt: 1, completedAt: 2 }];
+      for (let k = 0; k < 5; k++) {
+        const checkIn = { id: 'c', date: today, place: 'gA', condition: 'good', sleep: 'good', soreness: [], pain: [], minutes };
+        const r = planSession({ today, profile: base, data: { exercises, programs, scoring }, states: {}, sessions, checkIn, recentCheckIns: [], seed: 7 });
+        expect(r.session.phase).toBe(phase);
+        const main = r.session.items.filter((i) => i.kind !== 'warmup' && i.kind !== 'cardio' && i.kind !== 'run');
+        for (const i of main) expect(noGear(i.exerciseId), `${phase} ${minutes} ${r.session.slotId} ${i.exerciseId}`).toBe(false);
+        sessions = [...sessions, { ...r.session, completedAt: 2 }];
+      }
+    }
+  });
+
+  it('G-10 홈 화면 문구: 3단계부터는 푸쉬업·플랭크가 헬스장에도 있다', async () => {
+    const { homeWeekText } = await import('../../src/ui/hometext.js');
+    expect(homeWeekText(0, 'P1')).toContain('푸쉬업·플랭크는 홈트에서');
+    expect(homeWeekText(2, 'P2')).toBe('홈트 2/2 · 푸쉬업·플랭크는 홈트에서 해요');
+    expect(homeWeekText(1, 'P3')).not.toContain('홈트에서 해요');
   });
 });

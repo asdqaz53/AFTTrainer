@@ -4,6 +4,7 @@ import { phaseFor } from '../../core/phases.js';
 import { resolveEnlist, aftColumn } from '../../core/profile.js';
 import { enlistCountdown, weekStart, daysBetween, addDays, ageOn } from '../../core/dates.js';
 import { weeklyCount, homeWeeklyCount, HOME_TARGET_PER_WEEK } from '../../core/planner.js';
+import { homeWeekText } from '../hometext.js';
 import { effectiveDaysPerWeek, validateWeekOverride, deriveAdjustments } from '../../core/checkin.js';
 import { backupDue } from '../../core/backup.js';
 import { painSkipWarning } from '../../core/records.js';
@@ -77,7 +78,7 @@ export async function render(ctx) {
   const weekCard = card(
     h('div', { class: 'card-title' }, h('h3', { text: `이번 주 ${count}/${target}` }), dots(count, target)),
     // 헬스장은 기구 위주라 AFT 종목인 푸쉬업·플랭크는 홈트가 맡는다 (결정 55, 58)
-    h('p', { class: homeCount >= HOME_TARGET_PER_WEEK ? 'muted small' : 'small', dataset: { homeWeek: '' }, text: `홈트 ${homeCount}/${HOME_TARGET_PER_WEEK} · 푸쉬업·플랭크는 홈트에서 해요${homeCount >= HOME_TARGET_PER_WEEK ? '' : ' (20분이면 충분해요)'}` }),
+    h('p', { class: homeCount >= HOME_TARGET_PER_WEEK ? 'muted small' : 'small', dataset: { homeWeek: '' }, text: homeWeekText(homeCount, ph.phase) }),
   );
   const overrideBox = h('div', { class: 'stack', dataset: { weekOverride: '' }, hidden: true },
     h('p', { class: 'muted small', text: '이번 주만 횟수를 바꿔요. 다음 주 월요일에 원래대로 돌아가요.' }),

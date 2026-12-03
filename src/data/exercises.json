@@ -182,7 +182,7 @@
     "startKg": 15,
     "increment": "machine",
     "subs": [
-      "glute_bridge"
+      "leg_extension"
     ],
     "anim": "leg_curl",
     "cues": [
@@ -264,8 +264,7 @@
     "increment": "bodyweight",
     "subs": [
       "leg_curl",
-      "leg_extension",
-      "glute_bridge"
+      "leg_extension"
     ],
     "anim": "back_extension",
     "cues": [
