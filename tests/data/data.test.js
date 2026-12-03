@@ -62,8 +62,19 @@ describe('data', () => {
           const v = k.angles[joint];
           expect(typeof v, `${p.id} ${joint}`).toBe('number');
           expect(v >= lo && v <= hi, `${p.id} t=${k.t} ${joint}=${v}`).toBe(true);
+          const v2 = k.angles[joint + '2'];
+          if (v2 !== undefined) expect(v2 >= lo && v2 <= hi, `${p.id} t=${k.t} ${joint}2=${v2}`).toBe(true);
         }
       }
+    }
+  });
+
+  it('V-03b 좌우가 번갈아 움직이는 동작은 반대쪽 팔다리가 따로 움직인다', () => {
+    const alternating = ['march_in_place', 'treadmill', 'shuttle_farmers', 'bike', 'lunge', 'mountain_climber_slow', 'dead_bug', 'bird_dog', 'dynamic_stretch'];
+    for (const id of alternating) {
+      const p = poses.find((x) => x.id === id);
+      const differs = p.keyframes.some((k) => ['hip', 'knee', 'shoulder'].some((j) => k.angles[j + '2'] !== undefined && k.angles[j + '2'] !== k.angles[j]));
+      expect(differs, id).toBe(true);
     }
   });
 

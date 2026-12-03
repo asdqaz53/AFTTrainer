@@ -98,6 +98,13 @@ export function renderFigure(svgEl, points, equipment, { muscles = [] } = {}) {
   while (svgEl.firstChild) svgEl.removeChild(svgEl.firstChild);
   if (!svgEl.getAttribute('viewBox')) svgEl.setAttribute('viewBox', '0 0 200 200');
   for (const s of equipmentShapes(points, equipment)) svgEl.appendChild(s);
+  // 반대쪽 팔다리를 먼저, 흐리게 그린다 (가까운 쪽이 위에 겹친다)
+  const far = (bone) => `${cls(bone)} fig-far`;
+  svgEl.appendChild(line(points.hip, points.knee2, far('thigh')));
+  svgEl.appendChild(line(points.knee2, points.ankle2, far('shin')));
+  svgEl.appendChild(line(points.ankle2, points.toe2, far('foot')));
+  svgEl.appendChild(line(points.shoulder, points.elbow2, far('upperArm')));
+  svgEl.appendChild(line(points.elbow2, points.wrist2, far('forearm')));
   svgEl.appendChild(line(points.hip, points.knee, cls('thigh')));
   svgEl.appendChild(line(points.knee, points.ankle, cls('shin')));
   svgEl.appendChild(line(points.ankle, points.toe, cls('foot')));

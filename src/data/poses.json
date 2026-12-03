@@ -11,11 +11,16 @@
     "angles": {
      "trunk": 0,
      "neck": 0,
-     "shoulder": -20,
-     "elbow": 40,
+     "shoulder": 45,
+     "elbow": 80,
      "hip": 0,
      "knee": 0,
-     "ankle": 0
+     "ankle": 0,
+     "shoulder2": -20,
+     "elbow2": 40,
+     "hip2": 75,
+     "knee2": 85,
+     "ankle2": 0
     },
     "base": {
      "x": 100,
@@ -27,11 +32,16 @@
     "angles": {
      "trunk": 0,
      "neck": 0,
-     "shoulder": 45,
-     "elbow": 80,
+     "shoulder": -20,
+     "elbow": 40,
      "hip": 75,
      "knee": 85,
-     "ankle": 0
+     "ankle": 0,
+     "shoulder2": 45,
+     "elbow2": 80,
+     "hip2": 0,
+     "knee2": 0,
+     "ankle2": 0
     },
     "base": {
      "x": 100,
@@ -56,7 +66,10 @@
      "elbow": 10,
      "hip": -25,
      "knee": 5,
-     "ankle": -10
+     "ankle": -10,
+     "hip2": 0,
+     "knee2": 0,
+     "ankle2": 0
     },
     "base": {
      "x": 100,
@@ -72,7 +85,10 @@
      "elbow": 10,
      "hip": 75,
      "knee": 5,
-     "ankle": 10
+     "ankle": 10,
+     "hip2": 0,
+     "knee2": 0,
+     "ankle2": 0
     },
     "base": {
      "x": 100,
@@ -180,7 +196,10 @@
      "elbow": 0,
      "hip": 0,
      "knee": 0,
-     "ankle": 0
+     "ankle": 0,
+     "hip2": 0,
+     "knee2": 0,
+     "ankle2": 0
     },
     "base": {
      "x": 100,
@@ -196,7 +215,10 @@
      "elbow": 0,
      "hip": 90,
      "knee": 90,
-     "ankle": 0
+     "ankle": 0,
+     "hip2": 5.7,
+     "knee2": 98.4,
+     "ankle2": 42.7
     },
     "base": {
      "x": 100,
@@ -262,7 +284,12 @@
      "elbow": 0,
      "hip": 90,
      "knee": 90,
-     "ankle": 0
+     "ankle": 0,
+     "shoulder2": 90,
+     "elbow2": 0,
+     "hip2": 90,
+     "knee2": 90,
+     "ankle2": 0
     },
     "base": {
      "x": 110,
@@ -276,9 +303,14 @@
      "neck": 0,
      "shoulder": 165,
      "elbow": 0,
-     "hip": 15,
-     "knee": 5,
-     "ankle": 0
+     "hip": 90,
+     "knee": 90,
+     "ankle": 0,
+     "shoulder2": 90,
+     "elbow2": 0,
+     "hip2": 15,
+     "knee2": 5,
+     "ankle2": 0
     },
     "base": {
      "x": 110,
@@ -303,7 +335,12 @@
      "elbow": 5.4,
      "hip": 74.9,
      "knee": 92.9,
-     "ankle": -37
+     "ankle": -37,
+     "shoulder2": 72.1,
+     "elbow2": 5.4,
+     "hip2": 74.9,
+     "knee2": 92.9,
+     "ankle2": -37
     },
     "base": {
      "x": 100,
@@ -317,9 +354,14 @@
      "neck": 0,
      "shoulder": 165,
      "elbow": 0,
-     "hip": -15,
-     "knee": 0,
-     "ankle": -40
+     "hip": 74.9,
+     "knee": 92.9,
+     "ankle": -37,
+     "shoulder2": 72.1,
+     "elbow2": 5.4,
+     "hip2": -15,
+     "knee2": 0,
+     "ankle2": -40
     },
     "base": {
      "x": 100,
@@ -582,7 +624,10 @@
      "elbow": 0,
      "hip": 0,
      "knee": 0,
-     "ankle": -20
+     "ankle": -20,
+     "hip2": 100,
+     "knee2": 110,
+     "ankle2": 0
     },
     "base": {
      "x": 90,
@@ -598,7 +643,10 @@
      "elbow": 0,
      "hip": 100,
      "knee": 110,
-     "ankle": 0
+     "ankle": 0,
+     "hip2": 0,
+     "knee2": 0,
+     "ankle2": -20
     },
     "base": {
      "x": 90,
@@ -910,11 +958,16 @@
     "angles": {
      "trunk": 8,
      "neck": 0,
-     "shoulder": -40,
+     "shoulder": 40,
      "elbow": 90,
      "hip": -20,
      "knee": 30,
-     "ankle": -10
+     "ankle": -10,
+     "shoulder2": -40,
+     "elbow2": 90,
+     "hip2": 55,
+     "knee2": 80,
+     "ankle2": 10
     },
     "base": {
      "x": 100,
@@ -926,11 +979,16 @@
     "angles": {
      "trunk": 8,
      "neck": 0,
-     "shoulder": 40,
+     "shoulder": -40,
      "elbow": 90,
      "hip": 55,
      "knee": 80,
-     "ankle": 10
+     "ankle": 10,
+     "shoulder2": 40,
+     "elbow2": 90,
+     "hip2": -20,
+     "knee2": 30,
+     "ankle2": -10
     },
     "base": {
      "x": 100,
@@ -951,11 +1009,16 @@
     "angles": {
      "trunk": 20,
      "neck": 0,
-     "shoulder": -50,
+     "shoulder": 60,
      "elbow": 90,
      "hip": -25,
      "knee": 40,
-     "ankle": -20
+     "ankle": -20,
+     "shoulder2": -50,
+     "elbow2": 90,
+     "hip2": 70,
+     "knee2": 95,
+     "ankle2": 10
     },
     "base": {
      "x": 100,
@@ -967,11 +1030,16 @@
     "angles": {
      "trunk": 20,
      "neck": 0,
-     "shoulder": 60,
+     "shoulder": -50,
      "elbow": 90,
      "hip": 70,
      "knee": 95,
-     "ankle": 10
+     "ankle": 10,
+     "shoulder2": 60,
+     "elbow2": 90,
+     "hip2": -25,
+     "knee2": 40,
+     "ankle2": -20
     },
     "base": {
      "x": 100,
@@ -996,7 +1064,10 @@
      "elbow": 20,
      "hip": 75,
      "knee": 110,
-     "ankle": 0
+     "ankle": 0,
+     "hip2": 35,
+     "knee2": 35,
+     "ankle2": 0
     },
     "base": {
      "x": 90,
@@ -1012,7 +1083,10 @@
      "elbow": 20,
      "hip": 55,
      "knee": 70,
-     "ankle": 10
+     "ankle": 10,
+     "hip2": 55,
+     "knee2": 80,
+     "ankle2": -10
     },
     "base": {
      "x": 90,
@@ -1028,7 +1102,10 @@
      "elbow": 20,
      "hip": 35,
      "knee": 35,
-     "ankle": 0
+     "ankle": 0,
+     "hip2": 75,
+     "knee2": 110,
+     "ankle2": 0
     },
     "base": {
      "x": 90,
@@ -1044,7 +1121,10 @@
      "elbow": 20,
      "hip": 55,
      "knee": 80,
-     "ankle": -10
+     "ankle": -10,
+     "hip2": 55,
+     "knee2": 70,
+     "ankle2": 10
     },
     "base": {
      "x": 90,

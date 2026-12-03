@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
 import { readFileSync } from 'node:fs';
-import { interpolate, toPoints, staticFrames, BONE_PAIRS } from '../../src/anim/pose.js';
+import { interpolate, toPoints, staticFrames, BONE_PAIRS, FAR_KEYS } from '../../src/anim/pose.js';
 
 const skeleton = JSON.parse(readFileSync(new URL('../../src/data/skeleton.json', import.meta.url), 'utf8'));
 const A = { trunk: 0, neck: 0, shoulder: 0, elbow: 0, hip: 0, knee: 0, ankle: 0 };
@@ -67,5 +67,29 @@ describe('anim', () => {
 
   it('N-04 동작 줄이기 → 정지 키프레임 목록', () => {
     expect(staticFrames(pose)).toEqual(pose.keyframes.map((k) => ({ angles: k.angles, base: k.base })));
+  });
+
+  it('N-05 반대쪽 팔다리: 값이 없으면 가까운 쪽과 겹치고, 있으면 따로 움직인다', () => {
+    const same = toPoints(A, { x: 100, y: 100 }, skeleton);
+    for (const j of ['elbow', 'wrist', 'knee', 'ankle', 'toe']) expect(same[j + '2']).toEqual(same[j]);
+    const far = toPoints({ ...A, hip2: 90, shoulder2: 90 }, { x: 100, y: 100 }, skeleton);
+    expect(far.knee2.x).toBeGreaterThan(far.knee.x); // 반대쪽 다리만 앞으로
+    expect(far.elbow2.x).toBeGreaterThan(far.elbow.x);
+    expect(far.knee).toEqual(same.knee);
+  });
+
+  it('N-06 반대쪽 각도도 보간하고, 한쪽 키프레임에만 있으면 그 키프레임의 가까운 쪽 값을 쓴다', () => {
+    const p = {
+      id: 'walk', durationMs: 1000, equipment: [],
+      keyframes: [
+        { t: 0, angles: { ...A, hip2: 60 }, base: { x: 100, y: 100 } },
+        { t: 0.5, angles: { ...A, hip: 60 }, base: { x: 100, y: 100 } },
+      ],
+    };
+    expect(FAR_KEYS).toEqual(['shoulder2', 'elbow2', 'hip2', 'knee2', 'ankle2']);
+    expect(interpolate(p, 0).angles.hip2).toBe(60);
+    expect(interpolate(p, 500).angles.hip2).toBe(60); // 둘째 키프레임은 hip2가 없어 hip(60)을 쓴다
+    expect(interpolate(p, 250).angles.hip2).toBeCloseTo(60, 9);
+    expect(interpolate(pose, 500).angles.hip2).toBeUndefined(); // 반대쪽 값이 없는 포즈는 그대로
   });
 });

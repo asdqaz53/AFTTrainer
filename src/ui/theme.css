@@ -332,6 +332,7 @@ textarea.input { padding: calc(3 * var(--u)) calc(4 * var(--u)); min-height: 96p
 .figure-box.static svg.fig { max-height: 20vh; }
 .fig-bone { stroke: var(--text); stroke-width: 6; stroke-linecap: round; fill: none; }
 .fig-hl { stroke: var(--action); }
+.fig-far { opacity: 0.45; }
 .fig-head { fill: none; stroke: var(--text); stroke-width: 5; }
 .fig-eq { fill: none; stroke: var(--muted); stroke-width: 3; }
 .fig-cable { stroke-dasharray: 4 4; }
