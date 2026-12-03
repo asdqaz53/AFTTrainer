@@ -7,11 +7,11 @@ const D = '2028-03-01';
 const minusWeeks = (w) => addDays(D, -7 * w);
 
 describe('phases', () => {
-  it('P-03 시작 D-60주 → P1 8주, P2, D-16주 P3, D-1주 테이퍼', () => {
+  it('P-03 시작 D-60주 → P1 12주, P2, D-16주 P3, D-1주 테이퍼', () => {
     const startDate = minusWeeks(60);
     expect(phaseFor({ startDate, enlist, today: startDate })).toMatchObject({ phase: 'P1', weekInPhase: 1, p1WeeksDone: 0, shortWarning: false });
-    expect(phaseFor({ startDate, enlist, today: addDays(startDate, 7 * 8 - 1) }).phase).toBe('P1');
-    expect(phaseFor({ startDate, enlist, today: addDays(startDate, 7 * 8) })).toMatchObject({ phase: 'P2', weekInPhase: 1, p1WeeksDone: 8 });
+    expect(phaseFor({ startDate, enlist, today: addDays(startDate, 7 * 12 - 1) }).phase).toBe('P1');
+    expect(phaseFor({ startDate, enlist, today: addDays(startDate, 7 * 12) })).toMatchObject({ phase: 'P2', weekInPhase: 1, p1WeeksDone: 12 });
     expect(phaseFor({ startDate, enlist, today: addDays(minusWeeks(16), -1) }).phase).toBe('P2');
     expect(phaseFor({ startDate, enlist, today: minusWeeks(16) })).toMatchObject({ phase: 'P3', weekInPhase: 1 });
     expect(phaseFor({ startDate, enlist, today: addDays(minusWeeks(1), -1) }).phase).toBe('P3');
@@ -46,13 +46,13 @@ describe('phases', () => {
   });
 
   it('P-08 회복 주간: P2·P3에서 6주마다 6번째 주, P1·테이퍼 제외', () => {
-    const startDate = minusWeeks(60); // P1 8주
+    const startDate = minusWeeks(60); // P1 12주
     const at = (w) => addDays(startDate, 7 * w + 2);
     expect(isDeloadWeek({ startDate, enlist, today: at(5) })).toBe(false);
-    expect(isDeloadWeek({ startDate, enlist, today: at(8 + 4) })).toBe(false);
-    expect(isDeloadWeek({ startDate, enlist, today: at(8 + 5) })).toBe(true);
-    expect(isDeloadWeek({ startDate, enlist, today: at(8 + 6) })).toBe(false);
-    expect(isDeloadWeek({ startDate, enlist, today: at(8 + 11) })).toBe(true);
+    expect(isDeloadWeek({ startDate, enlist, today: at(12 + 4) })).toBe(false);
+    expect(isDeloadWeek({ startDate, enlist, today: at(12 + 5) })).toBe(true);
+    expect(isDeloadWeek({ startDate, enlist, today: at(12 + 6) })).toBe(false);
+    expect(isDeloadWeek({ startDate, enlist, today: at(12 + 11) })).toBe(true);
     expect(isDeloadWeek({ startDate, enlist, today: minusWeeks(1) })).toBe(false);
   });
 });

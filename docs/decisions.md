@@ -59,6 +59,12 @@
 - Final: Ruling: knee pain overrides R-05 (bike) — no cardio that day; with knee/ankle pain the walking warm-ups are dropped and the first lift's 40%/60% sets serve as the warm-up (design 6.3 says the warm-up is never removed; safety wins) — cost if wrong: a shorter warm-up on leg-pain days
 - Final: Ruling: a bare 1–2 digit 2-mile entry is read as minutes; other times need m:ss / m.ss / mss with two-digit seconds — cost if wrong: one more format to learn
 
+- 결정 55 (사용자 요청 2026-12-03): Ruling: 헬스장 운동은 기구 위주로 한다. P1·P2 헬스장 세션에는 맨몸 운동이 없고, 푸쉬업·플랭크·코어는 홈트(주 2회 목표)가 맡는다. P3·테이퍼는 AFT 종목인 푸쉬업·플랭크만 헬스장 세션 끝에 다시 넣는다 (tests/unit/gymfocus.test.js G-01, G-02, G-05, G-08) — cost if wrong: 홈트를 안 하면 P2까지 HRP·PLK 연습이 빠진다 (결정 58로 완화)
+- 결정 56 (사용자 요청): Ruling: 혼자 자세 잡기 어려운 덤벨 RDL과 고블릿 스쿼트를 헬스장 프로그램에서 뺀다. 힙 힌지는 45도 백익스텐션(맨몸 10~20회, 없으면 레그컬→레그익스텐션→글루트 브릿지)으로 하고, P3부터 트랩바 데드리프트(잠금: 6주 + 자세 확인, 잠겨 있으면 백익스텐션). 모의 AFT 가벼운 측정도 백익스텐션 15회 목표, 그 기구가 없을 때만 덤벨 RDL. 새 동작 그림 3개(백익스텐션, 레그익스텐션, 트랩바 데드리프트), 몸통 방향 범위 -130~140° (G-03, G-04, L-08c) — cost if wrong: 백익스텐션은 무게를 못 늘려 하체 뒤쪽 근력 증가가 느리다. 쉬워지면 원판을 안는다
+- 결정 57 (사용자 요청): Ruling: 기초 단계(P1)를 최대 8주에서 최대 12주로 늘린다 (최소 4주는 그대로). 체지방 감량과 기초 체력·근력을 먼저 기른다. 체지방은 식단이 결정하므로 앱은 운동만 맡는다 (G-06, P-03, P-08, 12주 시나리오 재생성: 12주 모두 P1) — cost if wrong: P2 분할·인터벌과 첫 모의 AFT가 4주 늦게 시작한다
+- 결정 58: Ruling: 홈 화면 "이번 주" 카드에 이번 주 끝낸 홈트 수(홈트 n/2)를 보여 준다. 알림은 보내지 않는다 (G-07, e2e settings) — cost if wrong: 표시만으로는 홈트를 빼먹을 수 있다
+- 동작 그림: Ruling: 졸라맨에 반대쪽 팔다리를 흐리게 그린다. 좌우가 번갈아 움직이는 동작(제자리 걷기 등)은 따로 움직인다 (N-05, N-06, V-03b) — cost if wrong: 없음
+
 ## 검토 결과와 수정
 
 - Review1 (core, fresh Opus reviewer): Critical C-1 gap only reduced today's slot; C-2 mock AFT could be the first session after a gap. Important I-1 mock ignored light/deload/sore/time; I-2 mock MDL put a locked bar in front of the user; I-3 weekly exemption used a full step not one unit; I-4 MDL 40-pt rows missing; I-5 running ignored breaks; I-6 taper not no-increase; I-7 sore items could raise weight; I-8 gap re-applied on repeat plans; I-9 migration atomicity / old-backup counts.

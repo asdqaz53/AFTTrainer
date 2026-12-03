@@ -30,6 +30,13 @@ export function weeklyCount(sessions, today) {
   return sessions.filter((s) => isDone(s) && sessionDate(s) >= ws && sessionDate(s) <= today).length;
 }
 
+// 이번 주 끝낸 홈트 수. 헬스장에서 푸쉬업·플랭크를 빼서 홈트가 맡으므로 홈 화면에 보여 준다 (결정 58)
+export const HOME_TARGET_PER_WEEK = 2;
+export function homeWeeklyCount(sessions, today) {
+  const ws = weekStart(today);
+  return sessions.filter((s) => isDone(s) && s.mode === 'home' && sessionDate(s) >= ws && sessionDate(s) <= today).length;
+}
+
 // 이 단계에서 끝낸 헬스장 세션 수로 "다음 차례"를 정한다. 홈트·모의 AFT는 세지 않는다 (L-02, L-16, RF-2)
 export function nextSlotIndex(sessions, phase, days) {
   const n = sessions.filter((s) => isDone(s) && s.mode === 'gym' && s.phase === phase).length;
@@ -107,11 +114,14 @@ function mockAftSession(base, { equipment, unlockCtx, states, byId }) {
     exerciseId, kind: 'aft', aftEvent, sets: [{ done: false }], result: null, feedback: null, skipped: null, note: '', ...extra,
   });
   // MDL: 트랩바가 있고 자세 확인으로 열렸으면 트랩바. 없으면 열린 바벨 데드리프트(추정).
-  // 둘 다 안 되면 잠긴 바를 앞에 두지 않고 덤벨 RDL을 정해진 가벼운 무게로 잰다 (점수는 추정)
+  // 둘 다 안 되면 잠긴 바를 앞에 두지 않고 가벼운 측정만 한다 (점수 없음).
+  // 백익스텐션이 있으면 그것을 맨몸 15회 목표로, 없으면 덤벨 RDL을 정해진 가벼운 무게로 (결정 56)
   let mdl;
   if (has('trapbar') && isUnlocked('trapbar_deadlift', unlockCtx)) mdl = ev('MDL', 'trapbar_deadlift', { lightTest: false, substitution: null });
   else if (has('barbell') && isUnlocked('barbell_deadlift', unlockCtx)) mdl = ev('MDL', 'barbell_deadlift', { lightTest: false, substitution: 'barbell' });
-  else {
+  else if (has('back_extension')) {
+    mdl = ev('MDL', 'back_extension', { lightTest: true, substitution: 'back_extension', sets: [{ targetReps: 15, done: false }] });
+  } else {
     const rdl = byId.db_rdl;
     const kg = (states.db_rdl && states.db_rdl.workingKg) || (rdl ? rdl.startKg : 6);
     mdl = ev('MDL', 'db_rdl', { lightTest: true, substitution: 'db_rdl', sets: [{ targetReps: 8, targetKg: kg, done: false }] });

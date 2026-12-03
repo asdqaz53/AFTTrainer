@@ -51,11 +51,11 @@ test('F-2 말이 안 되는 시간은 이유와 함께 거부, 2마일에 19만 
 
 test('F-3 계획된 모의 AFT에서 데드리프트가 잠겨 있으면 횟수만 재고 점수·불통과를 만들지 않는다', async ({ page }) => {
   await onboard(page);
-  // P2이고 시작 후 28일이 지난 상태로 프로필을 바꾼다
+  // P2(기초 12주 뒤)이고 시작 후 28일이 지난 상태로 프로필을 바꾼다
   await page.evaluate(async () => {
     const db = await new Promise((r) => { const q = indexedDB.open('aft-trainer'); q.onsuccess = () => r(q.result); });
     const p = await new Promise((r) => { const q = db.transaction('profile').objectStore('profile').get('me'); q.onsuccess = () => r(q.result); });
-    const d = new Date(); d.setDate(d.getDate() - 70);
+    const d = new Date(); d.setDate(d.getDate() - 100);
     p.startDate = d.toISOString().slice(0, 10);
     const done = { schemaVersion: 1, id: 'x1', date: new Date(Date.now() - 86400000).toISOString().slice(0, 10), phase: 'P2', place: 'g1', mode: 'gym', slotId: 'P2-UA', items: [], startedAt: 1, completedAt: 2 };
     await new Promise((r) => { const t = db.transaction(['profile', 'sessions'], 'readwrite'); t.objectStore('profile').put(p); t.objectStore('sessions').put(done); t.oncomplete = r; });
@@ -77,4 +77,4 @@ test('F-3 계획된 모의 AFT에서 데드리프트가 잠겨 있으면 횟수�
   await expect(res.locator('[data-ev="MDL"]')).toContainText('측정 안 함');
   await expect(res).not.toContainText('통과 못함');
 });
-const EVENT_LIGHT = '덤벨 RDL 가벼운 측정 (회)';
+const EVENT_LIGHT = '백익스텐션 가벼운 측정 (회)'; // 기본 기구에 백익스텐션이 있다 (결정 56)

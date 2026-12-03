@@ -2,7 +2,7 @@
 // 새 버전은 앱이 'skipWaiting' 메시지를 보낼 때만 적용한다 (운동 중에는 바꾸지 않음, E-10).
 /* eslint-env serviceworker */
 // STAMP-BEGIN (npm run stamp가 쓴다. 직접 고치지 않는다)
-const VERSION = 'b5a9f2ed6c0f';
+const VERSION = 'e8236953cd7e';
 const FILES = [
  "./",
  "./index.html",

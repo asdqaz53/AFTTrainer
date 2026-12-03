@@ -10,7 +10,7 @@ function layout(startDate, enlist) {
   const d16 = addDays(D, -7 * 16);
   const d1 = addDays(D, -7);
   const weeksToD16 = Math.floor(daysBetween(startDate, d16) / 7);
-  const p1Weeks = Math.min(8, Math.max(4, weeksToD16));
+  const p1Weeks = Math.min(12, Math.max(4, weeksToD16)); // 기초 단계 4~12주 (결정 57)
   const p1End = addDays(startDate, 7 * p1Weeks);
   return { d16, d1, p1Weeks, p1End, shortWarning: weeksToD16 < 4 };
 }

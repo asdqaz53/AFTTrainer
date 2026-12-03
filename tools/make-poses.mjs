@@ -134,6 +134,20 @@ pose('db_rdl', 2600, ['dumbbell', 'floor'], [
   { t: 0, trunk: 0, base: STAND, arm: { shoulder: 0, elbow: 0 }, leg: standLeg },
   { t: 0.5, trunk: 75, base: [88, 95], arm: { shoulder: 75, elbow: 0 }, leg: standLeg },
 ]);
+pose('leg_extension', 2200, ['seat'], [
+  { t: 0, trunk: -5, base: [90, 120], arm: { shoulder: 30, elbow: 30 }, leg: { hip: 85, knee: 90, ankle: 0 } },
+  { t: 0.5, trunk: -5, base: [90, 120], arm: { shoulder: 30, elbow: 30 }, leg: { hip: 85, knee: 5, ankle: 0 } },
+]);
+// 백익스텐션: 골반을 45도 패드에 걸고, 다리는 뒤로 고정. 상체만 접었다 편다
+pose('back_extension', 2600, ['hyperext'], [
+  { t: 0, trunk: 45, base: [110, 100], arm: { shoulder: 60, elbow: 140 }, leg: { hip: 0, knee: 0, ankle: 0 } },
+  { t: 0.5, trunk: 135, base: [110, 100], arm: { shoulder: 60, elbow: 140 }, leg: { hip: 90, knee: 0, ankle: 0 } },
+]);
+// 트랩바 데드리프트: 팔은 수직으로 늘어뜨리고 무릎과 엉덩이를 같이 굽힌다
+pose('trapbar_deadlift', 2600, ['trapbar', 'floor'], [
+  { t: 0, trunk: 0, base: STAND, arm: { shoulder: 0, elbow: 0 }, leg: standLeg },
+  { t: 0.5, trunk: 45, base: [90, 122], arm: { shoulder: 45, elbow: 0 }, leg: standLeg },
+]);
 pose('chest_press', 2400, ['seat'], [
   { t: 0, trunk: -10, base: [80, 120], arm: { shoulder: -55, elbow: 135 }, leg: { hip: 80, knee: 90, ankle: 0 } },
   { t: 0.5, trunk: -10, base: [80, 120], arm: { shoulder: 75, elbow: 5 }, leg: { hip: 80, knee: 90, ankle: 0 } },

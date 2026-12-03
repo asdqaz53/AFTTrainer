@@ -60,11 +60,11 @@ describe('review 1: planner', () => {
   });
 
   it('L-08b 모의 AFT는 공백 복귀·가벼운 날·근육통·60분 미만·거절·회복 주간이면 미룬다', () => {
-    const today = '2027-05-05';
-    const base = { today, sessions: [done({ date: '2027-05-03', phase: 'P2', slotId: 'P2-UA' })] };
+    const today = '2027-06-02';
+    const base = { today, sessions: [done({ date: '2027-05-31', phase: 'P2', slotId: 'P2-UA' })] };
     expect(planSession(ctx({ ...base, checkIn: checkIn({ date: today }) })).session.mode).toBe('mockAft');
     const cases = [
-      { sessions: [done({ date: '2027-04-20', phase: 'P1', slotId: 'P1-A' })] },
+      { sessions: [done({ date: '2027-05-18', phase: 'P1', slotId: 'P1-A' })] },
       { checkIn: checkIn({ date: today, condition: 'tired', sleep: 'poor' }) },
       { checkIn: checkIn({ date: today, soreness: ['legs'] }) },
       { checkIn: checkIn({ date: today, minutes: 45 }) },
@@ -75,17 +75,22 @@ describe('review 1: planner', () => {
       expect(r.session.mode, JSON.stringify(c).slice(0, 60)).toBe('gym');
       expect(r.notices.some((x) => x.includes('모의 AFT'))).toBe(true);
     }
-    const deloadDay = '2027-06-02';
-    expect(planSession(ctx({ today: deloadDay, sessions: [done({ date: '2027-05-31', phase: 'P2' })], checkIn: checkIn({ date: deloadDay }) })).session.mode).toBe('gym');
+    const deloadDay = '2027-06-30';
+    expect(planSession(ctx({ today: deloadDay, sessions: [done({ date: '2027-06-28', phase: 'P2' })], checkIn: checkIn({ date: deloadDay }) })).session.mode).toBe('gym');
   });
 
   it('L-08c 모의 AFT: 잠긴 데드리프트 대신 덤벨 RDL 가벼운 측정, 썰매 대신 셔틀런', () => {
-    const today = '2027-05-05';
-    const sessions = [done({ date: '2027-05-03', phase: 'P2' })];
+    const today = '2027-06-02';
+    const sessions = [done({ date: '2027-05-31', phase: 'P2' })];
     const s = planSession(ctx({ today, sessions, checkIn: checkIn({ date: today }) })).session;
     const mdl = s.items.find((i) => i.aftEvent === 'MDL');
-    expect(mdl).toMatchObject({ exerciseId: 'db_rdl', lightTest: true, substitution: 'db_rdl' });
-    expect(mdl.sets[0].targetKg).toBeGreaterThan(0);
+    expect(mdl).toMatchObject({ exerciseId: 'back_extension', lightTest: true, substitution: 'back_extension' });
+    expect(mdl.sets[0].targetReps).toBe(15);
+    // 백익스텐션이 없는 헬스장은 덤벨 RDL 가벼운 측정
+    const noBe = profile({ gyms: [{ id: 'gA', name: 'x', equipment: equipment.filter((q) => q !== 'back_extension') }] });
+    const rdl = planSession(ctx({ today, sessions, profile: noBe, checkIn: checkIn({ date: today }) })).session.items.find((i) => i.aftEvent === 'MDL');
+    expect(rdl).toMatchObject({ exerciseId: 'db_rdl', lightTest: true, substitution: 'db_rdl' });
+    expect(rdl.sets[0].targetKg).toBeGreaterThan(0);
     for (const it of s.items) expect(LOCKED, it.exerciseId).not.toContain(it.exerciseId);
     expect(s.items.find((i) => i.aftEvent === 'SDC')).toMatchObject({ exerciseId: 'shuttle_farmers', substitution: 'shuttle' });
     const unlocked = profile({ formChecked: { trapbar_deadlift: '2027-04-01' } });
@@ -93,7 +98,7 @@ describe('review 1: planner', () => {
     expect(ok.items.find((i) => i.aftEvent === 'MDL')).toMatchObject({ exerciseId: 'trapbar_deadlift', lightTest: false, substitution: null });
     const noTrap = profile({ formChecked: { trapbar_deadlift: '2027-04-01' }, gyms: [{ id: 'gA', name: 'x', equipment: equipment.filter((q) => q !== 'trapbar') }] });
     const nt = planSession(ctx({ today, profile: noTrap, sessions, checkIn: checkIn({ date: today }) })).session;
-    expect(nt.items.find((i) => i.aftEvent === 'MDL')).toMatchObject({ exerciseId: 'db_rdl', lightTest: true });
+    expect(nt.items.find((i) => i.aftEvent === 'MDL')).toMatchObject({ exerciseId: 'back_extension', lightTest: true });
   });
 
   it('L-09b 테이퍼 세션은 증량 없음', () => {

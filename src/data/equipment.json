@@ -2,6 +2,7 @@
   { "id": "leg_press", "name": "레그프레스 머신" },
   { "id": "leg_curl", "name": "레그컬 머신" },
   { "id": "leg_extension", "name": "레그익스텐션 머신" },
+  { "id": "back_extension", "name": "백익스텐션 (45도)" },
   { "id": "chest_press", "name": "체스트프레스 머신" },
   { "id": "shoulder_press", "name": "숄더프레스 머신" },
   { "id": "lat_pulldown", "name": "랫풀다운 머신" },

@@ -781,6 +781,130 @@
   ]
  },
  {
+  "id": "leg_extension",
+  "durationMs": 2200,
+  "equipment": [
+   "seat"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": -5,
+     "neck": 0,
+     "shoulder": 30,
+     "elbow": 30,
+     "hip": 85,
+     "knee": 90,
+     "ankle": 0
+    },
+    "base": {
+     "x": 90,
+     "y": 120
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": -5,
+     "neck": 0,
+     "shoulder": 30,
+     "elbow": 30,
+     "hip": 85,
+     "knee": 5,
+     "ankle": 0
+    },
+    "base": {
+     "x": 90,
+     "y": 120
+    }
+   }
+  ]
+ },
+ {
+  "id": "back_extension",
+  "durationMs": 2600,
+  "equipment": [
+   "hyperext"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 45,
+     "neck": 0,
+     "shoulder": 60,
+     "elbow": 140,
+     "hip": 0,
+     "knee": 0,
+     "ankle": 0
+    },
+    "base": {
+     "x": 110,
+     "y": 100
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 135,
+     "neck": 0,
+     "shoulder": 60,
+     "elbow": 140,
+     "hip": 90,
+     "knee": 0,
+     "ankle": 0
+    },
+    "base": {
+     "x": 110,
+     "y": 100
+    }
+   }
+  ]
+ },
+ {
+  "id": "trapbar_deadlift",
+  "durationMs": 2600,
+  "equipment": [
+   "trapbar",
+   "floor"
+  ],
+  "keyframes": [
+   {
+    "t": 0,
+    "angles": {
+     "trunk": 0,
+     "neck": 0,
+     "shoulder": 0,
+     "elbow": 0,
+     "hip": 0,
+     "knee": 0,
+     "ankle": 0
+    },
+    "base": {
+     "x": 100,
+     "y": 92
+    }
+   },
+   {
+    "t": 0.5,
+    "angles": {
+     "trunk": 45,
+     "neck": 0,
+     "shoulder": 45,
+     "elbow": 0,
+     "hip": 106,
+     "knee": 102.2,
+     "ankle": 41.1
+    },
+    "base": {
+     "x": 90,
+     "y": 122
+    }
+   }
+  ]
+ },
+ {
   "id": "chest_press",
   "durationMs": 2400,
   "equipment": [

@@ -70,16 +70,16 @@ describe('planner', () => {
   });
 
   it('L-03 회복 주간: 세트 60% (올림)', () => {
-    // 시작 2027-03-01, P1 8주 → P1 끝 2027-04-26, 회복 주간 = 그 뒤 6번째 주 (2027-05-31 주)
-    const mock = [done({ date: '2027-05-20', mode: 'mockAft', phase: 'P2', slotId: 'mock' })];
-    const r = planSession(ctx({ today: '2027-06-02', sessions: mock, checkIn: checkIn({ date: '2027-06-02' }) }));
+    // 시작 2027-03-01, P1 12주 → P1 끝 2027-05-24, 회복 주간 = 그 뒤 6번째 주 (2027-06-28 주)
+    const mock = [done({ date: '2027-06-17', mode: 'mockAft', phase: 'P2', slotId: 'mock' })];
+    const r = planSession(ctx({ today: '2027-06-30', sessions: mock, checkIn: checkIn({ date: '2027-06-30' }) }));
     expect(r.session.phase).toBe('P2');
     expect(r.session.deload).toBe(true);
     for (const it of strength(r.session)) {
       const work = it.sets.filter((s) => !s.warmup).length;
       expect(work, it.exerciseId).toBe(Math.ceil(byId[it.exerciseId].sets * 0.6));
     }
-    expect(planSession(ctx({ today: '2027-05-26', sessions: mock, checkIn: checkIn({ date: '2027-05-26' }) })).session.deload).toBe(false);
+    expect(planSession(ctx({ today: '2027-06-23', sessions: mock, checkIn: checkIn({ date: '2027-06-23' }) })).session.deload).toBe(false);
   });
 
   it('L-04 맨 앞 준비운동, 첫 근력 운동에 40%·60% 가벼운 세트', () => {
@@ -151,13 +151,13 @@ describe('planner', () => {
   });
 
   it('L-08 모의 AFT 날 (4주 간격), 데드리프트 잠금이면 가벼운 측정', () => {
-    const today = '2027-05-05'; // P2, 시작 후 28일 넘음
+    const today = '2027-06-02'; // P2 (P1 12주 뒤), 시작 후 28일 넘음
     const s = planSession(ctx({ today, checkIn: checkIn({ date: today }) })).session;
     expect(s.mode).toBe('mockAft');
     const evs = s.items.filter((i) => i.aftEvent).map((i) => i.aftEvent);
     expect(evs).toEqual(['MDL', 'HRP', 'SDC', 'PLK', '2MR']);
     expect(s.items.find((i) => i.aftEvent === 'MDL').lightTest).toBe(true);
-    const recent = done({ date: '2027-04-20', mode: 'mockAft', phase: 'P2', slotId: 'mock' });
+    const recent = done({ date: '2027-05-18', mode: 'mockAft', phase: 'P2', slotId: 'mock' });
     expect(planSession(ctx({ today, checkIn: checkIn({ date: today }), sessions: [recent] })).session.mode).toBe('gym');
     // 집에서는 모의 AFT를 하지 않는다
     expect(planSession(ctx({ today, checkIn: checkIn({ date: today, place: 'home', minutes: 30 }) })).session.mode).toBe('home');
@@ -276,7 +276,8 @@ describe('planner', () => {
 
   it('L-00 맨몸 진행 운동은 지금 변형으로 나온다', () => {
     const states = { pushup: { exerciseId: 'pushup', workingKg: 0, repTarget: 7, repRange: [5, 15], hardStreak: 0, history: [], noIncreaseLeft: 0, lastDoneDate: null, variant: 'pushup_knee' } };
-    const s = planSession(ctx({ states })).session;
+    // 헬스장 P1에는 푸쉬업이 없어서 홈트로 확인한다 (결정 55)
+    const s = planSession(ctx({ states, checkIn: checkIn({ place: 'home', minutes: 30 }) })).session;
     const p = s.items.find((i) => i.exerciseId === 'pushup');
     expect(p.variant).toBe('pushup_knee');
     expect(p.sets[0].targetReps).toBe(7);

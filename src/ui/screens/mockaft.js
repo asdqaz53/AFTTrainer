@@ -9,7 +9,7 @@ import { formatKoreanDate } from '../time.js';
 import { lineChart } from '../chart.js';
 
 export const EVENT_NAMES = { MDL: '데드리프트 (3회 최대)', HRP: '핸드릴리즈 푸쉬업', SDC: '스프린트·드래그·캐리', PLK: '플랭크', '2MR': '2마일 달리기' };
-const SUB_NAMES = { db_rdl: '덤벨 RDL 가벼운 측정', barbell: '바벨 데드리프트', shuttle: '셔틀런 + 파머스 워크' };
+const SUB_NAMES = { db_rdl: '덤벨 RDL 가벼운 측정', back_extension: '백익스텐션 가벼운 측정', barbell: '바벨 데드리프트', shuttle: '셔틀런 + 파머스 워크' };
 
 // 말이 되는 기록 범위 (초). 범위 밖은 입력 실수로 보고 이유를 보여 준다
 const RANGES = { SDC: [60, 360, '스프린트·드래그·캐리는 1:00~6:00'], PLK: [10, 300, '플랭크는 0:10~5:00'], '2MR': [600, 2400, '2마일은 10:00~40:00'] };
@@ -40,7 +40,7 @@ function scoreLine(ev, r, mock) {
   const raw = mock.results[ev];
   if (ev === 'MDL' && mock.lightTestReps != null) {
     return h('div', { class: 'list-item', dataset: { ev } },
-      h('div', { class: 'grow' }, h('p', { text: EVENT_NAMES[ev] }), h('p', { class: 'muted small', text: `덤벨 RDL 가벼운 측정 ${mock.lightTestReps}회` })),
+      h('div', { class: 'grow' }, h('p', { text: EVENT_NAMES[ev] }), h('p', { class: 'muted small', text: `${SUB_NAMES[(mock.substitutions || {}).MDL] || '가벼운 측정'} ${mock.lightTestReps}회` })),
       h('span', { class: 'muted', text: '측정 안 함' }));
   }
   const shown = raw == null ? '기록 없음' : ev === 'MDL' ? `${raw} kg (${kgToLbsFloor(raw)} lbs)` : ev === 'HRP' ? `${raw}회` : formatDuration(raw);
@@ -101,9 +101,11 @@ export async function render(ctx) {
       }
       // 데드리프트가 아직 잠겨 있으면 정해진 가벼운 무게로 몇 회 했는지만 잰다. 점수는 매기지 않는다 (설계 11)
       const light = mockSession ? mockSession.items.find((i) => i.aftEvent === 'MDL' && i.lightTest) : null;
-      if (light) root.appendChild(banner('info', `데드리프트는 아직 잠겨 있어요. 덤벨 RDL ${light.sets[0].targetKg} kg로 바른 자세로 몇 회 했는지만 적어요. 점수는 매기지 않아요.`));
+      if (light) root.appendChild(banner('info', light.exerciseId === 'back_extension'
+        ? '데드리프트는 아직 잠겨 있어요. 백익스텐션을 바른 자세로 몇 회 했는지만 적어요 (목표 15회). 점수는 매기지 않아요.'
+        : `데드리프트는 아직 잠겨 있어요. 덤벨 RDL ${light.sets[0].targetKg} kg로 바른 자세로 몇 회 했는지만 적어요. 점수는 매기지 않아요.`));
       const mdl = light
-        ? numberInput({ label: '덤벨 RDL 가벼운 측정 (회)', unit: '회', min: 0, max: 50 })
+        ? numberInput({ label: `${SUB_NAMES[light.exerciseId] || '가벼운 측정'} (회)`, unit: '회', min: 0, max: 50 })
         : numberInput({ label: EVENT_NAMES.MDL, unit: 'kg', min: 0, max: 300 });
       const lbs = h('p', { class: 'muted small' });
       if (!light) mdl.input.addEventListener('input', () => {

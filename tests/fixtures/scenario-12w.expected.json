@@ -3,97 +3,72 @@
   "week": 1,
   "phase": "P1",
   "kg": {
-   "bird_dog": 0,
+   "back_extension": 0,
    "chest_press": 20,
-   "db_rdl": 6,
-   "dead_bug": 0,
-   "goblet_squat": 6,
    "lat_pulldown": 20,
    "leg_curl": 15,
+   "leg_extension": 15,
    "leg_press": 40,
-   "lunge": 0,
-   "plank": "plank:25",
-   "pushup": "pushup_incline:6",
    "seated_row": 20,
    "shoulder_press": 15
   },
-  "runKm": 4.12
+  "runKm": 4.75
  },
  {
   "week": 2,
   "phase": "P1",
   "kg": {
-   "bird_dog": 0,
+   "back_extension": 0,
    "chest_press": 20,
-   "db_rdl": 6,
-   "dead_bug": 0,
-   "goblet_squat": 6,
    "lat_pulldown": 20,
    "leg_curl": 15,
+   "leg_extension": 15,
    "leg_press": 40,
-   "lunge": 0,
-   "plank": "plank:30",
-   "pushup": "pushup_incline:8",
    "seated_row": 20,
    "shoulder_press": 15
   },
-  "runKm": 4.33
+  "runKm": 5.41
  },
  {
   "week": 3,
   "phase": "P1",
   "kg": {
-   "bird_dog": 0,
+   "back_extension": 0,
    "chest_press": 20,
-   "db_rdl": 6,
-   "dead_bug": 0,
-   "goblet_squat": 6,
    "lat_pulldown": 20,
    "leg_curl": 15,
-   "leg_press": 40,
-   "lunge": 0,
-   "plank": "plank:45",
-   "pushup": "pushup_incline:9",
+   "leg_extension": 15,
+   "leg_press": 45,
    "seated_row": 20,
    "shoulder_press": 15
   },
-  "runKm": 4.04
+  "runKm": 4.85
  },
  {
   "week": 4,
   "phase": "P1",
   "kg": {
-   "bird_dog": 0,
+   "back_extension": 0,
    "chest_press": 20,
-   "db_rdl": 6,
-   "dead_bug": 0,
-   "goblet_squat": 6,
    "lat_pulldown": 20,
    "leg_curl": 15,
-   "leg_press": 40,
-   "lunge": 0,
-   "plank": "plank:50",
-   "pushup": "pushup_incline:11",
+   "leg_extension": 15,
+   "leg_press": 45,
    "seated_row": 20,
    "shoulder_press": 15
   },
-  "runKm": 4.03
+  "runKm": 5.38
  },
  {
   "week": 5,
   "phase": null,
   "kg": {
-   "bird_dog": 0,
+   "back_extension": 0,
    "chest_press": 20,
-   "db_rdl": 6,
-   "dead_bug": 0,
-   "goblet_squat": 6,
    "lat_pulldown": 20,
    "leg_curl": 15,
-   "leg_press": 40,
-   "lunge": 0,
-   "plank": "plank:50",
-   "pushup": "pushup_incline:11",
+   "leg_extension": 15,
+   "leg_press": 45,
    "seated_row": 20,
    "shoulder_press": 15
   },
@@ -103,140 +78,105 @@
   "week": 6,
   "phase": "P1",
   "kg": {
-   "bird_dog": 0,
+   "back_extension": 0,
    "chest_press": 20,
-   "db_rdl": 6,
-   "dead_bug": 0,
-   "goblet_squat": 6,
    "lat_pulldown": 20,
    "leg_curl": 15,
+   "leg_extension": 15,
    "leg_press": 40,
-   "lunge": 0,
-   "plank": "plank:55",
-   "pushup": "pushup_incline:12",
    "seated_row": 20,
    "shoulder_press": 15
   },
-  "runKm": 3.91
+  "runKm": 5.02
  },
  {
   "week": 7,
   "phase": "P1",
   "kg": {
-   "bird_dog": 0,
+   "back_extension": 0,
    "chest_press": 20,
-   "db_rdl": 6,
-   "dead_bug": 0,
-   "goblet_squat": 6,
    "lat_pulldown": 20,
    "leg_curl": 15,
-   "leg_press": 40,
-   "lunge": 0,
-   "plank": "plank:60",
-   "pushup": "pushup_incline:14",
+   "leg_extension": 15,
+   "leg_press": 45,
    "seated_row": 20,
    "shoulder_press": 15
   },
-  "runKm": 3.75
+  "runKm": 5.62
  },
  {
   "week": 8,
   "phase": "P1",
   "kg": {
-   "bird_dog": 0,
+   "back_extension": 0,
    "chest_press": 25,
-   "db_rdl": 6,
-   "dead_bug": 0,
-   "goblet_squat": 6,
    "lat_pulldown": 25,
-   "leg_curl": 15,
+   "leg_curl": 20,
+   "leg_extension": 15,
    "leg_press": 45,
-   "lunge": 0,
-   "plank": "plank:75",
-   "pushup": "pushup_incline:15",
    "seated_row": 20,
    "shoulder_press": 15
   },
-  "runKm": 4.15
+  "runKm": 6.23
  },
  {
   "week": 9,
-  "phase": "P2",
+  "phase": "P1",
   "kg": {
-   "bird_dog": 0,
+   "back_extension": 0,
    "chest_press": 25,
-   "db_rdl": 6,
-   "dead_bug": 0,
-   "goblet_squat": 6,
    "lat_pulldown": 25,
-   "leg_curl": 15,
+   "leg_curl": 20,
+   "leg_extension": 15,
    "leg_press": 45,
-   "lunge": 0,
-   "plank": "plank:80",
-   "pushup": "pushup_incline:15",
    "seated_row": 20,
    "shoulder_press": 15
   },
-  "runKm": 1.5
+  "runKm": 4.55
  },
  {
   "week": 10,
-  "phase": "P2",
+  "phase": "P1",
   "kg": {
-   "bird_dog": 0,
+   "back_extension": 0,
    "chest_press": 25,
-   "db_rdl": 6,
-   "dead_bug": 0,
-   "goblet_squat": 6,
    "lat_pulldown": 25,
-   "leg_curl": 15,
-   "leg_press": 45,
-   "lunge": 0,
-   "plank": "plank:90",
-   "pushup": "pushup_knee:5",
-   "seated_row": 25,
-   "shoulder_press": 20
+   "leg_curl": 20,
+   "leg_extension": 15,
+   "leg_press": 50,
+   "seated_row": 20,
+   "shoulder_press": 15
   },
-  "runKm": 2.28
+  "runKm": 4.95
  },
  {
   "week": 11,
-  "phase": "P2",
+  "phase": "P1",
   "kg": {
-   "bird_dog": 0,
+   "back_extension": 0,
    "chest_press": 25,
-   "db_rdl": 8,
-   "dead_bug": 0,
-   "goblet_squat": 6,
    "lat_pulldown": 25,
    "leg_curl": 20,
-   "leg_press": 45,
-   "lunge": 0,
-   "plank": "plank:90",
-   "pushup": "pushup_knee:6",
+   "leg_extension": 20,
+   "leg_press": 50,
    "seated_row": 25,
    "shoulder_press": 20
   },
-  "runKm": 2.51
+  "runKm": 5.35
  },
  {
   "week": 12,
-  "phase": "P2",
+  "phase": "P1",
   "kg": {
-   "bird_dog": 0,
-   "chest_press": 25,
-   "db_rdl": 8,
-   "dead_bug": 0,
-   "goblet_squat": 6,
-   "lat_pulldown": 25,
-   "leg_curl": 20,
-   "leg_press": 45,
-   "lunge": 0,
-   "plank": "plank:95",
-   "pushup": "pushup_knee:8",
+   "back_extension": 0,
+   "chest_press": 30,
+   "lat_pulldown": 30,
+   "leg_curl": 25,
+   "leg_extension": 20,
+   "leg_press": 55,
    "seated_row": 25,
    "shoulder_press": 20
   },
-  "runKm": 2.76
+  "runKm": 5.75
  }
 ]

@@ -72,6 +72,15 @@ function equipmentShapes(points, equipment) {
         out.push(line({ x: points.ankle.x - ux * 10 - nx, y: points.ankle.y - uy * 10 - ny }, { x: points.toe.x + ux * 10 - nx, y: points.toe.y + uy * 10 - ny }, 'fig-eq fig-plate'));
         break;
       }
+      case 'hyperext': {
+        // 45도 패드(골반~허벅지), 발목 롤러, 바닥까지 다리
+        out.push(line({ x: points.hip.x - 2, y: points.hip.y + 7 }, { x: points.knee.x - 2, y: points.knee.y + 7 }, 'fig-eq fig-plate'));
+        out.push(el('circle', { cx: points.ankle.x.toFixed(2), cy: (points.ankle.y + 6).toFixed(2), r: 5, class: 'fig-eq' }));
+        out.push(line({ x: points.knee.x - 2, y: points.knee.y + 10 }, { x: points.knee.x - 2, y: ground }, 'fig-eq'));
+        out.push(line({ x: points.ankle.x, y: points.ankle.y + 11 }, { x: points.ankle.x, y: ground }, 'fig-eq'));
+        out.push(line({ x: points.ankle.x - 10, y: ground }, { x: points.knee.x + 10, y: ground }, 'fig-eq'));
+        break;
+      }
       case 'sled':
         out.push(el('rect', { x: w.x + 25, y: ground - 14, width: 30, height: 14, rx: 2, class: 'fig-eq' }));
         out.push(line(w, { x: w.x + 25, y: ground - 7 }, 'fig-eq fig-cable'));

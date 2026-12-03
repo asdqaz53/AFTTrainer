@@ -66,6 +66,7 @@ test('체중 기록: 770은 거부, 77,3은 저장되어 홈에 보임', async (
 test('이번 주만 바꾸기: 2회로 바꾸면 홈의 주간 목표가 2', async ({ page }) => {
   await onboard(page);
   await expect(page.getByText('이번 주 0/3')).toBeVisible();
+  await expect(page.locator('[data-home-week]')).toContainText('홈트 0/2'); // 결정 58
   await page.getByRole('button', { name: '이번 주만 바꾸기' }).click();
   await page.locator('[data-week-override]').getByRole('button', { name: '2회' }).click();
   await expect(page.getByText('이번 주 0/2')).toBeVisible();

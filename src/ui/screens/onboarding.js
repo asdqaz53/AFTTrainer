@@ -11,7 +11,7 @@ export const HEALTH_QUESTIONS = [
   '혈압·심장 등으로 먹는 약이 있나요?',
 ];
 
-export const COMMON_EQUIPMENT = ['leg_press', 'leg_curl', 'leg_extension', 'chest_press', 'shoulder_press', 'lat_pulldown', 'cable_row', 'cable', 'dumbbell', 'bench', 'barbell', 'squat_rack', 'treadmill', 'bike'];
+export const COMMON_EQUIPMENT = ['leg_press', 'leg_curl', 'leg_extension', 'back_extension', 'chest_press', 'shoulder_press', 'lat_pulldown', 'cable_row', 'cable', 'dumbbell', 'bench', 'barbell', 'squat_rack', 'treadmill', 'bike'];
 const STEPS = 7;
 
 function freshState() {

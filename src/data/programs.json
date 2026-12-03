@@ -20,22 +20,14 @@
       "priority": 2
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "back_extension",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "plank",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 2,
-      "aftRelated": true,
-      "aftEvent": "HRP"
+      "exerciseId": "leg_curl",
+      "priority": 3
      }
     ],
     "cardio": "easy",
@@ -46,7 +38,7 @@
     "name": "전신 B",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1
      },
      {
@@ -55,21 +47,17 @@
      },
      {
       "exerciseId": "seated_row",
-      "priority": 2
+      "priority": 1
      },
      {
-      "exerciseId": "leg_curl",
-      "priority": 3
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 2
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
+      "exerciseId": "back_extension",
+      "priority": 2,
       "aftRelated": true,
-      "aftEvent": "HRP"
+      "aftEvent": "MDL"
+     },
+     {
+      "exerciseId": "leg_extension",
+      "priority": 3
      }
     ],
     "cardio": "easy",
@@ -96,22 +84,14 @@
       "priority": 2
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "back_extension",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "plank",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 2,
-      "aftRelated": true,
-      "aftEvent": "HRP"
+      "exerciseId": "leg_curl",
+      "priority": 3
      }
     ],
     "cardio": "easy",
@@ -122,7 +102,7 @@
     "name": "전신 B",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1
      },
      {
@@ -131,21 +111,17 @@
      },
      {
       "exerciseId": "seated_row",
-      "priority": 2
+      "priority": 1
      },
      {
-      "exerciseId": "leg_curl",
-      "priority": 3
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 2
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
+      "exerciseId": "back_extension",
+      "priority": 2,
       "aftRelated": true,
-      "aftEvent": "HRP"
+      "aftEvent": "MDL"
+     },
+     {
+      "exerciseId": "leg_extension",
+      "priority": 3
      }
     ],
     "cardio": "easy",
@@ -170,18 +146,14 @@
       "priority": 2
      },
      {
-      "exerciseId": "lunge",
+      "exerciseId": "leg_curl",
       "priority": 2
      },
      {
-      "exerciseId": "bird_dog",
-      "priority": 3
-     },
-     {
-      "exerciseId": "plank",
-      "priority": 1,
+      "exerciseId": "back_extension",
+      "priority": 2,
       "aftRelated": true,
-      "aftEvent": "PLK"
+      "aftEvent": "MDL"
      }
     ],
     "cardio": "easy",
@@ -208,22 +180,14 @@
       "priority": 2
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "back_extension",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "plank",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 2,
-      "aftRelated": true,
-      "aftEvent": "HRP"
+      "exerciseId": "leg_curl",
+      "priority": 3
      }
     ],
     "cardio": "easy",
@@ -234,7 +198,7 @@
     "name": "전신 B",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1
      },
      {
@@ -243,21 +207,17 @@
      },
      {
       "exerciseId": "seated_row",
-      "priority": 2
+      "priority": 1
      },
      {
-      "exerciseId": "leg_curl",
-      "priority": 3
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 2
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
+      "exerciseId": "back_extension",
+      "priority": 2,
       "aftRelated": true,
-      "aftEvent": "HRP"
+      "aftEvent": "MDL"
+     },
+     {
+      "exerciseId": "leg_extension",
+      "priority": 3
      }
     ],
     "cardio": "easy",
@@ -282,18 +242,14 @@
       "priority": 2
      },
      {
-      "exerciseId": "lunge",
+      "exerciseId": "leg_curl",
       "priority": 2
      },
      {
-      "exerciseId": "bird_dog",
-      "priority": 3
-     },
-     {
-      "exerciseId": "plank",
-      "priority": 1,
+      "exerciseId": "back_extension",
+      "priority": 2,
       "aftRelated": true,
-      "aftEvent": "PLK"
+      "aftEvent": "MDL"
      }
     ],
     "cardio": "easy",
@@ -304,7 +260,7 @@
     "name": "전신 D",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1
      },
      {
@@ -318,18 +274,14 @@
       "priority": 2
      },
      {
-      "exerciseId": "glute_bridge",
-      "priority": 3
-     },
-     {
-      "exerciseId": "mountain_climber_slow",
-      "priority": 3
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
+      "exerciseId": "back_extension",
+      "priority": 2,
       "aftRelated": true,
-      "aftEvent": "HRP"
+      "aftEvent": "MDL"
+     },
+     {
+      "exerciseId": "leg_extension",
+      "priority": 3
      }
     ],
     "cardio": "easy",
@@ -356,22 +308,14 @@
       "priority": 2
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "back_extension",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "plank",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 2,
-      "aftRelated": true,
-      "aftEvent": "HRP"
+      "exerciseId": "leg_curl",
+      "priority": 3
      }
     ],
     "cardio": "easy",
@@ -382,7 +326,7 @@
     "name": "전신 B",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1
      },
      {
@@ -391,21 +335,17 @@
      },
      {
       "exerciseId": "seated_row",
-      "priority": 2
+      "priority": 1
      },
      {
-      "exerciseId": "leg_curl",
-      "priority": 3
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 2
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
+      "exerciseId": "back_extension",
+      "priority": 2,
       "aftRelated": true,
-      "aftEvent": "HRP"
+      "aftEvent": "MDL"
+     },
+     {
+      "exerciseId": "leg_extension",
+      "priority": 3
      }
     ],
     "cardio": "easy",
@@ -430,18 +370,14 @@
       "priority": 2
      },
      {
-      "exerciseId": "lunge",
+      "exerciseId": "leg_curl",
       "priority": 2
      },
      {
-      "exerciseId": "bird_dog",
-      "priority": 3
-     },
-     {
-      "exerciseId": "plank",
-      "priority": 1,
+      "exerciseId": "back_extension",
+      "priority": 2,
       "aftRelated": true,
-      "aftEvent": "PLK"
+      "aftEvent": "MDL"
      }
     ],
     "cardio": "easy",
@@ -452,7 +388,7 @@
     "name": "전신 D",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1
      },
      {
@@ -466,18 +402,14 @@
       "priority": 2
      },
      {
-      "exerciseId": "glute_bridge",
-      "priority": 3
-     },
-     {
-      "exerciseId": "mountain_climber_slow",
-      "priority": 3
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
+      "exerciseId": "back_extension",
+      "priority": 2,
       "aftRelated": true,
-      "aftEvent": "HRP"
+      "aftEvent": "MDL"
+     },
+     {
+      "exerciseId": "leg_extension",
+      "priority": 3
      }
     ],
     "cardio": "easy",
@@ -485,21 +417,21 @@
    },
    {
     "id": "P1-E",
-    "name": "유산소 + 코어",
+    "name": "유산소 + 가벼운 기구",
     "items": [
      {
-      "exerciseId": "plank",
-      "priority": 1,
+      "exerciseId": "lat_pulldown",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
+     {
+      "exerciseId": "back_extension",
+      "priority": 3,
       "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 2
-     },
-     {
-      "exerciseId": "bird_dog",
-      "priority": 2
+      "aftEvent": "MDL"
      }
     ],
     "cardio": "easy",
@@ -530,18 +462,6 @@
      {
       "exerciseId": "seated_row",
       "priority": 2
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
-     {
-      "exerciseId": "plank",
-      "priority": 2,
-      "aftRelated": true,
-      "aftEvent": "PLK"
      }
     ],
     "cardio": "interval",
@@ -556,7 +476,7 @@
       "priority": 1
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "back_extension",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -566,11 +486,7 @@
       "priority": 2
      },
      {
-      "exerciseId": "lunge",
-      "priority": 2
-     },
-     {
-      "exerciseId": "dead_bug",
+      "exerciseId": "leg_extension",
       "priority": 3
      }
     ],
@@ -600,18 +516,6 @@
      {
       "exerciseId": "seated_row",
       "priority": 2
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
-     {
-      "exerciseId": "plank",
-      "priority": 2,
-      "aftRelated": true,
-      "aftEvent": "PLK"
      }
     ],
     "cardio": "interval",
@@ -626,7 +530,7 @@
       "priority": 1
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "back_extension",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -636,11 +540,7 @@
       "priority": 2
      },
      {
-      "exerciseId": "lunge",
-      "priority": 2
-     },
-     {
-      "exerciseId": "dead_bug",
+      "exerciseId": "leg_extension",
       "priority": 3
      }
     ],
@@ -668,16 +568,6 @@
      {
       "exerciseId": "lat_pulldown",
       "priority": 2
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
-     {
-      "exerciseId": "bird_dog",
-      "priority": 3
      }
     ],
     "cardio": "easy",
@@ -706,18 +596,6 @@
      {
       "exerciseId": "seated_row",
       "priority": 2
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
-     {
-      "exerciseId": "plank",
-      "priority": 2,
-      "aftRelated": true,
-      "aftEvent": "PLK"
      }
     ],
     "cardio": "interval",
@@ -732,7 +610,7 @@
       "priority": 1
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "back_extension",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -742,11 +620,7 @@
       "priority": 2
      },
      {
-      "exerciseId": "lunge",
-      "priority": 2
-     },
-     {
-      "exerciseId": "dead_bug",
+      "exerciseId": "leg_extension",
       "priority": 3
      }
     ],
@@ -774,16 +648,6 @@
      {
       "exerciseId": "lat_pulldown",
       "priority": 2
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
-     {
-      "exerciseId": "bird_dog",
-      "priority": 3
      }
     ],
     "cardio": "easy",
@@ -794,28 +658,22 @@
     "name": "하체 B",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "back_extension",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "glute_bridge",
+      "exerciseId": "leg_extension",
       "priority": 2
      },
      {
       "exerciseId": "leg_curl",
       "priority": 3
-     },
-     {
-      "exerciseId": "plank",
-      "priority": 2,
-      "aftRelated": true,
-      "aftEvent": "PLK"
      }
     ],
     "cardio": "light",
@@ -844,18 +702,6 @@
      {
       "exerciseId": "seated_row",
       "priority": 2
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
-     {
-      "exerciseId": "plank",
-      "priority": 2,
-      "aftRelated": true,
-      "aftEvent": "PLK"
      }
     ],
     "cardio": "interval",
@@ -870,7 +716,7 @@
       "priority": 1
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "back_extension",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -880,11 +726,7 @@
       "priority": 2
      },
      {
-      "exerciseId": "lunge",
-      "priority": 2
-     },
-     {
-      "exerciseId": "dead_bug",
+      "exerciseId": "leg_extension",
       "priority": 3
      }
     ],
@@ -912,16 +754,6 @@
      {
       "exerciseId": "lat_pulldown",
       "priority": 2
-     },
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
-     {
-      "exerciseId": "bird_dog",
-      "priority": 3
      }
     ],
     "cardio": "easy",
@@ -932,28 +764,22 @@
     "name": "하체 B",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "back_extension",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "glute_bridge",
+      "exerciseId": "leg_extension",
       "priority": 2
      },
      {
       "exerciseId": "leg_curl",
       "priority": 3
-     },
-     {
-      "exerciseId": "plank",
-      "priority": 2,
-      "aftRelated": true,
-      "aftEvent": "PLK"
      }
     ],
     "cardio": "light",
@@ -961,27 +787,23 @@
    },
    {
     "id": "P2-C",
-    "name": "체력 + 코어",
+    "name": "유산소 + 가벼운 기구",
     "items": [
      {
-      "exerciseId": "pushup",
-      "priority": 1,
+      "exerciseId": "chest_press",
+      "priority": 2,
       "aftRelated": true,
       "aftEvent": "HRP"
      },
      {
-      "exerciseId": "plank",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "mountain_climber_slow",
+      "exerciseId": "lat_pulldown",
       "priority": 2
      },
      {
-      "exerciseId": "dead_bug",
-      "priority": 3
+      "exerciseId": "back_extension",
+      "priority": 3,
+      "aftRelated": true,
+      "aftEvent": "MDL"
      }
     ],
     "cardio": "easy",
@@ -996,7 +818,7 @@
     "name": "AFT 하체 (MDL)",
     "items": [
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1008,18 +830,14 @@
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "plank",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
       "exerciseId": "lat_pulldown",
       "priority": 3
      },
      {
-      "exerciseId": "dead_bug",
-      "priority": 3
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "PLK"
      }
     ],
     "cardio": "light",
@@ -1029,12 +847,6 @@
     "id": "P3-B",
     "name": "AFT 상체 (HRP)",
     "items": [
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
      {
       "exerciseId": "chest_press",
       "priority": 1,
@@ -1046,14 +858,16 @@
       "priority": 2
      },
      {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "HRP"
+     },
+     {
       "exerciseId": "plank",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 3
      }
     ],
     "cardio": "interval",
@@ -1066,7 +880,7 @@
     "name": "AFT 하체 (MDL)",
     "items": [
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1078,18 +892,14 @@
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "plank",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
       "exerciseId": "lat_pulldown",
       "priority": 3
      },
      {
-      "exerciseId": "dead_bug",
-      "priority": 3
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "PLK"
      }
     ],
     "cardio": "light",
@@ -1099,12 +909,6 @@
     "id": "P3-B",
     "name": "AFT 상체 (HRP)",
     "items": [
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
      {
       "exerciseId": "chest_press",
       "priority": 1,
@@ -1116,14 +920,16 @@
       "priority": 2
      },
      {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "HRP"
+     },
+     {
       "exerciseId": "plank",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 3
      }
     ],
     "cardio": "interval",
@@ -1134,13 +940,13 @@
     "name": "AFT 하체 2",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1152,12 +958,10 @@
       "aftEvent": "SDC"
      },
      {
-      "exerciseId": "lunge",
-      "priority": 2
-     },
-     {
-      "exerciseId": "bird_dog",
-      "priority": 3
+      "exerciseId": "back_extension",
+      "priority": 2,
+      "aftRelated": true,
+      "aftEvent": "MDL"
      }
     ],
     "cardio": "light",
@@ -1170,7 +974,7 @@
     "name": "AFT 하체 (MDL)",
     "items": [
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1182,18 +986,14 @@
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "plank",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
       "exerciseId": "lat_pulldown",
       "priority": 3
      },
      {
-      "exerciseId": "dead_bug",
-      "priority": 3
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "PLK"
      }
     ],
     "cardio": "light",
@@ -1203,12 +1003,6 @@
     "id": "P3-B",
     "name": "AFT 상체 (HRP)",
     "items": [
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
      {
       "exerciseId": "chest_press",
       "priority": 1,
@@ -1220,14 +1014,16 @@
       "priority": 2
      },
      {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "HRP"
+     },
+     {
       "exerciseId": "plank",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 3
      }
     ],
     "cardio": "interval",
@@ -1238,13 +1034,13 @@
     "name": "AFT 하체 2",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1256,12 +1052,10 @@
       "aftEvent": "SDC"
      },
      {
-      "exerciseId": "lunge",
-      "priority": 2
-     },
-     {
-      "exerciseId": "bird_dog",
-      "priority": 3
+      "exerciseId": "back_extension",
+      "priority": 2,
+      "aftRelated": true,
+      "aftEvent": "MDL"
      }
     ],
     "cardio": "light",
@@ -1271,6 +1065,14 @@
     "id": "P3-D",
     "name": "AFT 상체 2",
     "items": [
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
      {
       "exerciseId": "pushup",
       "priority": 1,
@@ -1282,14 +1084,6 @@
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "shoulder_press",
-      "priority": 2
-     },
-     {
-      "exerciseId": "seated_row",
-      "priority": 2
      }
     ],
     "cardio": "interval",
@@ -1302,7 +1096,7 @@
     "name": "AFT 하체 (MDL)",
     "items": [
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1314,18 +1108,14 @@
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "plank",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
       "exerciseId": "lat_pulldown",
       "priority": 3
      },
      {
-      "exerciseId": "dead_bug",
-      "priority": 3
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "PLK"
      }
     ],
     "cardio": "light",
@@ -1335,12 +1125,6 @@
     "id": "P3-B",
     "name": "AFT 상체 (HRP)",
     "items": [
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
      {
       "exerciseId": "chest_press",
       "priority": 1,
@@ -1352,14 +1136,16 @@
       "priority": 2
      },
      {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "HRP"
+     },
+     {
       "exerciseId": "plank",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 3
      }
     ],
     "cardio": "interval",
@@ -1370,13 +1156,13 @@
     "name": "AFT 하체 2",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1388,12 +1174,10 @@
       "aftEvent": "SDC"
      },
      {
-      "exerciseId": "lunge",
-      "priority": 2
-     },
-     {
-      "exerciseId": "bird_dog",
-      "priority": 3
+      "exerciseId": "back_extension",
+      "priority": 2,
+      "aftRelated": true,
+      "aftEvent": "MDL"
      }
     ],
     "cardio": "light",
@@ -1403,6 +1187,14 @@
     "id": "P3-D",
     "name": "AFT 상체 2",
     "items": [
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
      {
       "exerciseId": "pushup",
       "priority": 1,
@@ -1414,14 +1206,6 @@
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "shoulder_press",
-      "priority": 2
-     },
-     {
-      "exerciseId": "seated_row",
-      "priority": 2
      }
     ],
     "cardio": "interval",
@@ -1429,21 +1213,19 @@
    },
    {
     "id": "P3-E",
-    "name": "러닝 + 코어",
+    "name": "러닝 + 마무리",
     "items": [
+     {
+      "exerciseId": "back_extension",
+      "priority": 2,
+      "aftRelated": true,
+      "aftEvent": "MDL"
+     },
      {
       "exerciseId": "plank",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 2
-     },
-     {
-      "exerciseId": "bird_dog",
-      "priority": 2
      }
     ],
     "cardio": "easy",
@@ -1458,7 +1240,7 @@
     "name": "AFT 하체 (MDL)",
     "items": [
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1470,18 +1252,14 @@
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "plank",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
       "exerciseId": "lat_pulldown",
       "priority": 3
      },
      {
-      "exerciseId": "dead_bug",
-      "priority": 3
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "PLK"
      }
     ],
     "cardio": "light",
@@ -1491,12 +1269,6 @@
     "id": "T-B",
     "name": "AFT 상체 (HRP)",
     "items": [
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
      {
       "exerciseId": "chest_press",
       "priority": 1,
@@ -1508,14 +1280,16 @@
       "priority": 2
      },
      {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "HRP"
+     },
+     {
       "exerciseId": "plank",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 3
      }
     ],
     "cardio": "interval",
@@ -1528,7 +1302,7 @@
     "name": "AFT 하체 (MDL)",
     "items": [
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1540,18 +1314,14 @@
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "plank",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
       "exerciseId": "lat_pulldown",
       "priority": 3
      },
      {
-      "exerciseId": "dead_bug",
-      "priority": 3
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "PLK"
      }
     ],
     "cardio": "light",
@@ -1561,12 +1331,6 @@
     "id": "T-B",
     "name": "AFT 상체 (HRP)",
     "items": [
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
      {
       "exerciseId": "chest_press",
       "priority": 1,
@@ -1578,14 +1342,16 @@
       "priority": 2
      },
      {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "HRP"
+     },
+     {
       "exerciseId": "plank",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 3
      }
     ],
     "cardio": "interval",
@@ -1596,13 +1362,13 @@
     "name": "AFT 하체 2",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1614,12 +1380,10 @@
       "aftEvent": "SDC"
      },
      {
-      "exerciseId": "lunge",
-      "priority": 2
-     },
-     {
-      "exerciseId": "bird_dog",
-      "priority": 3
+      "exerciseId": "back_extension",
+      "priority": 2,
+      "aftRelated": true,
+      "aftEvent": "MDL"
      }
     ],
     "cardio": "light",
@@ -1632,7 +1396,7 @@
     "name": "AFT 하체 (MDL)",
     "items": [
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1644,18 +1408,14 @@
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "plank",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
       "exerciseId": "lat_pulldown",
       "priority": 3
      },
      {
-      "exerciseId": "dead_bug",
-      "priority": 3
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "PLK"
      }
     ],
     "cardio": "light",
@@ -1665,12 +1425,6 @@
     "id": "T-B",
     "name": "AFT 상체 (HRP)",
     "items": [
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
      {
       "exerciseId": "chest_press",
       "priority": 1,
@@ -1682,14 +1436,16 @@
       "priority": 2
      },
      {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "HRP"
+     },
+     {
       "exerciseId": "plank",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 3
      }
     ],
     "cardio": "interval",
@@ -1700,13 +1456,13 @@
     "name": "AFT 하체 2",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1718,12 +1474,10 @@
       "aftEvent": "SDC"
      },
      {
-      "exerciseId": "lunge",
-      "priority": 2
-     },
-     {
-      "exerciseId": "bird_dog",
-      "priority": 3
+      "exerciseId": "back_extension",
+      "priority": 2,
+      "aftRelated": true,
+      "aftEvent": "MDL"
      }
     ],
     "cardio": "light",
@@ -1733,6 +1487,14 @@
     "id": "T-D",
     "name": "AFT 상체 2",
     "items": [
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
      {
       "exerciseId": "pushup",
       "priority": 1,
@@ -1744,14 +1506,6 @@
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "shoulder_press",
-      "priority": 2
-     },
-     {
-      "exerciseId": "seated_row",
-      "priority": 2
      }
     ],
     "cardio": "interval",
@@ -1764,7 +1518,7 @@
     "name": "AFT 하체 (MDL)",
     "items": [
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1776,18 +1530,14 @@
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "plank",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "PLK"
-     },
-     {
       "exerciseId": "lat_pulldown",
       "priority": 3
      },
      {
-      "exerciseId": "dead_bug",
-      "priority": 3
+      "exerciseId": "plank",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "PLK"
      }
     ],
     "cardio": "light",
@@ -1797,12 +1547,6 @@
     "id": "T-B",
     "name": "AFT 상체 (HRP)",
     "items": [
-     {
-      "exerciseId": "pushup",
-      "priority": 1,
-      "aftRelated": true,
-      "aftEvent": "HRP"
-     },
      {
       "exerciseId": "chest_press",
       "priority": 1,
@@ -1814,14 +1558,16 @@
       "priority": 2
      },
      {
+      "exerciseId": "pushup",
+      "priority": 1,
+      "aftRelated": true,
+      "aftEvent": "HRP"
+     },
+     {
       "exerciseId": "plank",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 3
      }
     ],
     "cardio": "interval",
@@ -1832,13 +1578,13 @@
     "name": "AFT 하체 2",
     "items": [
      {
-      "exerciseId": "goblet_squat",
+      "exerciseId": "leg_press",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
      },
      {
-      "exerciseId": "db_rdl",
+      "exerciseId": "trapbar_deadlift",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "MDL"
@@ -1850,12 +1596,10 @@
       "aftEvent": "SDC"
      },
      {
-      "exerciseId": "lunge",
-      "priority": 2
-     },
-     {
-      "exerciseId": "bird_dog",
-      "priority": 3
+      "exerciseId": "back_extension",
+      "priority": 2,
+      "aftRelated": true,
+      "aftEvent": "MDL"
      }
     ],
     "cardio": "light",
@@ -1865,6 +1609,14 @@
     "id": "T-D",
     "name": "AFT 상체 2",
     "items": [
+     {
+      "exerciseId": "shoulder_press",
+      "priority": 2
+     },
+     {
+      "exerciseId": "seated_row",
+      "priority": 2
+     },
      {
       "exerciseId": "pushup",
       "priority": 1,
@@ -1876,14 +1628,6 @@
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "shoulder_press",
-      "priority": 2
-     },
-     {
-      "exerciseId": "seated_row",
-      "priority": 2
      }
     ],
     "cardio": "interval",
@@ -1891,21 +1635,19 @@
    },
    {
     "id": "T-E",
-    "name": "러닝 + 코어",
+    "name": "러닝 + 마무리",
     "items": [
+     {
+      "exerciseId": "back_extension",
+      "priority": 2,
+      "aftRelated": true,
+      "aftEvent": "MDL"
+     },
      {
       "exerciseId": "plank",
       "priority": 1,
       "aftRelated": true,
       "aftEvent": "PLK"
-     },
-     {
-      "exerciseId": "dead_bug",
-      "priority": 2
-     },
-     {
-      "exerciseId": "bird_dog",
-      "priority": 2
      }
     ],
     "cardio": "easy",

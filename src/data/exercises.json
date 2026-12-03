@@ -223,7 +223,7 @@
     "startKg": 15,
     "increment": "machine",
     "subs": [],
-    "anim": null,
+    "anim": "leg_extension",
     "cues": [
       "무릎을 기계의 회전축에 맞춘다",
       "끝까지 펴고 1초 멈춘다",
@@ -237,6 +237,52 @@
     "setup": "발목 패드는 발등 바로 위",
     "sources": [
       "NSCA 운동 기술 매뉴얼"
+    ]
+  },
+  {
+    "id": "back_extension",
+    "name": "백익스텐션 (45도)",
+    "muscles": [
+      "back",
+      "legs"
+    ],
+    "joints": [
+      "lowerback"
+    ],
+    "equipment": [
+      "back_extension"
+    ],
+    "kind": "bodyweight",
+    "lower": true,
+    "repRange": [
+      10,
+      20
+    ],
+    "sets": 3,
+    "restSec": 60,
+    "startKg": 0,
+    "increment": "bodyweight",
+    "subs": [
+      "leg_curl",
+      "leg_extension",
+      "glute_bridge"
+    ],
+    "anim": "back_extension",
+    "cues": [
+      "골반뼈가 패드 위 끝에 걸리게 높이를 맞춘다",
+      "팔은 가슴 앞에 모으고, 등을 편 채 엉덩이를 접어 숙인다",
+      "엉덩이를 조이며 다리와 일직선이 될 때까지만 올라온다"
+    ],
+    "mistakes": [
+      "올라올 때 허리를 뒤로 젖힌다",
+      "등을 둥글게 말아 숙인다",
+      "반동으로 튕겨 올라온다"
+    ],
+    "breathing": "숙일 때 들이쉬고, 올라오며 내쉰다",
+    "setup": "발목은 롤러 아래에 고정. 패드가 배를 누르면 패드를 내리고, 골반에 안 걸리면 올린다. 쉬워지면 원판을 가슴에 안는다",
+    "sources": [
+      "NSCA 운동 기술 매뉴얼",
+      "FM 7-22 (H2F) MDL 보조 운동"
     ]
   },
   {
@@ -308,9 +354,9 @@
     "startKg": 20,
     "increment": "barbell",
     "subs": [
-      "barbell_deadlift"
+      "back_extension"
     ],
-    "anim": null,
+    "anim": "trapbar_deadlift",
     "aft": "MDL",
     "cues": [
       "바 가운데에 서서 손잡이를 잡는다",
